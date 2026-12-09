@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- 斑斓汉字(老师端) · 汉字UI-219 (2026-08-30) — 布置作业按钮增加呼吸闪烁 -->
+<!-- 斑斓汉字(老师端) · 汉字UI-220 (2026-12-09) — 成绩页:明细表改全班情况(各题型答对率);名单显示答对率;作答只列错字和题型;Excel只留总览+题型表;管理员重置老师密码 -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
     <title>斑斓汉字 - 笔墨纸砚</title>
-    <meta name="version" content="汉字UI-219">
+    <meta name="version" content="汉字UI-220">
     <meta name="theme-color" content="#374a42">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
@@ -16,7 +16,7 @@
 
     <!-- ====== 📱 手机端调试浮层：任何JS报错都会在屏幕底部红条显示 ====== -->
     <script>
-console.log('%c[斑斓汉字] 汉字UI-219 已加载', 'color:#374a42;font-weight:bold;font-size:13px;');
+console.log('%c[斑斓汉字] 汉字UI-220 已加载', 'color:#374a42;font-weight:bold;font-size:13px;');
     (function() {
         // 创建错误显示条
         function showError(msg) {
@@ -860,6 +860,23 @@ console.log('%c[斑斓汉字] 汉字UI-219 已加载', 'color:#374a42;font-weigh
         .bl-student-detail-btn { min-width: 127px; }                            /* 查看作答 */
         .bl-student-kick-btn { min-width: 86px; }                               /* 移出 */
         .bl-student-subline, .bl-student-meta { line-height: 1.4; }             /* 学生卡两行小字锁行高 */
+
+        /* ★ 汉字-220：全班情况 · 各题型答对率 / 学生作答只列错字 / 名单答对率 */
+        .bl-type-card { margin-bottom: 12px; }
+        .bl-type-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+        .bl-type-title { font-weight: 700; color: var(--ink-green); }
+        .bl-type-all { font-weight: 700; font-size: 18px; }
+        .bl-type-rows { display: flex; flex-direction: column; gap: 6px; }
+        .bl-type-row .bl-type-label { width: 12.5em; min-width: 12.5em; flex: none; font-size: 13px; color: var(--ink-black, #232a27); }
+        .bl-type-row .bl-rate-track { display: block; height: 10px; border-radius: 5px; }
+        .bl-type-row .bl-rate-fill { display: block; border-radius: 5px; }
+        .bl-type-row .bl-rate-val { font-size: 14px; min-width: 44px; }
+        .bl-stu-wrongtags { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+        .bl-stu-wrongtag { font-size: 12px; padding: 1px 7px; border-radius: 10px; background: #f7e3e1; color: var(--zhusha); white-space: nowrap; }
+        .bl-stu-okline { margin-top: 6px; font-size: 13px; color: var(--ink-green); }
+        .bl-stu-okzi { display: inline-block; margin: 0 2px; font-size: 16px; }
+        .bl-meta-acc { margin-left: 6px; font-weight: 700; color: var(--ink-green); }
+        .bl-meta-acc.is-low { color: var(--zhusha); }
         #blMatrix table th { box-sizing: border-box; line-height: 1.3; }
         #blMatrix td.bl-matrix-name { line-height: 1.3; }                       /* 含「每字答对率·全班」行 */
         th.bl-matrix-dim { width: 100px; }                                      /* 维度列(阿语态实测较宽) */
@@ -973,6 +990,8 @@ console.log('%c[斑斓汉字] 汉字UI-219 已加载', 'color:#374a42;font-weigh
         .bl-tl-table th, .bl-tl-table td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #eef1ef; white-space: nowrap; }
         .bl-tl-table th { position: sticky; top: 0; background: #eef3ef; color: #374a42; font-weight: 700; z-index: 1; }
         .bl-tl-table td { color: #333; }
+        .bl-tl-reset { padding: 4px 10px; border-radius: 6px; border: 1px solid #8b2c2c; background: #fff; color: #8b2c2c; font-size: 13px; cursor: pointer; font-family: inherit; }
+        .bl-tl-reset:hover { background: #8b2c2c; color: #fff; }
         .bl-tl-beta { background: #c8a24b; color: #fff; font-size: 10px; padding: 1px 5px; border-radius: 4px; margin-left: 5px; }
         /* 汉字-157:账号页三标签(用户名/账号ID/注册时间)与运营数据标题统一 min-width,四者等宽 */
         #blViewAccount .bl-form-group > .bl-label { min-width: 130px; }
@@ -9302,7 +9321,7 @@ console.log('%c[斑斓汉字] 汉字UI-219 已加载', 'color:#374a42;font-weigh
                     <span class="bl-stu-classbtn bl-tab-classbtn" id="blHeadClassBtn" style="display:none;">—</span>
                     <div class="bl-stu-tabs">
                         <button class="bl-stu-tab bl-stu-tab-active" id="blStuTabList" onclick="BL.switchStudentTab('list')">学生名单<span class="lang-en">Students</span><span class="lang-ar">الطلاب</span></button>
-                        <button class="bl-stu-tab" id="blStuTabMatrix" onclick="BL.switchStudentTab('matrix')">明细表<span class="lang-en">Table</span><span class="lang-ar">الجدول</span></button>
+                        <button class="bl-stu-tab" id="blStuTabMatrix" onclick="BL.switchStudentTab('matrix')">全班情况<span class="lang-en">Class Report</span><span class="lang-ar">تقرير الصف</span></button>
                     </div>
                     <div class="bl-roster-actions">
                         <button class="bl-roster-import-btn" onclick="BL.exportClassReport()">📄 导出全班报告<span class="lang-en">Export Report</span><span class="lang-ar">تصدير التقرير</span></button>
@@ -10101,7 +10120,7 @@ window.BL = (function () {
         const cnt = root.querySelector('#blTlCount');
         if (cnt) cnt.textContent = tt('显示', 'Showing', 'عرض') + ' ' + rows.length + ' / ' + _teacherListData.length;
         if (!rows.length) { wrap.innerHTML = '<div class="bl-hint">' + tt('无匹配账号', 'No match', 'لا نتائج') + '</div>'; return; }
-        const head = '<tr><th>#</th><th>' + tt('用户名', 'User', 'المستخدم') + '</th><th>' + tt('邮箱', 'Email', 'البريد') + '</th><th>' + tt('显示名', 'Name', 'الاسم') + '</th><th>' + tt('注册时间', 'Registered', 'التسجيل') + '</th></tr>';
+        const head = '<tr><th>#</th><th>' + tt('用户名', 'User', 'المستخدم') + '</th><th>' + tt('邮箱', 'Email', 'البريد') + '</th><th>' + tt('显示名', 'Name', 'الاسم') + '</th><th>' + tt('注册时间', 'Registered', 'التسجيل') + '</th><th>' + tt('操作', 'Action', 'إجراء') + '</th></tr>';
         const body = rows.map(function (t) {
             const emailCell = t.email
                 ? escapeHtml(t.email)
@@ -10113,9 +10132,12 @@ window.BL = (function () {
                 '<td>' + emailCell + '</td>' +
                 '<td>' + escapeHtml(t.displayName) + '</td>' +
                 '<td>' + escapeHtml(formatDateTime(t.createdAt)) + '</td>' +
+                '<td>' + (t.username === 'mozhou' ? '' : '<button class="bl-tl-reset" data-u="' + escapeHtml(t.username) + '">🔑 ' + tt('重置密码', 'Reset', 'إعادة تعيين') + '</button>') + '</td>' +
                 '</tr>';
         }).join('');
         wrap.innerHTML = '<table class="bl-tl-table">' + head + body + '</table>';
+        // ★ 汉字-220:每行「重置密码」
+        wrap.querySelectorAll('.bl-tl-reset').forEach(function (b) { b.onclick = function () { openResetTeacherPassword(b.getAttribute('data-u')); }; });
     }
     // 导出当前筛选后的名单为 Excel(SheetJS —— 是 XLSX.writeFile,不是 utils.writeFile)
     function exportTeacherList(root) {
@@ -10141,6 +10163,58 @@ window.BL = (function () {
         const stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
         XLSX.writeFile(wb, '斑斓汉字_注册账号_' + stamp + '.xlsx');
         toast(tt('已导出 ✓', 'Exported ✓', 'تم التصدير ✓'), 'success');
+    }
+    // ★ 汉字-220:管理员帮老师重置密码(owner 专属)。服务器随机生成 8 位临时密码,只显示这一次,由管理员转告老师
+    function openResetTeacherPassword(username) {
+        if (!username) return;
+        const ov = document.createElement('div');
+        ov.className = 'bl-overlay bl-show';
+        ov.style.zIndex = '100002';
+        const close = function () { if (ov.parentNode) ov.parentNode.removeChild(ov); };
+        ov.innerHTML =
+          '<div class="bl-modal" style="max-width:440px;">' +
+            '<div class="bl-header"><h3>🔑 ' + _L34('重置密码', 'Reset Password', 'إعادة تعيين كلمة المرور') + '</h3><button class="bl-close" data-act="close">✕</button></div>' +
+            '<div class="bl-rp-body" style="padding:18px 20px; line-height:1.7; color:#333;">' +
+              '<div>' + tt('账号', 'Account', 'الحساب') + ':<b style="color:#374a42; font-size:17px;"> ' + escapeHtml(username) + '</b></div>' +
+              '<div style="margin-top:8px;">' + tt('确定要重置这个老师的密码吗?重置后旧密码立即失效,系统会生成一个临时密码。',
+                   'Reset this teacher\'s password? The old password stops working and a temporary password is generated.',
+                   'هل تريد إعادة تعيين كلمة مرور هذا المعلم؟ ستتوقف كلمة المرور القديمة وسيتم إنشاء كلمة مرور مؤقتة.') + '</div>' +
+            '</div>' +
+            '<div class="bl-roster-foot">' +
+              '<button class="bl-btn-ghost" data-act="close">' + _L34('取消', 'Cancel', 'إلغاء') + '</button>' +
+              '<button class="bl-btn-primary" data-act="go">' + _L34('确定重置', 'Reset', 'إعادة تعيين') + '</button>' +
+            '</div>' +
+          '</div>';
+        document.body.appendChild(ov);
+        ov.querySelectorAll('[data-act="close"]').forEach(function (b) { b.onclick = close; });
+        const go = ov.querySelector('[data-act="go"]');
+        go.onclick = async function () {
+            go.disabled = true; go.textContent = tt('重置中…', 'Resetting…', 'جارٍ…');
+            try {
+                const d = await api('POST', '/api/admin/teachers/reset-password', { username: username });
+                const pwd = String(d.tempPassword || '');
+                ov.querySelector('.bl-rp-body').innerHTML =
+                  '<div>' + tt('已重置', 'Done', 'تم') + ' ✓ ' + tt('账号', 'Account', 'الحساب') + ':<b style="color:#374a42;"> ' + escapeHtml(username) + '</b></div>' +
+                  '<div style="margin:12px 0 6px;">' + tt('临时密码(只显示这一次):', 'Temporary password (shown once):', 'كلمة المرور المؤقتة (تظهر مرة واحدة):') + '</div>' +
+                  '<div style="display:flex; align-items:center; gap:10px;">' +
+                    '<code class="bl-rp-pwd" style="flex:1; font-size:26px; letter-spacing:3px; padding:10px 14px; background:#eef3ef; border:1.5px solid #374a42; border-radius:8px; color:#374a42; text-align:center; user-select:all;">' + escapeHtml(pwd) + '</code>' +
+                    '<button class="bl-btn-primary" data-act="copy">' + _L34('复制', 'Copy', 'نسخ') + '</button>' +
+                  '</div>' +
+                  '<div style="margin-top:12px; color:#8b2c2c; font-size:14px;">' + tt('请把这个临时密码告诉老师;老师登录后,到「账户」里改成自己的密码。',
+                       'Give this to the teacher; they can change it under Account after logging in.',
+                       'أعطِ كلمة المرور هذه للمعلم؛ ويمكنه تغييرها من الحساب بعد تسجيل الدخول.') + '</div>';
+                ov.querySelector('.bl-roster-foot').innerHTML = '<button class="bl-btn-primary" data-act="close">' + _L34('完成', 'Done', 'تم') + '</button>';
+                ov.querySelectorAll('[data-act="close"]').forEach(function (b) { b.onclick = close; });
+                ov.querySelector('[data-act="copy"]').onclick = function () {
+                    const ok = function () { toast(tt('已复制 ✓', 'Copied ✓', 'تم النسخ ✓'), 'success'); };
+                    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pwd).then(ok, function () { toast(tt('请手动选中复制', 'Please copy manually', 'يرجى النسخ يدوياً'), 'error'); });
+                    else toast(tt('请手动选中复制', 'Please copy manually', 'يرجى النسخ يدوياً'), 'error');
+                };
+            } catch (e) {
+                go.disabled = false; go.innerHTML = _L34('确定重置', 'Reset', 'إعادة تعيين');
+                toast(e.message || tt('重置失败', 'Reset failed', 'فشلت إعادة التعيين'), 'error');
+            }
+        };
     }
     // 打开「注册账号名单」弹窗(owner 专属;面板本就仅 owner 显示)
     async function openTeacherList() {
@@ -10726,8 +10800,11 @@ window.BL = (function () {
         const card = (s, seq, isPending) => {
             const idx = state.students.indexOf(s);
             const completed = (s.completedTasks || []).length;
+            // ★ 汉字-220：名单上每人显示总答对率(全部题型),<60% 标红 ⚠️,一眼看出谁掉队
+            const acc = isPending ? null : _stuAccAll(s);
+            const accHtml = acc === null ? '' : ` <span class="bl-meta-acc${acc < 60 ? ' is-low' : ''}">${acc < 60 ? '⚠️ ' : ''}${acc}%</span>`;
             const metaLine = isPending ? '' :
-                `<div class="bl-student-meta" dir="ltr"><span class="bl-meta-label">${metaLabelHtml}</span>${escapeHtml(completed + '/' + taskTotal)}</div>`;
+                `<div class="bl-student-meta" dir="ltr"><span class="bl-meta-label">${metaLabelHtml}</span>${escapeHtml(completed + '/' + taskTotal)}${accHtml}</div>`;
             const detailBtn = isPending ? '' :
                 `<button class="bl-student-detail-btn" onclick="BL.toggleStudentDetail(${idx})">${escapeHtml(txtDetail)}</button>`;
             // ★ pwd(汉字-118): 重置密码按钮(孩子忘了 → 老师指定/清空)
@@ -11312,12 +11389,12 @@ window.BL = (function () {
         function stuAcc(s, tid) {
             const chars = (s.taskResults[tid] && s.taskResults[tid].chars) || {};
             let c = 0, t = 0;
-            tdata[tid].charOrder.forEach(ch => { const r = chars[ch]; if (!r) return; if (r.py != null) { t++; if (r.py) c++; } if (r.comp != null) { t++; if (r.comp) c++; } });
+            tdata[tid].charOrder.forEach(ch => { const r = chars[ch]; if (!r) return; { const q = _rCT(r); t += q.t; c += q.c; } });
             return t ? Math.round(c / t * 100) : null;
         }
         function stuTotal(s) {
             let c = 0, t = 0;
-            taskIds.forEach(tid => { const chars = (s.taskResults && s.taskResults[tid] && s.taskResults[tid].chars) || {}; tdata[tid].charOrder.forEach(ch => { const r = chars[ch]; if (!r) return; if (r.py != null) { t++; if (r.py) c++; } if (r.comp != null) { t++; if (r.comp) c++; } }); });
+            taskIds.forEach(tid => { const chars = (s.taskResults && s.taskResults[tid] && s.taskResults[tid].chars) || {}; tdata[tid].charOrder.forEach(ch => { const r = chars[ch]; if (!r) return; { const q = _rCT(r); t += q.t; c += q.c; } }); });
             return t ? Math.round(c / t * 100) : null;
         }
         const byName = (a, b) => String(a.name || a.studentCode || '').toLowerCase().localeCompare(String(b.name || b.studentCode || '').toLowerCase());
@@ -11375,7 +11452,7 @@ window.BL = (function () {
         let gC = 0, gT = 0;
         const taskClassAvg = taskIds.map(tid => {
             let c = 0, t = 0;
-            activeStu.forEach(s => { const chars = (s.taskResults && s.taskResults[tid] && s.taskResults[tid].chars) || {}; tdata[tid].charOrder.forEach(ch => { const r = chars[ch]; if (!r) return; if (r.py != null) { t++; if (r.py) c++; } if (r.comp != null) { t++; if (r.comp) c++; } }); });
+            activeStu.forEach(s => { const chars = (s.taskResults && s.taskResults[tid] && s.taskResults[tid].chars) || {}; tdata[tid].charOrder.forEach(ch => { const r = chars[ch]; if (!r) return; { const q = _rCT(r); t += q.t; c += q.c; } }); });
             gC += c; gT += t;
             return t ? Math.round(c / t * 100) : null;
         });
@@ -11429,7 +11506,7 @@ window.BL = (function () {
             const { done, charOrder } = tdata[tid];
             charOrder.forEach(ch => {
                 let c = 0, t = 0;
-                done.forEach(s => { const r = s.taskResults[tid].chars[ch]; if (!r) return; if (r.py != null) { t++; if (r.py) c++; } if (r.comp != null) { t++; if (r.comp) c++; } });
+                done.forEach(s => { const r = s.taskResults[tid].chars[ch]; if (!r) return; { const q = _rCT(r); t += q.t; c += q.c; } });
                 if (t) { if (!charAgg[ch]) charAgg[ch] = { c: 0, t: 0, tasks: [] }; charAgg[ch].c += c; charAgg[ch].t += t; const tn = titleOf(tid); if (charAgg[ch].tasks.indexOf(tn) < 0) charAgg[ch].tasks.push(tn); }
             });
         });
@@ -11463,6 +11540,27 @@ window.BL = (function () {
         if (watch.length) addCF(wsOv, 'C' + watchStart + ':C' + (rW2.number + watch.length));
         outline(wsOv, rW1.number, 1, rW2.number + watch.length, 4);   // 待关注学生表加粗外框(含标题条)
 
+        wsOv.addRow([]);
+        // 🧩 各题型答对率(全部练习合并,只算在读学生;最弱的排最上)—— ★ 汉字-220
+        const tyAgg = {}; BL_QTYPES.forEach(q => { tyAgg[q[0]] = { c: 0, t: 0 }; });
+        taskIds.forEach(tid => { const { st } = _typeStats(tid, activeStu); BL_QTYPES.forEach(q => { tyAgg[q[0]].c += st[q[0]].c; tyAgg[q[0]].t += st[q[0]].t; }); });
+        const tyRows = BL_QTYPES.filter(q => tyAgg[q[0]].t > 0).map(q => ({ n: L(q[1], q[2], q[3]), p: Math.round(tyAgg[q[0]].c / tyAgg[q[0]].t * 100) })).sort((a, b) => a.p - b.p);
+        const rT1 = wsOv.addRow(['🧩 ' + L('各题型答对率', 'Accuracy by question type', 'الدقة حسب نوع السؤال')]);
+        wsOv.mergeCells(rT1.number, 1, rT1.number, 4); plain(rT1.getCell(1), { bold: true, color: C.ink, fill: C.section }); rT1.height = 20;
+        borderRange(wsOv, rT1.number, 1, rT1.number, 4);
+        const rT2 = wsOv.addRow([L('排名', 'Rank', 'الترتيب'), L('题型', 'Question type', 'نوع السؤال'), null, L('全班答对率', 'Class accuracy', 'الدقة')]);
+        wsOv.mergeCells(rT2.number, 2, rT2.number, 3);
+        rT2.eachCell({ includeEmpty: true }, c => header(c));
+        tyRows.forEach((o, i) => {
+            const row = wsOv.addRow([null, null, null, null]);
+            plain(row.getCell(1), { align: 'center' }); row.getCell(1).value = i + 1;
+            wsOv.mergeCells(row.number, 2, row.number, 3);
+            plain(row.getCell(2), {}); row.getCell(2).value = o.n; borderRange(wsOv, row.number, 2, row.number, 3);
+            const c = row.getCell(4); pctBase(c); c.value = o.p;
+        });
+        if (tyRows.length) addCF(wsOv, 'D' + (rT2.number + 1) + ':D' + (rT2.number + tyRows.length));
+        outline(wsOv, rT1.number, 1, rT2.number + tyRows.length, 4);
+
         // 总览列宽
         const nameW = Math.min(32, Math.max(14, ...activeStu.map(s => (s.name || s.studentCode || '').length + 2)));
         wsOv.getColumn(oSerial).width = 6;
@@ -11470,74 +11568,7 @@ window.BL = (function () {
         taskIds.forEach((tid, i) => { wsOv.getColumn(oTaskStart + i).width = Math.min(14, Math.max(9, String(titleOf(tid)).length + 3)); });
         wsOv.getColumn(oAvg).width = 10;
 
-        // ═══ ② 每个练习一张网格 sheet ═══
-        taskIds.forEach((tid, ti) => {
-            const { done, charOrder } = tdata[tid];
-            const n = charOrder.length;
-            const gSerial = 1, gName = 2, gDim = 3, gCharStart = 4, gCharEnd = 3 + n, gStu = 4 + n, gAcc = 5 + n, gCols = 5 + n;
-            const ordered = done.filter(x => !x.left).slice().sort(byName).concat(done.filter(x => x.left).slice().sort(byName));   // 姓名 A-Z
-            const wsg = wb.addWorksheet(sheetName(titleOf(tid)));
-            wsg.properties.tabColor = { argb: TAB_COLORS[ti % TAB_COLORS.length] };   // 标签页彩色区分
-
-            const rHd = wsg.addRow([L('序号', 'No.', 'م'), L('学生', 'Student', 'الطالب'), L('维度', 'Type', 'النوع')].concat(charOrder).concat([L('该生', 'Student', 'الطالب'), L('答对率', 'Accuracy', 'الدقة')]));
-            rHd.eachCell({ includeEmpty: false }, c => header(c)); rHd.height = 20;
-            const firstG = 2;
-            ordered.forEach((s, idx) => {
-                const chars = s.taskResults[tid].chars;
-                const nm = (s.name || s.studentCode) + (s.left ? ' (' + L('已离开', 'left', 'غادر') + ')' : '');
-                const pr = wsg.addRow(new Array(gCols).fill(null));
-                const cr = wsg.addRow(new Array(gCols).fill(null));
-                wsg.mergeCells(pr.number, gSerial, cr.number, gSerial);
-                plain(wsg.getCell(pr.number, gSerial), { align: 'center' }); wsg.getCell(pr.number, gSerial).value = idx + 1;
-                borderRange(wsg, pr.number, gSerial, cr.number, gSerial);
-                wsg.mergeCells(pr.number, gName, cr.number, gName);
-                plain(wsg.getCell(pr.number, gName), { align: 'left' }); wsg.getCell(pr.number, gName).value = nm;
-                borderRange(wsg, pr.number, gName, cr.number, gName);
-                plain(pr.getCell(gDim), { align: 'center', fill: C.band }); pr.getCell(gDim).value = L('拼音', 'Pinyin', 'بينيين');
-                plain(cr.getCell(gDim), { align: 'center', fill: C.band }); cr.getCell(gDim).value = L('部件', 'Parts', 'مكوّنات');
-                charOrder.forEach((ch, i) => { const r = chars[ch]; mark(pr.getCell(gCharStart + i), r ? r.py : undefined); mark(cr.getCell(gCharStart + i), r ? r.comp : undefined); });
-                const pyRange = colL(gCharStart) + pr.number + ':' + colL(gCharEnd) + pr.number;
-                const compRange = colL(gCharStart) + cr.number + ':' + colL(gCharEnd) + cr.number;
-                let pyC = 0, pyT = 0, compC = 0, compT = 0;
-                charOrder.forEach(ch => { const r = chars[ch]; if (r) { if (r.py != null) { pyT++; if (r.py) pyC++; } if (r.comp != null) { compT++; if (r.comp) compC++; } } });
-                { const c = pr.getCell(gStu); pctBase(c); c.value = pf('IFERROR(ROUND(COUNTIF(' + pyRange + ',"✓")/(COUNTIF(' + pyRange + ',"✓")+COUNTIF(' + pyRange + ',"✗"))*100,0),"")', pyT ? Math.round(pyC / pyT * 100) : null); }
-                { const c = cr.getCell(gStu); pctBase(c); c.value = pf('IFERROR(ROUND(COUNTIF(' + compRange + ',"✓")/(COUNTIF(' + compRange + ',"✓")+COUNTIF(' + compRange + ',"✗"))*100,0),"")', compT ? Math.round(compC / compT * 100) : null); }
-                wsg.mergeCells(pr.number, gAcc, cr.number, gAcc);
-                { const c = wsg.getCell(pr.number, gAcc); pctBase(c);
-                  const ok = 'COUNTIF(' + pyRange + ',"✓")+COUNTIF(' + compRange + ',"✓")';
-                  const tot = 'COUNTIF(' + pyRange + ',"✓")+COUNTIF(' + pyRange + ',"✗")+COUNTIF(' + compRange + ',"✓")+COUNTIF(' + compRange + ',"✗")';
-                  const cc = pyC + compC, den = pyT + compT;
-                  c.value = pf('IFERROR(ROUND((' + ok + ')/(' + tot + ')*100,0),"")', den ? Math.round(cc / den * 100) : null); }
-                borderRange(wsg, pr.number, gAcc, cr.number, gAcc);
-            });
-            const lastG = 1 + 2 * ordered.length;
-            const fr = wsg.addRow(new Array(gCols).fill(null));
-            wsg.mergeCells(fr.number, gSerial, fr.number, gDim);
-            plain(wsg.getCell(fr.number, gSerial), { bold: true, fill: C.band }); wsg.getCell(fr.number, gSerial).value = L('每字答对率·全班', 'Per char · Class', 'لكل حرف · الصف');
-            borderRange(wsg, fr.number, gSerial, fr.number, gDim);
-            charOrder.forEach((ch, i) => {
-                const cl = colL(gCharStart + i); const c = fr.getCell(gCharStart + i); pctBase(c);
-                const rng = cl + firstG + ':' + cl + lastG;
-                let cc = 0, den = 0; done.forEach(s => { const r = s.taskResults[tid].chars[ch]; if (!r) return; if (r.py != null) { den++; if (r.py) cc++; } if (r.comp != null) { den++; if (r.comp) cc++; } });
-                c.value = pf('IFERROR(ROUND(COUNTIF(' + rng + ',"✓")/(COUNTIF(' + rng + ',"✓")+COUNTIF(' + rng + ',"✗"))*100,0),"")', den ? Math.round(cc / den * 100) : null);
-            });
-            plain(fr.getCell(gStu), { fill: C.band });
-            { const c = fr.getCell(gAcc); pctBase(c);
-              const blk = colL(gCharStart) + firstG + ':' + colL(gCharEnd) + lastG;
-              let cc = 0, den = 0; done.forEach(s => charOrder.forEach(ch => { const r = s.taskResults[tid].chars[ch]; if (!r) return; if (r.py != null) { den++; if (r.py) cc++; } if (r.comp != null) { den++; if (r.comp) cc++; } }));
-              c.value = pf('IFERROR(ROUND(COUNTIF(' + blk + ',"✓")/(COUNTIF(' + blk + ',"✓")+COUNTIF(' + blk + ',"✗"))*100,0),"")', den ? Math.round(cc / den * 100) : null); }
-            addCF(wsg, colL(gCharStart) + firstG + ':' + colL(gAcc) + fr.number);
-            outline(wsg, rHd.number, 1, fr.number, gCols);   // 网格表也加粗外框,与总览统一
-
-            const gNameW = Math.min(32, Math.max(14, ...ordered.map(s => (s.name || s.studentCode || '').length + 6)));
-            wsg.getColumn(gSerial).width = 6;
-            wsg.getColumn(gName).width = gNameW;
-            wsg.getColumn(gDim).width = 8;
-            charOrder.forEach((_, i) => { wsg.getColumn(gCharStart + i).width = 5; });
-            wsg.getColumn(gStu).width = 8;
-            wsg.getColumn(gAcc).width = 9;
-            wsg.views = [{ state: 'frozen', xSplit: 3, ySplit: 1 }];
-        });
+        // ★ 汉字-220：去掉「每个练习一张 学生×字 网格」sheet，报告只留总览(成绩表 + 最难的字 + 待关注学生 + 题型答对率)
 
         const buf = await wb.xlsx.writeBuffer();
         const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
@@ -11773,30 +11804,37 @@ window.BL = (function () {
     function renderStudentDetail(s) {
         if (!s) return '';
         const tr = s.taskResults || {};
-        const taskIds = Object.keys(tr);
+        // ★ 汉字-220：只列这个学生做错的字 + 错在哪种题；全对的字合成一句
+        const taskIds = Object.keys(tr).filter(tid => !state.tasks || !state.tasks.length || state.tasks.some(t => t.taskId === tid));
         if (taskIds.length === 0) {
             return `<div class="bl-stu-detail-empty">${escapeHtml(tt('该学生还没完成任何任务', 'No tasks completed yet', 'لم يكمل أي مهمة بعد'))}</div>`;
         }
-        const mark = v => (v === null || v === undefined)
-            ? `<span class="bl-mark-na">—</span>`
-            : (v ? `<span class="bl-mark-ok">✓</span>` : `<span class="bl-mark-no">✗</span>`);
-        const txtPinyin = tt('拼音', 'Pinyin', 'بينيين');
-        const txtComp = tt('部件', 'Parts', 'مكوّنات');
-
+        const pctColor = p => p >= 80 ? 'var(--ink-green)' : (p >= 60 ? 'var(--gold-accent)' : 'var(--zhusha)');
         return taskIds.map(taskId => {
             const task = (state.tasks || []).find(t => t.taskId === taskId);
             const title = task ? task.title : tt('(已删除的任务)', '(deleted task)', '(مهمة محذوفة)');
-            const chars = tr[taskId].chars || {};
-            const rows = Object.entries(chars).map(([ch, r]) => `
+            const chars = (tr[taskId] && tr[taskId].chars) || {};
+            let c = 0, t = 0; const okChars = [];
+            const rows = Object.entries(chars).map(([ch, r]) => {
+                const q = _rCT(r); c += q.c; t += q.t;
+                const wrong = BL_QTYPES.filter(x => r && r[x[0]] === false);
+                if (!wrong.length) { okChars.push(ch); return ''; }
+                const tags = wrong.map(x => `<span class="bl-stu-wrongtag">✗ ${escapeHtml(tt(x[1], x[2], x[3]))}</span>`).join('');
+                return `
                 <div class="bl-stu-detail-char">
                     <span class="bl-stu-detail-zi" data-zi="${escapeHtml(ch)}">${escapeHtml(ch)}</span>
-                    <span class="bl-stu-detail-mark">${escapeHtml(txtPinyin)} ${mark(r.py)}</span>
-                    <span class="bl-stu-detail-mark">${escapeHtml(txtComp)} ${mark(r.comp)}</span>
-                </div>`).join('');
+                    <span class="bl-stu-wrongtags">${tags}</span>
+                </div>`;
+            }).join('');
+            const p = t ? Math.round(c / t * 100) : null;
+            const pHtml = p === null ? '' : ` <span style="color:${pctColor(p)};font-weight:700;">${p}%</span>`;
+            const okLine = okChars.length
+                ? `<div class="bl-stu-okline">✓ ${escapeHtml(tt('全对', 'All correct', 'كلها صحيحة'))}：${okChars.map(z => `<span class="bl-stu-okzi" data-zi="${escapeHtml(z)}">${escapeHtml(z)}</span>`).join('')}</div>` : '';
             return `
                 <div class="bl-stu-detail-task">
-                    <div class="bl-stu-detail-task-title">${escapeHtml(title)}</div>
+                    <div class="bl-stu-detail-task-title">${escapeHtml(title)}${pHtml}</div>
                     <div class="bl-stu-detail-chars">${rows}</div>
+                    ${okLine}
                 </div>`;
         }).join('');
     }
@@ -11805,6 +11843,73 @@ window.BL = (function () {
     // Phase 4-2 阶段④ · 明细表(矩阵):按任务,拼音表+部件表
     // 每张表: 学生×字对错 + 行末该生% + 列底每字% + 右下任务%
     // ═══════════════════════════════════════════════════════════════
+    // ═══════════════════════════════════════════════════════════════
+    // ★ 汉字-220：全部题型一起算成绩（学生端 245 题库）
+    //   每个字的成绩里可能有：py 拼音 / comp 部件 / st 结构 / ss 结构同异 / mi 缺什么 /
+    //   sc 数笔画 / sn 第几笔 / nm 笔画名称 / wr 书写正误。没抽到的题是 null 或不存在 → 不算进分母。
+    // ═══════════════════════════════════════════════════════════════
+    const BL_QTYPES = [
+        ['py',   '拼音',     'Pinyin',             'بينيين'],
+        ['comp', '部件',     'Parts',              'مكوّنات'],
+        ['st',   '结构',     'Structure',          'البنية'],
+        ['ss',   '结构同异', 'Same structure?',    'تشابه البنية'],
+        ['mi',   '缺什么',   "What's missing",     'ما الناقص'],
+        ['sc',   '数笔画',   'Stroke count',       'عدد الشطبات'],
+        ['sn',   '第几笔',   'Which stroke',       'أي شطبة'],
+        ['nm',   '笔画名称', 'Stroke name',        'اسم الشطبة'],
+        ['wr',   '书写正误', 'Correct writing',    'الكتابة الصحيحة']
+    ];
+    // 一个字的成绩 → {c 答对题数, t 做过题数}
+    function _rCT(r) {
+        let c = 0, t = 0;
+        if (r) BL_QTYPES.forEach(q => { const v = r[q[0]]; if (v === true || v === false) { t++; if (v) c++; } });
+        return { c, t };
+    }
+    // 一个学生全部练习的答对率(%)，没数据返回 null
+    function _stuAccAll(s) {
+        let c = 0, t = 0;
+        const tr = (s && s.taskResults) || {};
+        Object.keys(tr).forEach(tid => {
+            if (state.tasks && state.tasks.length && !state.tasks.some(x => x.taskId === tid)) return;   // 已删除任务不算
+            Object.values((tr[tid] && tr[tid].chars) || {}).forEach(r => { const q = _rCT(r); c += q.c; t += q.t; });
+        });
+        return t ? Math.round(c / t * 100) : null;
+    }
+    // 某练习 · 全班各题型答对率 + 整体
+    function _typeStats(taskId, students) {
+        const st = {}; BL_QTYPES.forEach(q => { st[q[0]] = { c: 0, t: 0 }; });
+        let c = 0, t = 0;
+        students.forEach(s => {
+            const chars = (s.taskResults && s.taskResults[taskId] && s.taskResults[taskId].chars) || {};
+            Object.values(chars).forEach(r => {
+                BL_QTYPES.forEach(q => { const v = r && r[q[0]]; if (v === true || v === false) { st[q[0]].t++; t++; if (v) { st[q[0]].c++; c++; } } });
+            });
+        });
+        return { st, all: t ? Math.round(c / t * 100) : null };
+    }
+    // ★ 汉字-220：「全班情况」每个练习的顶部 —— 整体答对率 + 各题型答对率(进度条，最弱的排最上)
+    function buildTypeBlock(taskId, students) {
+        const pctColor = p => p >= 80 ? 'var(--ink-green)' : (p >= 60 ? 'var(--gold-accent)' : 'var(--zhusha)');
+        const active = students.filter(s => !s.left);
+        const { st, all } = _typeStats(taskId, active.length ? active : students);
+        const rows = BL_QTYPES.filter(q => st[q[0]].t > 0)
+            .map(q => ({ q, p: Math.round(st[q[0]].c / st[q[0]].t * 100), n: st[q[0]].t }))
+            .sort((a, b) => a.p - b.p)
+            .map(o => {
+                const col = pctColor(o.p);
+                return `<div class="bl-rate-metric bl-type-row"><span class="bl-rate-metric-label bl-type-label">${escapeHtml(tt(o.q[1], o.q[2], o.q[3]))}</span><span class="bl-rate-track"><span class="bl-rate-fill" style="width:${o.p}%;background:${col};"></span></span><span class="bl-rate-val" style="color:${col};">${o.p}%</span></div>`;
+            }).join('');
+        const allHtml = all === null ? '<span class="bl-rate-na">—</span>' : `<span style="color:${pctColor(all)}">${all}%</span>`;
+        return `
+            <div class="bl-rate-card bl-type-card">
+                <div class="bl-type-head">
+                    <span class="bl-type-title">🧩 ${escapeHtml(tt('各题型答对率', 'Accuracy by question type', 'الدقة حسب نوع السؤال'))}</span>
+                    <span class="bl-type-all">${escapeHtml(tt('整体', 'Overall', 'إجمالي'))} ${allHtml}</span>
+                </div>
+                <div class="bl-type-rows">${rows || `<span class="bl-wk-empty">${escapeHtml(tt('暂无数据', 'No data', 'لا بيانات'))}</span>`}</div>
+            </div>`;
+    }
+
     function renderMatrix() {
         const box = $('blMatrix');
         if (!box) return;
@@ -11859,7 +11964,7 @@ window.BL = (function () {
 
             panels += `
                 <div class="bl-matrix-task" id="bl-matrix-panel-${escapeAttr(taskId)}" style="display:none">
-                    ${buildMergedMatrix(taskId, doneStudents, charOrder)}
+                    ${buildTypeBlock(taskId, doneStudents)}   <!-- ★ 汉字-220：学生×字大表去掉，改成各题型答对率 -->
                     ${buildWeakBlocks(taskId)}
                 </div>`;
         });
@@ -11940,8 +12045,7 @@ window.BL = (function () {
             let c = 0, t = 0;
             doneStudents.forEach(s => {
                 const r = s.taskResults[taskId].chars[ch]; if (!r) return;
-                if (r.py !== null && r.py !== undefined) { t++; if (r.py) c++; }
-                if (r.comp !== null && r.comp !== undefined) { t++; if (r.comp) c++; }
+                { const q = _rCT(r); t += q.t; c += q.c; }
             });
             return { z: ch, p: t ? Math.round(c / t * 100) : null };
         }).filter(o => o.p !== null);
@@ -11950,8 +12054,7 @@ window.BL = (function () {
             let c = 0, t = 0; const ch = s.taskResults[taskId].chars;
             charOrder.forEach(k => {
                 const r = ch[k]; if (!r) return;
-                if (r.py !== null && r.py !== undefined) { t++; if (r.py) c++; }
-                if (r.comp !== null && r.comp !== undefined) { t++; if (r.comp) c++; }
+                { const q = _rCT(r); t += q.t; c += q.c; }
             });
             return { n: s.name || s.studentCode, p: t ? Math.round(c / t * 100) : null };
         }).filter(o => o.p !== null);
@@ -11983,9 +12086,9 @@ window.BL = (function () {
                     </div>
                     <div class="bl-wk-body"><div class="bl-wk-chars" id="wk-chars-${tid}">${_weakCharsHtml(d.chars, 60)}</div></div>
                 </div>
-                <div class="bl-wk-card bl-wk-folded" id="wk-card-s-${tid}">
+                <div class="bl-wk-card" id="wk-card-s-${tid}">
                     <div class="bl-wk-head">
-                        <button class="bl-wk-title bl-wk-title-stu" onclick="BL.toggleWeakBlock('wk-card-s-${tid}')"><span class="bl-wk-car">▸</span>👀 ${escapeHtml(tt('最需要关注的学生', 'Students to watch', 'طلاب بحاجة لمتابعة'))}</button>
+                        <button class="bl-wk-title bl-wk-title-stu" onclick="BL.toggleWeakBlock('wk-card-s-${tid}')"><span class="bl-wk-car">▾</span>👀 ${escapeHtml(tt('最需要关注的学生', 'Students to watch', 'طلاب بحاجة لمتابعة'))}</button>
                         <span class="bl-wk-ctrl"><span class="bl-wk-ctrl-label">${escapeHtml(tt('最弱', 'Lowest', 'الأضعف'))}</span>
                             <select onchange="BL.refilterWeakStus('${tid}',this.value)">${[1,2,3,4,5,6,7,8,9,10,999].map(v => opt(v, 5)).join('')}</select> <span class="bl-wk-ctrl-tail">${escapeHtml(tt('人', '', 'طالب'))}</span>
                         </span>
