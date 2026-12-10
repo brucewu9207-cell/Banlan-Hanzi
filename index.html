@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- 斑斓汉字(老师端) · 汉字UI-221 (2026-12-10) — App 名统一为「斑斓汉字」(桌面图标名/标签页/manifest) -->
+<!-- 斑斓汉字(老师端) · 汉字UI-222 (2026-12-10) — 注册/登录防连点;账号名单标出重复账号+一键清理 -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
     <title>斑斓汉字</title>
-    <meta name="version" content="汉字UI-221">
+    <meta name="version" content="汉字UI-222">
     <meta name="theme-color" content="#374a42">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
@@ -16,7 +16,7 @@
 
     <!-- ====== 📱 手机端调试浮层：任何JS报错都会在屏幕底部红条显示 ====== -->
     <script>
-console.log('%c[斑斓汉字] 汉字UI-221 已加载', 'color:#374a42;font-weight:bold;font-size:13px;');
+console.log('%c[斑斓汉字] 汉字UI-222 已加载', 'color:#374a42;font-weight:bold;font-size:13px;');
     (function() {
         // 创建错误显示条
         function showError(msg) {
@@ -992,6 +992,8 @@ console.log('%c[斑斓汉字] 汉字UI-221 已加载', 'color:#374a42;font-weigh
         .bl-tl-table td { color: #333; }
         .bl-tl-reset { padding: 4px 10px; border-radius: 6px; border: 1px solid #8b2c2c; background: #fff; color: #8b2c2c; font-size: 13px; cursor: pointer; font-family: inherit; }
         .bl-tl-reset:hover { background: #8b2c2c; color: #fff; }
+        .bl-tl-dup { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 8px; background: #eee; color: #888; font-size: 11px; vertical-align: middle; }   /* ★ 汉字-222 */
+        .bl-tl-duprow td { color: #9aa39e; }
         .bl-tl-beta { background: #c8a24b; color: #fff; font-size: 10px; padding: 1px 5px; border-radius: 4px; margin-left: 5px; }
         /* 汉字-157:账号页三标签(用户名/账号ID/注册时间)与运营数据标题统一 min-width,四者等宽 */
         #blViewAccount .bl-form-group > .bl-label { min-width: 130px; }
@@ -10126,13 +10128,15 @@ window.BL = (function () {
                 ? escapeHtml(t.email)
                 : '<span style="color:#b33939;">' + tt('未补填', '(none)', '(لا)') + '</span>';
             const beta = t.betaAccess ? '<span class="bl-tl-beta">beta</span>' : '';
-            return '<tr>' +
+            // ★ 汉字-222:连点注册留下的多余记录——标「重复」、整行变灰、不给重置按钮
+            const dup = t.duplicate ? '<span class="bl-tl-dup">' + tt('重复', 'Duplicate', 'مكرر') + '</span>' : '';
+            return '<tr' + (t.duplicate ? ' class="bl-tl-duprow"' : '') + '>' +
                 '<td>' + (t.registrationSlot != null ? t.registrationSlot : '·') + '</td>' +
-                '<td>' + escapeHtml(t.username) + beta + '</td>' +
+                '<td>' + escapeHtml(t.username) + beta + dup + '</td>' +
                 '<td>' + emailCell + '</td>' +
                 '<td>' + escapeHtml(t.displayName) + '</td>' +
                 '<td>' + escapeHtml(formatDateTime(t.createdAt)) + '</td>' +
-                '<td>' + (t.username === 'mozhou' ? '' : '<button class="bl-tl-reset" data-u="' + escapeHtml(t.username) + '">🔑 ' + tt('重置密码', 'Reset', 'إعادة تعيين') + '</button>') + '</td>' +
+                '<td>' + ((t.username === 'mozhou' || t.duplicate) ? '' : '<button class="bl-tl-reset" data-u="' + escapeHtml(t.username) + '">🔑 ' + tt('重置密码', 'Reset', 'إعادة تعيين') + '</button>') + '</td>' +
                 '</tr>';
         }).join('');
         wrap.innerHTML = '<table class="bl-tl-table">' + head + body + '</table>';
@@ -10239,6 +10243,7 @@ window.BL = (function () {
               '<div id="blTlTableWrap" style="height:56vh; overflow:auto;"><div class="bl-hint">' + tt('加载中…', 'Loading…', 'جارٍ التحميل…') + '</div></div>' +
             '</div>' +
             '<div class="bl-roster-foot">' +
+              '<button class="bl-btn-ghost bl-tl-cleanup" data-act="cleanup" style="display:none;">🧹 ' + _L34('清理重复账号', 'Remove duplicates', 'حذف المكرر') + '</button>' +
               '<button class="bl-btn-ghost" data-act="close">' + _L34('关闭', 'Close', 'إغلاق') + '</button>' +
               '<button class="bl-btn-primary" data-act="export">⬇ ' + _L34('导出 Excel', 'Export', 'تصدير') + '</button>' +
             '</div>' +
@@ -10254,10 +10259,32 @@ window.BL = (function () {
                 renderTeacherList(overlay);
             };
         });
-        try {
+        const cleanBtn = overlay.querySelector('[data-act="cleanup"]');
+        const _tlLoad = async function () {
             const d = await api('GET', '/api/admin/teachers');
             _teacherListData = Array.isArray(d.teachers) ? d.teachers : [];
             renderTeacherList(overlay);
+            const nDup = _teacherListData.filter(function (t) { return t.duplicate; }).length;
+            if (cleanBtn) { cleanBtn.style.display = nDup ? '' : 'none'; cleanBtn.dataset.n = nDup; }
+        };
+        // ★ 汉字-222:清理连点注册留下的重复记录(只删名下没有班级的;有班级的保留并提示)
+        if (cleanBtn) cleanBtn.onclick = async function () {
+            const n = cleanBtn.dataset.n || '';
+            if (!confirm(tt('要删除 ' + n + ' 条重复的账号记录吗?\n只删多余的那几条,正式账号和它的班级、学生、成绩都不动。删除后不能恢复。',
+                            'Delete ' + n + ' duplicate account record(s)?\nOnly the extra copies are removed; the real account and its classes, students and results stay. This cannot be undone.',
+                            'حذف ' + n + ' سجل مكرر؟ يبقى الحساب الأصلي وبياناته. لا يمكن التراجع.'))) return;
+            cleanBtn.disabled = true;
+            try {
+                const r = await api('POST', '/api/admin/teachers/cleanup-duplicates', {});
+                const nr = (r.removed || []).length, nk = (r.keptWithClasses || []).length;
+                toast(tt('已清理 ' + nr + ' 条', 'Removed ' + nr, 'تم حذف ' + nr) + (nk ? tt(';有 ' + nk + ' 条名下有班级,没删', '; ' + nk + ' kept (have classes)', '; ' + nk + ' محفوظ') : ''), 'success');
+                await _tlLoad();
+            } catch (e) {
+                toast(e.message || tt('清理失败', 'Failed', 'فشل'), 'error');
+            } finally { cleanBtn.disabled = false; }
+        };
+        try {
+            await _tlLoad();
         } catch (e) {
             overlay.querySelector('#blTlTableWrap').innerHTML = '<div class="bl-hint" style="color:#b33939;">' + escapeHtml(e.message || tt('拉取失败', 'Failed', 'فشل')) + '</div>';
         }
@@ -10320,7 +10347,9 @@ window.BL = (function () {
             : tt('注册新账号', 'Sign Up', 'تسجيل جديد');
     }
 
+    let _authBusy = false;   // ★ 汉字-222:防连点——请求没回来之前,再点「注册/登录」不再发第二次
     async function submitAuth() {
+        if (_authBusy) return;
         const username = $('blAuthUsername').value.trim();
         const password = $('blAuthPassword').value;
         if (!username || !password) {
@@ -10341,6 +10370,8 @@ window.BL = (function () {
             body.displayName = $('blAuthDisplayName').value.trim() || username;
         }
 
+        _authBusy = true;
+        const _sb = $('blAuthSubmitBtn'); if (_sb) _sb.disabled = true;
         try {
             const data = await api('POST', endpoint, body);
             state.token = data.token;
@@ -10365,6 +10396,9 @@ window.BL = (function () {
             loadClasses();
         } catch (e) {
             toast(e.message || tt('操作失败', 'Operation failed', 'فشل العملية'), 'error');
+        } finally {
+            _authBusy = false;
+            if (_sb) _sb.disabled = false;
         }
     }
 
