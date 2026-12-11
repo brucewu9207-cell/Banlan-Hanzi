@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- 斑斓汉字(老师端) · 汉字UI-222 (2026-12-10) — 注册/登录防连点;账号名单标出重复账号+一键清理 -->
+<!-- 斑斓汉字(老师端) · 汉字UI-223 (2026-12-11) — 成绩加「形近字」一项 -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
     <title>斑斓汉字</title>
-    <meta name="version" content="汉字UI-222">
+    <meta name="version" content="汉字UI-223">
     <meta name="theme-color" content="#374a42">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
@@ -16,7 +16,7 @@
 
     <!-- ====== 📱 手机端调试浮层：任何JS报错都会在屏幕底部红条显示 ====== -->
     <script>
-console.log('%c[斑斓汉字] 汉字UI-222 已加载', 'color:#374a42;font-weight:bold;font-size:13px;');
+console.log('%c[斑斓汉字] 汉字UI-223 已加载', 'color:#374a42;font-weight:bold;font-size:13px;');
     (function() {
         // 创建错误显示条
         function showError(msg) {
@@ -11881,6 +11881,7 @@ window.BL = (function () {
     // ★ 汉字-220：全部题型一起算成绩（学生端 245 题库）
     //   每个字的成绩里可能有：py 拼音 / comp 部件 / st 结构 / ss 结构同异 / mi 缺什么 /
     //   sc 数笔画 / sn 第几笔 / nm 笔画名称 / wr 书写正误。没抽到的题是 null 或不存在 → 不算进分母。
+    //   ★ 汉字-223：加 lk 形近字；「缺什么」里追问部件意思答错也算 mi 错（学生端已合并）。
     // ═══════════════════════════════════════════════════════════════
     const BL_QTYPES = [
         ['py',   '拼音',     'Pinyin',             'بينيين'],
@@ -11888,6 +11889,7 @@ window.BL = (function () {
         ['st',   '结构',     'Structure',          'البنية'],
         ['ss',   '结构同异', 'Same structure?',    'تشابه البنية'],
         ['mi',   '缺什么',   "What's missing",     'ما الناقص'],
+        ['lk',   '形近字',   'Look-alikes',        'حروف متشابهة'],   // ★ 汉字-223：学生端 部件-251 新题型
         ['sc',   '数笔画',   'Stroke count',       'عدد الشطبات'],
         ['sn',   '第几笔',   'Which stroke',       'أي شطبة'],
         ['nm',   '笔画名称', 'Stroke name',        'اسم الشطبة'],
