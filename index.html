@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 斑斓汉字 · 入口页 v1 (2026-12-14) — 我是老师（斑斓备字）/ 我是学生（斑斓练字） -->
+<!-- 斑斓汉字 · 入口页 v2 (2026-12-14) — 每次都让用户自己选，不记身份（墨舟定：老师和学生都会想看对方的页面） -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="入口-1">
+<meta name="version" content="入口-3">
 <title>斑斓汉字 · Brilliant Hanzi</title>
 <meta name="theme-color" content="#374a42">
 <link rel="icon" href="icon-192.png">
@@ -18,13 +18,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","
   display:flex;align-items:center;justify-content:center;padding:20px}
 .wrap{width:100%;max-width:720px;text-align:center}
 .brand{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:6px}
-.brand img{width:64px;height:64px;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.brand .stone{width:92px;height:auto;flex:none}
 .brand h1{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:2.6rem;letter-spacing:.12em;color:#243a30;font-weight:700}
 .sub{font-family:Georgia,serif;font-style:italic;color:#55675a;letter-spacing:.08em;margin-bottom:6px}
 .ar{direction:rtl;font-size:.92em}
 .q{margin:22px 0 16px;font-size:1.15rem;color:#374a42}
 .q small{display:block;font-size:.8em;color:#55675a;margin-top:2px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cards{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:560px){ .cards{grid-template-columns:1fr} .brand h1{font-size:2.1rem} }
 .card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 14px 18px;border-radius:18px;
   text-decoration:none;color:#fff;box-shadow:0 8px 22px rgba(36,58,48,.25);transition:transform .15s,box-shadow .15s;cursor:pointer;border:none;font:inherit}
@@ -36,32 +36,50 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","
 .card .what{font-size:.86rem;opacity:.92;line-height:1.45}
 .t{background:linear-gradient(160deg,#4a6157,#374a42)}
 .s{background:linear-gradient(160deg,#c48a4f,#b5763a)}
-.going{display:none;margin:14px 0 0;padding:14px;border-radius:14px;background:#fbf8f1;box-shadow:0 4px 14px rgba(0,0,0,.12)}
-.going b{color:#8b2c2c}
-.going button{margin-top:10px;padding:8px 18px;border-radius:10px;border:1.5px solid #374a42;background:#fff;color:#374a42;font-size:.95rem;cursor:pointer}
 .foot{margin-top:22px;font-size:.8rem;color:#55675a}
 .foot a{color:#55675a}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="brand"><img src="icon-192.png" alt=""><h1>斑斓汉字</h1></div>
+  <div class="brand">
+  <!-- 一颗斑斓的石头（墨舟定，替换原 logo） -->
+  <svg class="stone" viewBox="0 0 120 90" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="stClip"><path id="stShape" d="M8 56 C6 40 22 26 46 23 C66 20 82 16 98 25 C114 34 116 56 104 66 C90 78 64 81 42 78 C22 75 9 69 8 56 Z"/></clipPath>
+      <radialGradient id="stBase" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#eae5d8"/><stop offset=".65" stop-color="#cfc8b6"/><stop offset="1" stop-color="#9c9582"/></radialGradient>
+      <radialGradient id="stShine" cx="34%" cy="26%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="stShade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#243a30" stop-opacity=".28"/></linearGradient>
+      <filter id="stSoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".7"/></filter>
+    </defs>
+    <ellipse cx="60" cy="83" rx="46" ry="4.5" fill="#243a30" opacity=".16"/>
+    <path d="M8 56 C6 40 22 26 46 23 C66 20 82 16 98 25 C114 34 116 56 104 66 C90 78 64 81 42 78 C22 75 9 69 8 56 Z" fill="url(#stBase)"/>
+    <g clip-path="url(#stClip)" filter="url(#stSoft)">
+      <!-- 斑斓的纹带（像玛瑙一层层） -->
+      <path d="M-5 44 C20 30 44 40 62 34 C80 28 98 30 125 22 L125 30 C98 38 82 36 64 42 C44 48 20 40 -5 52 Z" fill="#b33939" opacity=".7"/>
+      <path d="M-5 54 C22 44 44 52 66 46 C86 41 104 44 125 38 L125 44 C104 50 86 48 66 53 C44 58 22 52 -5 60 Z" fill="#e8c53a" opacity=".7"/>
+      <path d="M-5 62 C24 54 46 62 68 57 C88 52 106 56 125 50 L125 58 C106 63 88 60 68 65 C46 70 24 64 -5 70 Z" fill="#3a9d8f" opacity=".65"/>
+      <path d="M-5 72 C26 66 48 74 70 69 C90 64 106 68 125 63 L125 72 C106 76 90 73 70 78 C48 82 26 76 -5 80 Z" fill="#374a42" opacity=".55"/>
+      <!-- 斑点 -->
+      <circle cx="30" cy="34" r="4.5" fill="#b5763a"/><circle cx="84" cy="28" r="3.2" fill="#7b5ea7"/>
+      <circle cx="94" cy="58" r="3.8" fill="#b33939"/><circle cx="48" cy="66" r="2.6" fill="#e8c53a"/>
+      <circle cx="20" cy="62" r="2.2" fill="#7b5ea7"/><circle cx="70" cy="30" r="2" fill="#3a9d8f"/>
+    </g>
+    <path d="M8 56 C6 40 22 26 46 23 C66 20 82 16 98 25 C114 34 116 56 104 66 C90 78 64 81 42 78 C22 75 9 69 8 56 Z" fill="url(#stShade)"/>
+    <path d="M8 56 C6 40 22 26 46 23 C66 20 82 16 98 25 C114 34 116 56 104 66 C90 78 64 81 42 78 C22 75 9 69 8 56 Z" fill="url(#stShine)"/>
+    <path d="M8 56 C6 40 22 26 46 23 C66 20 82 16 98 25 C114 34 116 56 104 66 C90 78 64 81 42 78 C22 75 9 69 8 56 Z" fill="none" stroke="#243a30" stroke-opacity=".2" stroke-width="1"/>
+  </svg>
+  <h1>斑斓汉字</h1></div>
   <div class="sub">Brilliant Hanzi · <span class="ar">برلنت هانزي</span></div>
 
-  <div class="going" id="going">
-    正在进入 <b id="going-app"></b> …
-    <div style="font-size:.85rem;color:#55675a;margin-top:2px">Opening… · <span class="ar">جارٍ الفتح…</span></div>
-    <button type="button" onclick="stay()">不是我，换一个身份 · Switch</button>
-  </div>
-  <div class="q">你是谁？<small>Who are you? · <span class="ar">من أنت؟</span></small></div>
   <div class="cards">
-    <button type="button" class="card t" onclick="go('teacher',true)">
+    <button type="button" class="card t" onclick="go('teacher')">
       <span class="ic">👨‍🏫</span>
       <span class="who">我是老师<small>I'm a teacher · <span class="ar">أنا معلّم</span></small></span>
       <span class="app">斑斓备字</span>
       <span class="what">备课 · 布置任务 · 看成绩<br>Lessons · Tasks · Results</span>
     </button>
-    <button type="button" class="card s" onclick="go('student',true)">
+    <button type="button" class="card s" onclick="go('student')">
       <span class="ic">🧒</span>
       <span class="who">我是学生<small>I'm a student · <span class="ar">أنا طالب</span></small></span>
       <span class="app">斑斓练字</span>
@@ -70,36 +88,21 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","
   </div>
 
 
-  <div class="foot">记住你的选择，下次直接进入 · 想换身份：打开 <a href="?choose">banlan-hanzi.vercel.app/?choose</a></div>
+  <div class="foot">老师、学生都可以点进去看看对方的页面<br>Teachers and students can open either side</div>
 </div>
 <script>
-// ★ 入口页逻辑（大白话）：
-//   · 链接带 ?teacher / ?student → 直接进去，并记住
-//   · 带 ?choose → 只显示两个按钮，不自动跳
-//   · 选过一次 → 下次打开 1.5 秒后自动进去（中间可以点「换一个身份」）
-//   · 没选过、但这台设备登录过老师端（同一个网站，有 bl_token）→ 当作老师
+// ★ 入口页 v2（墨舟定）：不记身份、不自动跳 —— 每次打开都让用户自己点；老师和学生都可能想看对方的页面
+//   · 链接带 ?teacher / ?student → 直接进去（只这一次，不记住）
 var URLS = { teacher: '/teacher', student: 'https://banlan-bujian.vercel.app/' };
-var NAMES = { teacher: '斑斓备字', student: '斑斓练字' };
-var KEY = 'banlan_role', timer = null;
-function save(r){ try{ localStorage.setItem(KEY, r); }catch(e){} }
-function load(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
-function go(role, remember){
-  if(remember) save(role);
+function go(role){
   var u = URLS[role]; if(location.protocol === 'file:' && role === 'teacher') u = 'teacher.html';
   location.href = u;
 }
-function stay(){ if(timer) clearTimeout(timer); timer = null; document.getElementById('going').style.display = 'none'; try{ localStorage.removeItem(KEY); }catch(e){} }
+try{ localStorage.removeItem('banlan_role'); }catch(e){}   // 清掉 v1 记过的身份
 (function(){
   var q = location.search;
-  if(/[?&]teacher\b/.test(q)) return go('teacher', true);
-  if(/[?&]student\b/.test(q)) return go('student', true);
-  if(/[?&]choose\b/.test(q)) return;
-  var r = load();
-  if(!r){ try{ if(localStorage.getItem('bl_token') || localStorage.getItem('bl_tester_unlocked')) r = 'teacher'; }catch(e){} }
-  if(r !== 'teacher' && r !== 'student') return;
-  document.getElementById('going-app').textContent = NAMES[r];
-  document.getElementById('going').style.display = 'block';
-  timer = setTimeout(function(){ go(r, true); }, 1500);
+  if(/[?&]teacher\b/.test(q)) return go('teacher');
+  if(/[?&]student\b/.test(q)) return go('student');
 })();
 </script>
 </body>

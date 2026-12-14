@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- 斑斓汉字(老师端) · 汉字UI-225 (2026-12-14) — 入口页上线：老师端改名斑斓备字、搬到 /teacher -->
+<!-- 斑斓汉字(老师端) · 汉字UI-226 (2026-12-14) — 音乐默认关闭；入口页换斑斓石头 -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
     <title>斑斓备字</title>
-    <meta name="version" content="汉字UI-225">
+    <meta name="version" content="汉字UI-226">
     <meta name="theme-color" content="#374a42">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
@@ -16,7 +16,7 @@
 
     <!-- ====== 📱 手机端调试浮层：任何JS报错都会在屏幕底部红条显示 ====== -->
     <script>
-console.log('%c[斑斓汉字] 汉字UI-225 已加载', 'color:#374a42;font-weight:bold;font-size:13px;');
+console.log('%c[斑斓汉字] 汉字UI-226 已加载', 'color:#374a42;font-weight:bold;font-size:13px;');
     (function() {
         // 创建错误显示条
         function showError(msg) {
@@ -4456,7 +4456,7 @@ console.log('%c[斑斓汉字] 汉字UI-225 已加载', 'color:#374a42;font-weigh
 </div>
 <!-- ====== 双语切换器结束 ====== -->
 <!-- 背景音乐：HTML5 Audio，源地址由 MUSIC_URL 统一配置 -->
-<audio id="bgmAudio" loop autoplay preload="auto" playsinline style="display:none;"></audio>
+<audio id="bgmAudio" loop preload="none" playsinline style="display:none;"></audio>   <!-- ★ 汉字-226：音乐默认关闭（墨舟定），点 ♪ 才开始加载、播放 -->
 
 
 <!-- 全局水墨晕染装饰层 -->
@@ -7990,7 +7990,7 @@ console.log('%c[斑斓汉字] 汉字UI-225 已加载', 'color:#374a42;font-weigh
 
         audio.loop = true;
         audio.setAttribute('playsinline', '');
-        audio.src = MUSIC_URL;
+        // ★ 汉字-226：音乐默认关闭 —— 不预先加载、不自动播放；点 ♪ 按钮时 toggleBgm 才设 src 并播放
         if (vol) audio.volume = Number(vol.value) / 100;
 
         if (!audio.dataset.bgmBound) {
@@ -8002,15 +8002,12 @@ console.log('%c[斑斓汉字] 汉字UI-225 已加载', 'color:#374a42;font-weigh
             audio.addEventListener('canplay', function() {
                 bgmEngineReady = true;
                 updateBgmUi();
-                tryAutoplayBgm();
             });
             audio.addEventListener('loadeddata', updateBgmUi);
             audio.addEventListener('error', function() { onBgmLoadError(); });
         }
 
         updateBgmUi();
-        audio.load();
-        tryAutoplayBgm();
     }
 
     // 汉字-131: 手机端(≤600px)把音乐控件搬到搜索框「你好」正下方;桌面端留 body 顶部浮右上(fixed)。
