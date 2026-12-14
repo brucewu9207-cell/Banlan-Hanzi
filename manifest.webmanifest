@@ -1,9 +1,9 @@
 {
-  "name": "斑斓汉字",
-  "short_name": "斑斓汉字",
+  "name": "斑斓备字",
+  "short_name": "斑斓备字",
   "description": "笔顺动画 + 汉字拆解 · 老师端教学工具",
   "lang": "zh-CN",
-  "start_url": "./",
+  "start_url": "./teacher",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

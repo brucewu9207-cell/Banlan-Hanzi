@@ -1,6 +1,6 @@
 /* 斑斓汉字(老师端) · 离线缓存引擎(service worker) */
-const CACHE = 'banlan-hanzi-v47';
-const CORE = ['./', './index.html', './manifest.webmanifest',
+const CACHE = 'banlan-hanzi-v48';   // 汉字-225：老师端搬到 /teacher，首页是入口页
+const CORE = ['./', './index.html', './teacher', './teacher.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './apple-touch-icon-180.png'];
 
 self.addEventListener('install', e => {
@@ -27,7 +27,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(
       fetch(req)
         .then(res => { const cp = res.clone(); caches.open(CACHE).then(c => c.put(req, cp)); return res; })
-        .catch(() => caches.match(req).then(r => r || caches.match('./index.html')))
+        .catch(() => caches.match(req).then(r => r || caches.match(/\/teacher/.test(url.pathname) ? './teacher' : './index.html')))
     );
     return;
   }
