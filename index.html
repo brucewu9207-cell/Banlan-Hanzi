@@ -1,31 +1,162 @@
 <!DOCTYPE html>
-<!-- 斑斓汉字 · 入口页 v2 (2026-12-14) — 每次都让用户自己选，不记身份（墨舟定：老师和学生都会想看对方的页面） -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="入口-3">
+<meta name="version" content="入口-4">
 <title>斑斓汉字 · Brilliant Hanzi</title>
 <meta name="theme-color" content="#374a42">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
 <style>
-/* 入口页：只有两个大按钮。纸墨风，墨绿 #374a42 / 竹黄 #b5763a / 猪肝红 #8b2c2c */
+/* 入口页：两个大按钮 + 右上角（反馈 / 汉字基本结构 / 语言）。纸墨风，墨绿 #374a42 / 竹黄 #b5763a / 猪肝红 #8b2c2c */
+:root{--bg-main:#b8cec4;--bamboo:#b5763a;--bamboo-light:#d4975a;--ink-dark:#2c2416}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
+html,body{min-height:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Segoe UI",sans-serif;
-  background:radial-gradient(ellipse at top,#e9f0ec 0%,#c9d8cf 55%,#9fb5a8 100%);color:#243a30;
-  display:flex;align-items:center;justify-content:center;padding:20px}
+  background:radial-gradient(ellipse at top,#e9f0ec 0%,#c9d8cf 55%,#9fb5a8 100%) fixed;color:#243a30;
+  min-height:100vh;display:flex;flex-direction:column}
+body.lang-mode-en .lang-ar{display:none !important}
+body.lang-mode-ar .lang-en{display:none !important}
+/* ── 右上角三个按钮（样式同斑斓练字顶栏） ── */
+.topbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:14px 16px 10px;position:relative;z-index:20}
+.tbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;min-height:46px;padding:6px 16px;border-radius:9px;border:1px solid rgba(255,255,255,.2);
+  background:rgba(55,74,66,.9);color:#fff;font-family:'Noto Serif SC','STSong','宋体',serif;font-size:1.05rem;cursor:pointer;transition:background .15s}
+.tbtn:hover{background:#2f4038}
+.tbtn .r1{display:inline-flex;align-items:center;column-gap:6px}
+.tbtn .r1 svg{width:16px;height:16px}
+.tbtn .tr{font-size:.8em;opacity:.85}
+#structBtn{animation:blGlowPulse 2.4s ease-in-out infinite}   /* 同斑斓练字：朱砂红呼吸光晕，提醒这里能点开 */
+.langsw{display:flex;gap:3px;background:rgba(255,255,255,.92);border:1px solid rgba(0,0,0,.16);border-radius:22px;padding:4px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.langsw button{border:none;background:none;border-radius:18px;padding:8px 16px;font:700 1rem -apple-system,"Segoe UI",sans-serif;color:#374a42;cursor:pointer}
+.langsw button.on{background:#b5763a;color:#fff}
+/* ── 汉字基本结构（从斑斓练字原样搬来） ── */
+.struct-bar-body{font-family:'Noto Serif SC','STSong','宋体',serif;color:var(--ink-dark)}
+.lang-swap{display:inline-grid;vertical-align:baseline}
+.lang-swap>*{grid-area:1/1;text-align:start}
+.lang-swap-block{display:grid;justify-items:center;align-items:center}
+.lang-swap-block>*{grid-area:1/1}
+.struct-card-en{min-height:3.6em;display:flex;flex-direction:column;justify-content:center;word-break:break-word}
+.struct-bar-body{max-height:0;overflow:hidden;
+  transition:max-height .4s cubic-bezier(.4,0,.2,1);
+  background:var(--bg-main);}
+.struct-bar-body.open{max-height:320px}
+.struct-fs-bar,.struct-fs-titlebar{display:none}
+@media (max-width:768px){
+  .struct-bar-body.open{position:fixed !important;inset:0;z-index:9000;max-height:none !important;height:100vh;height:100dvh;overflow-y:auto;background:#fff;padding:0 0 24px;display:flex;flex-direction:column}
+  .struct-fs-bar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:3;flex:0 0 auto;background:#fff;padding:10px 14px 12px;border-bottom:2px solid rgba(0,0,0,0.12)}
+  .struct-fs-back{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;line-height:1.15;background:var(--bamboo);color:#fff;border:1px solid rgba(255,255,255,0.3);border-radius:9px;padding:6px 14px;font-family:inherit;font-size:0.9rem;font-weight:700;cursor:pointer;white-space:nowrap}
+  .struct-fs-title{display:flex;flex-direction:column;align-items:center;line-height:1.15;font-size:1.05rem;font-weight:700;color:var(--ink-dark);white-space:nowrap}
+  .struct-fs-back .fs-tr,.struct-fs-title .fs-tr{font-size:0.64em;font-weight:400;opacity:0.85;margin-top:1px;letter-spacing:0}
+  .struct-bar-body.open .struct-grid{margin-bottom:auto}
+  .struct-fs-titlebar{display:flex;justify-content:center;flex:0 0 auto;margin-top:auto;padding:6px 14px 0}
+  .struct-fs-titlebar .struct-fs-title{font-size:1.5rem}
+  .struct-fs-titlebar .struct-fs-title .fs-tr{font-size:0.5em}
+  .struct-bar-body.open .struct-grid{margin-top:16px}
+  .sg-label{font-size:0.68rem !important}
+}
+.struct-grid{display:flex;align-items:stretch;gap:6px;
+  padding:14px 16px 18px;   
+  width:100%;box-sizing:border-box;}
+.sg{display:flex;flex-direction:column;border-radius:10px;padding:4px 5px 3px;box-sizing:border-box;box-shadow:0 4px 12px rgba(20,40,30,0.28)}
+.sg-label{text-align:center;color:#fff;font-size:1.44rem;font-weight:700;letter-spacing:0.05em;padding:1px 0 3px;opacity:1}
+.sg-row{display:flex;flex:1;gap:0}
+.sg>.sg-row>.struct-card{border-right:none;flex:1 1 0;min-width:0}
+.sg-solo{justify-content:center}
+.sg-solo .struct-card-name{visibility:hidden}
+.struct-card{display:flex;flex-direction:column;align-items:center;position:relative;
+  padding:6px 4px;
+  border-right:1px solid rgba(255,255,255,0.07);
+  cursor:pointer;                              
+  transition:background .2s, transform .2s;}
+.struct-card:last-child{border-right:none}
+.struct-card:hover{background:rgba(20,40,30,0.55);border-radius:6px;transform:translateY(-3px)}
+.struct-card-num{display:block;position:absolute;left:3px;top:3px;z-index:1;   
+  font-size:1.1rem;color:rgba(255,255,255,0.92);
+  font-family:Georgia,serif;line-height:1;font-weight:400;}
+.sg-solo .struct-card-num{display:none}
+.struct-card-svg{width:66px;height:66px;margin-bottom:3px;flex-shrink:0}
+.struct-card-name{display:none;order:-1;font-size:0.72rem;font-weight:400;color:#ffffff;text-align:center;line-height:1.2;margin-bottom:3px;letter-spacing:0.01em}
+.struct-card-en{font-size:0.8rem;color:#ffffff;text-align:center;font-family:Georgia,serif;font-style:italic;font-weight:700;line-height:1.2;margin-bottom:2px}
+.struct-card-ex{font-size:0.78rem;color:rgba(240,240,240,0.85);text-align:center;line-height:1.4;font-weight:700;letter-spacing:0.04em}
+.struct-card .lang-swap-block{display:none;align-items:start}
+.sg-label .lang-swap-block{font-size:0.72em;font-weight:800;opacity:1;letter-spacing:0.02em;margin-top:3px}
+.sap-pop{position:fixed;z-index:9500;left:0;top:0;   background:rgba(255,255,255,0.97);border-radius:22px;box-shadow:0 18px 54px rgba(20,40,30,0.45);padding:30px 46px 24px;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(8px) scale(0.94);transform-origin:top center;transition:opacity .2s ease, transform .2s ease}
+.sap-pop.open{opacity:1;visibility:visible;transform:none}
+.sap-row{display:flex;gap:40px;align-items:flex-start}
+.sap-char{display:flex;flex-direction:column;align-items:center}
+.sap-stage{position:relative;width:184px;height:184px}
+.sap-piece{position:absolute;inset:0;transition:transform .7s cubic-bezier(.4,0,.2,1), opacity .55s ease}
+.sap-piece-inner{position:relative;width:100%;height:100%}
+.sap-piece-inner svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sap-py{font-family:Georgia,serif;font-style:italic;font-size:38px;font-weight:700;color:#2a3a30;margin-top:10px;line-height:1}
+@media (max-width:900px){
+  .struct-grid{display:flex;flex-direction:column;gap:6px;padding:8px 10px 10px}
+  .sg{display:flex !important;flex-direction:row;align-items:center;width:100%;flex:none !important;gap:6px;padding:4px 8px;border-radius:9px;box-shadow:0 2px 6px rgba(20,40,30,0.22)}
+  .sg-label{display:block;flex:0 0 66px;text-align:center;font-size:0.8rem;line-height:1.15;letter-spacing:0;padding:0;margin:0}
+  .sg-label .lang-swap-block{font-size:0.62em;margin-top:1px}
+  .sg-row{display:flex !important;flex:1 1 auto;flex-wrap:wrap;gap:4px;justify-content:center;margin:0}
+  .sg>.sg-row>.struct-card{flex:0 0 48%;min-width:0;border-right:none}
+  .sg .struct-card{display:grid !important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:5px;row-gap:0;padding:3px 5px;border-right:none}
+  .sg .struct-card>.struct-card-svg{grid-column:1;grid-row:1 / span 2;align-self:center;margin:0}
+  .sg .struct-card>.struct-card-name{grid-column:2;grid-row:1;text-align:center;align-self:end;margin:0;line-height:1.15}
+  .sg .struct-card>.lang-swap-block{grid-column:2;grid-row:2;justify-items:center;text-align:center;align-self:start;margin:0}
+  .sg .struct-card>.lang-swap-block .struct-card-en{margin:0;line-height:1.1}
+  .sg .struct-card>.struct-card-ex{grid-column:3;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;margin:0;padding-left:2px}
+  .sg .struct-card-ex .ex-sep{display:none}
+  .sg .struct-card-ex .ex-c{display:block}
+  .sg-solo .sg-row{justify-content:flex-start}
+  .struct-bar-body{background:#ffffff}
+  .struct-card-name{display:block}
+  .struct-card-num{display:none}
+  .struct-card .lang-swap-block{display:grid}
+  .sg-solo .struct-card-name{visibility:visible}
+  .struct-bar-body.open{max-height:1600px}
+}
+@media (max-width:500px){
+  .struct-grid{padding:6px 12px 10px;}
+  .struct-bar-body.open{max-height:1600px}
+  .struct-card{padding:3px 2px}
+  .struct-card-num{font-size:0.84rem;margin-bottom:0}
+  .struct-card-svg{width:40px;height:40px;margin-bottom:2px}
+  .struct-card-name{font-size:0.45rem;margin-bottom:0;line-height:1.15}
+  .struct-card-en{font-size:0.48rem;margin-bottom:1px;line-height:1.15}
+  .struct-card-ex{font-size:0.47rem;line-height:1.2}
+}
+@keyframes blGlowPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0),0 0 0 0 rgba(200,75,47,0);}
+  50%{box-shadow:0 0 0 3px rgba(255,255,255,0.5),0 0 22px 9px rgba(200,75,47,0.95);}
+}
+@keyframes blStickerBlink{0%,100%{opacity:0.35;}50%{opacity:1;}}
+.struct-card-guide{position:relative;}
+.struct-card-guide .struct-card-svg{border-radius:12px;animation:blGlowPulse 2.4s ease-in-out infinite;}
+@media (prefers-reduced-motion:reduce){
+  .struct-card-guide .struct-card-svg{animation:none;box-shadow:0 0 0 3px rgba(255,255,255,0.4),0 0 18px 6px rgba(200,75,47,0.7);}
+  .struct-guide-sticker{animation:none !important;}
+}
+.struct-guide{position:absolute;z-index:3;pointer-events:none;display:flex;flex-direction:column;gap:0;}
+.struct-guide-sticker{display:inline-block;background:#b33939;color:#fff;font-size:0.52rem;font-weight:700;padding:2px 6px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,0.28);letter-spacing:0.05em;line-height:1.15;text-align:center;transform:rotate(8deg);font-style:normal;animation:blStickerBlink 2.4s ease-in-out infinite;}
+.struct-guide-sticker .lang-swap{display:block;font-size:0.78em;opacity:0.92;font-weight:600;font-family:Georgia,serif;}
+.struct-guide-arrow{width:15px;height:15px;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.3));}
+@media (min-width:769px){
+  .struct-guide{top:-38px;left:22px;right:auto;align-items:center;}
+  .struct-guide-sticker{font-size:0.68rem;padding:3px 8px;}
+  .struct-guide-arrow{margin:1px 0 0 2px;transform:rotate(-25deg);}
+}
+@media (max-width:768px){
+  .struct-guide{top:50%;left:-58px;right:auto;transform:translateY(-58%);flex-direction:row;align-items:center;}
+  .struct-guide-arrow{transform:scaleX(-1) rotate(55deg);margin:14px 0 0 2px;}
+}
+.struct-card-en{min-height:3.6em;display:flex;flex-direction:column;justify-content:center;word-break:break-word}
+/* ── 中间两个大按钮 ── */
+.main{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 20px 30px}
 .wrap{width:100%;max-width:720px;text-align:center}
 .brand{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:6px}
 .brand .stone{width:92px;height:auto;flex:none}
 .brand h1{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:2.6rem;letter-spacing:.12em;color:#243a30;font-weight:700}
 .sub{font-family:Georgia,serif;font-style:italic;color:#55675a;letter-spacing:.08em;margin-bottom:6px}
 .ar{direction:rtl;font-size:.92em}
-.q{margin:22px 0 16px;font-size:1.15rem;color:#374a42}
-.q small{display:block;font-size:.8em;color:#55675a;margin-top:2px}
 .cards{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media (max-width:560px){ .cards{grid-template-columns:1fr} .brand h1{font-size:2.1rem} }
 .card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 14px 18px;border-radius:18px;
   text-decoration:none;color:#fff;box-shadow:0 8px 22px rgba(36,58,48,.25);transition:transform .15s,box-shadow .15s;cursor:pointer;border:none;font:inherit}
 .card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(36,58,48,.3)}
@@ -37,11 +168,138 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","
 .t{background:linear-gradient(160deg,#4a6157,#374a42)}
 .s{background:linear-gradient(160deg,#c48a4f,#b5763a)}
 .foot{margin-top:22px;font-size:.8rem;color:#55675a}
-.foot a{color:#55675a}
+@media (max-width:768px){
+  .topbar{justify-content:center;flex-wrap:wrap;padding:12px 10px 6px}
+  .tbtn{min-height:42px;padding:4px 10px;font-size:.9rem}
+  .langsw button{padding:6px 12px;font-size:.88rem}
+  .main{align-items:flex-start;padding-top:14px}
+  .cards{grid-template-columns:1fr} .brand h1{font-size:2.1rem}
+}
+/* ── 反馈弹窗 ── */
+.mask{position:fixed;inset:0;background:rgba(20,30,25,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:9600}
+.mask.open{display:flex}
+.panel{background:#f7f3ea;border-radius:16px;width:100%;max-width:760px;height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid rgba(0,0,0,.08)}
+.ph h2{flex:1;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:1.4rem;color:#243a30}
+.ph h2 small{font-family:Georgia,serif;font-size:.62em;color:#55675a;margin-left:8px;font-weight:400}
+.ph a,.ph button{border:1px solid rgba(55,74,66,.3);background:#fff;color:#374a42;border-radius:8px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer;text-decoration:none}
+.ph .x{font-size:1.2rem;line-height:1;padding:4px 10px}
+.panel iframe{flex:1;width:100%;border:none;display:block}
 </style>
 </head>
 <body>
-<div class="wrap">
+<!-- ★ 入口-4（墨舟定）：右上角 反馈 / 汉字基本结构 / 语言；语言同时管斑斓备字和斑斓练字 -->
+<div class="topbar">
+  <button type="button" class="tbtn" onclick="openFb()"><span class="r1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>反馈</span><span class="tr"><span class="lang-en">Feedback</span><span class="lang-ar">ملاحظات</span></span></button>
+  <button type="button" class="tbtn" id="structBtn" onclick="toggleStruct()"><span class="r1">汉字基本结构</span><span class="tr"><span class="lang-en">Basic Hanzi Structures</span><span class="lang-ar">البنى الأساسية للحروف</span></span></button>
+  <div class="langsw" role="group" aria-label="Language"><button type="button" data-l="en" onclick="setLang('en')">EN</button><button type="button" data-l="ar" onclick="setLang('ar')">عربي</button></div>
+</div>
+
+<!-- ══ 13 种汉字结构：从斑斓练字原样搬来（点卡片 → 部件拼合成字动画） ══ -->
+<div class="struct-bar-body" id="struct-body">
+    <!-- ★ 联动-136:手机端整屏弹出页顶栏(返回主页+标题);桌面端 display:none 不显示 -->
+    <div class="struct-fs-bar"><button class="struct-fs-back" onclick="event.stopPropagation();toggleStruct()"><span class="fs-zh">‹ 返回</span><span class="lang-swap fs-tr"><span class="lang-en">Back</span><span class="lang-ar">الرئيسية</span></span></button></div>
+    <!-- ★ 联动-140:大标题放在 6 个组上面 -->
+    <div class="struct-fs-titlebar"><span class="struct-fs-title"><span class="fs-zh">汉字基本结构</span><span class="lang-swap fs-tr"><span class="lang-en">Basic Structures</span><span class="lang-ar" dir="rtl">البنى الأساسية</span></span></span></div>
+    <div class="struct-grid">
+      <div class="sg sg-solo" style="flex:1;background:#5f7a86"><div class="sg-label">1 独体字<span class="lang-swap-block"><span class="lang-en">Single-comp.</span><span class="lang-ar" dir="rtl">مفرد</span></span></div><div class="sg-row"><div class="struct-card">
+        <div class="struct-card-num">1</div>
+        <svg class="struct-card-svg" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.12)"/></svg>
+        <div class="struct-card-name">独体字</div>
+        <div class="lang-swap-block"><div class="struct-card-en lang-en">Single-component</div><div class="struct-card-en lang-ar" dir="rtl">مفرد</div></div>
+        <div class="struct-card-ex">口、大</div></div></div></div>
+      <div class="sg sg-solo" style="flex:1;background:#685b63"><div class="sg-label">2 左右<span class="lang-swap-block"><span class="lang-en">Left-right</span><span class="lang-ar" dir="rtl">يسار-يمين</span></span></div><div class="sg-row"><div class="struct-card">
+        <div class="struct-card-num">①</div>
+        <svg class="struct-card-svg" viewBox="0 0 48 48">
+          <rect x="6" y="6" width="16" height="36" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.12)"/>
+          <rect x="26" y="6" width="16" height="36" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.2)"/>
+        </svg>
+        <div class="struct-card-name">左右结构</div>
+        <div class="lang-swap-block"><div class="struct-card-en lang-en">Left-right</div><div class="struct-card-en lang-ar" dir="rtl">يسار-يمين</div></div>
+        <div class="struct-card-ex">你、好</div></div></div></div>
+      <div class="sg sg-solo" style="flex:1;background:rgba(20,40,30,0.55)"><div class="sg-label">3 上下<span class="lang-swap-block"><span class="lang-en">Up-down</span><span class="lang-ar" dir="rtl">أعلى-أسفل</span></span></div><div class="sg-row"><div class="struct-card">
+        <div class="struct-card-num">①</div>
+        <svg class="struct-card-svg" viewBox="0 0 48 48">
+          <rect x="6" y="6" width="36" height="16" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.12)"/>
+          <rect x="6" y="26" width="36" height="16" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.2)"/>
+        </svg>
+        <div class="struct-card-name">上下结构</div>
+        <div class="lang-swap-block"><div class="struct-card-en lang-en">Up-down</div><div class="struct-card-en lang-ar" dir="rtl">أعلى-أسفل</div></div>
+        <div class="struct-card-ex">爸、家</div></div></div></div>
+      <div class="sg" style="flex:6;background:#827560"><div class="sg-label">4 半包围<span class="lang-swap-block"><span class="lang-en">Semi-enclosed</span><span class="lang-ar" dir="rtl">شبه محاط</span></span></div><div class="sg-row"><div class="struct-card struct-card-guide">
+        <!-- 部件-203:墨舟指定只给这张卡加「呼吸光晕+点我贴纸+箭头」引导(点卡片弹拼字演示,学生不知道能点) -->
+        <span class="struct-guide" aria-hidden="true"><span class="struct-guide-sticker">点我<span class="lang-swap"><span class="lang-en">Click me</span><span class="lang-ar" dir="rtl">اضغطني</span></span></span><svg class="struct-guide-arrow" viewBox="0 0 24 24"><path d="M19 3 C16 9 12 13 7 16" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M11 16.6 L6.2 16.9 L8.4 12.6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="struct-card-num">①</div>
+        <svg class="struct-card-svg" viewBox="0 0 48 48">
+          <path d="M6,6 L42,6 L42,42" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="none" stroke-dasharray="3,2"/>
+          <rect x="9" y="21" width="18" height="18" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.2)"/>
+        </svg>
+        <div class="struct-card-name">右上包围</div>
+        <div class="lang-swap-block"><div class="struct-card-en lang-en">Up-right surrounded</div><div class="struct-card-en lang-ar" dir="rtl">محاط أعلى اليمين</div></div>
+        <div class="struct-card-ex">可、句</div></div><div class="struct-card">
+        <div class="struct-card-num">②</div>
+        <svg class="struct-card-svg" viewBox="0 0 48 48">
+          <path d="M42,6 L6,6 L6,42" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="none" stroke-dasharray="3,2"/>
+          <rect x="21" y="21" width="18" height="18" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.2)"/>
+        </svg>
+        <div class="struct-card-name">左上包围</div>
+        <div class="lang-swap-block"><div class="struct-card-en lang-en">Left-up surrounded</div><div class="struct-card-en lang-ar" dir="rtl">محاط أعلى اليسار</div></div>
+        <div class="struct-card-ex">历、病</div></div><div class="struct-card">
+        <div class="struct-card-num">③</div>
+        <svg class="struct-card-svg" viewBox="0 0 48 48">
+          <path d="M6,6 L6,42 L42,42" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="none" stroke-dasharray="3,2"/>
+          <rect x="21" y="9" width="18" height="18" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.2)"/>
+        </svg>
+        <div class="struct-card-name">左下包围</div>
+        <div class="lang-swap-block"><div class="struct-card-en lang-en">Left-down surrounded</div><div class="struct-card-en lang-ar" dir="rtl">محاط أسفل اليسار</div></div>
+        <div class="struct-card-ex">这、进</div></div><div class="struct-card">
+        <div class="struct-card-num">④</div>
+        <svg class="struct-card-svg" viewBox="0 0 48 48">
+          <path d="M6,42 L6,6 L42,6 L42,42" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.12)" stroke-dasharray="3,2"/>
+          <rect x="14" y="22" width="20" height="18" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.2)"/>
+        </svg>
+        <div class="struct-card-name">左上右包围</div>
+        <div class="lang-swap-block"><div class="struct-card-en lang-en">Left-up-right surrounded</div><div class="struct-card-en lang-ar" dir="rtl">محاط يسار-أعلى-يمين</div></div>
+        <div class="struct-card-ex">问、间</div></div><div class="struct-card">
+        <div class="struct-card-num">⑤</div>
+        <svg class="struct-card-svg" viewBox="0 0 48 48">
+          <path d="M6,6 L6,42 L42,42 L42,6" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.12)" stroke-dasharray="3,2"/>
+          <rect x="14" y="8" width="20" height="20" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.2)"/>
+        </svg>
+        <div class="struct-card-name">左右下包围</div>
+        <div class="lang-swap-block"><div class="struct-card-en lang-en">Left-right-down surrounded</div><div class="struct-card-en lang-ar" dir="rtl">محاط يسار-يمين-أسفل</div></div>
+        <div class="struct-card-ex">画、函</div></div><div class="struct-card">
+        <div class="struct-card-num">⑥</div>
+        <svg class="struct-card-svg" viewBox="0 0 48 48">
+          <path d="M42,6 L6,6 L6,42 L42,42" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.12)" stroke-dasharray="3,2"/>
+          <rect x="18" y="14" width="22" height="20" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.2)"/>
+        </svg>
+        <div class="struct-card-name">上左下包围</div>
+        <div class="lang-swap-block"><div class="struct-card-en lang-en">Top-left-bottom surrounded</div><div class="struct-card-en lang-ar" dir="rtl">محاط أعلى-يسار-أسفل</div></div>
+        <div class="struct-card-ex">区、医</div></div></div></div>
+      <div class="sg sg-solo" style="flex:1;background:rgba(20,40,30,0.55)"><div class="sg-label">5 全包围<span class="lang-swap-block"><span class="lang-en">Fully-enclosed</span><span class="lang-ar" dir="rtl">محاط كلّياً</span></span></div><div class="sg-row"><div class="struct-card">
+        <div class="struct-card-num">12</div>
+        <svg class="struct-card-svg" viewBox="0 0 48 48">
+          <rect x="6" y="6" width="36" height="36" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.12)" stroke-dasharray="3,2"/>
+          <rect x="15" y="15" width="18" height="18" rx="1" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.28)"/>
+        </svg>
+        <div class="struct-card-name">全包围</div>
+        <div class="lang-swap-block"><div class="struct-card-en lang-en">Fully-enclosed</div><div class="struct-card-en lang-ar" dir="rtl">محاط كلّياً</div></div>
+        <div class="struct-card-ex">回、国</div></div></div></div>
+      <div class="sg sg-solo" style="flex:1;background:#5a5f5d"><div class="sg-label">6 品字结构<span class="lang-swap-block"><span class="lang-en">Repeated-comp.</span><span class="lang-ar" dir="rtl">مكرّر</span></span></div><div class="sg-row"><div class="struct-card">
+        <div class="struct-card-num">13</div>
+        <svg class="struct-card-svg" viewBox="0 0 48 48">
+          <rect x="18" y="5" width="12" height="12" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.2)"/>
+          <rect x="8" y="23" width="12" height="12" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.12)"/>
+          <rect x="28" y="23" width="12" height="12" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.12)"/>
+        </svg>
+        <div class="struct-card-name">品字结构</div>
+        <div class="lang-swap-block"><div class="struct-card-en lang-en">Repeated-comp.</div><div class="struct-card-en lang-ar" dir="rtl">مكرّر</div></div>
+        <div class="struct-card-ex">品、森</div></div></div></div>
+    </div>
+  </div>
+
+<div class="main"><div class="wrap">
   <div class="brand">
   <!-- 一颗斑斓的石头（墨舟定，替换原 logo） -->
   <svg class="stone" viewBox="0 0 120 90" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -70,35 +328,261 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","
     <path d="M8 56 C6 40 22 26 46 23 C66 20 82 16 98 25 C114 34 116 56 104 66 C90 78 64 81 42 78 C22 75 9 69 8 56 Z" fill="none" stroke="#243a30" stroke-opacity=".2" stroke-width="1"/>
   </svg>
   <h1>斑斓汉字</h1></div>
-  <div class="sub">Brilliant Hanzi · <span class="ar">برلنت هانزي</span></div>
-
+  <div class="sub"><span class="lang-en">Brilliant Hanzi</span><span class="lang-ar ar">برلنت هانزي</span></div>
   <div class="cards">
     <button type="button" class="card t" onclick="go('teacher')">
       <span class="ic">👨‍🏫</span>
-      <span class="who">我是老师<small>I'm a teacher · <span class="ar">أنا معلّم</span></small></span>
+      <span class="who">我是老师<small><span class="lang-en">I'm a teacher</span><span class="lang-ar ar">أنا معلّم</span></small></span>
       <span class="app">斑斓备字</span>
-      <span class="what">备课 · 布置任务 · 看成绩<br>Lessons · Tasks · Results</span>
+      <span class="what">备课 · 布置任务 · 看成绩<br><span class="lang-en">Lessons · Tasks · Results</span><span class="lang-ar ar">الدروس · الواجبات · النتائج</span></span>
     </button>
     <button type="button" class="card s" onclick="go('student')">
       <span class="ic">🧒</span>
-      <span class="who">我是学生<small>I'm a student · <span class="ar">أنا طالب</span></small></span>
+      <span class="who">我是学生<small><span class="lang-en">I'm a student</span><span class="lang-ar ar">أنا طالب</span></small></span>
       <span class="app">斑斓练字</span>
-      <span class="what">练字 · 做作业 · 错题本<br>Practice · Homework · Review</span>
+      <span class="what">练字 · 做作业 · 错题本<br><span class="lang-en">Practice · Homework · Review</span><span class="lang-ar ar">تدريب · واجبات · مراجعة</span></span>
     </button>
   </div>
+  <div class="foot">老师、学生都可以点进去看看对方的页面<br><span class="lang-en">Teachers and students can open either side</span><span class="lang-ar ar">يمكن للمعلّمين والطلاب فتح الصفحتين</span></div>
+</div></div>
 
-
-  <div class="foot">老师、学生都可以点进去看看对方的页面<br>Teachers and students can open either side</div>
+<!-- 反馈：老师、学生共用一张问卷（墨舟定：用学生端那张） -->
+<div class="mask" id="fbMask" onclick="if(event.target===this)closeFb()">
+  <div class="panel">
+    <div class="ph"><h2>✉️ 反馈<small><span class="lang-en">Feedback</span><span class="lang-ar">ملاحظات</span></small></h2>
+      <a href="https://forms.office.com/Pages/ResponsePage.aspx?id=GDmBaUijT0KBaEskboYkXP-XIYLvRYFDp-c9F9Ke3EJUQlNDOUtESE4wVVJKQ1VXTFcyRkpEVENFRy4u" target="_blank" rel="noopener">新窗口打开<span class="lang-en"> · Open</span><span class="lang-ar"> · فتح</span></a>
+      <button type="button" class="x" onclick="closeFb()" aria-label="关闭">×</button></div>
+    <iframe id="fbFrame" title="Feedback" allowfullscreen></iframe>
+  </div>
 </div>
+
 <script>
-// ★ 入口页 v2（墨舟定）：不记身份、不自动跳 —— 每次打开都让用户自己点；老师和学生都可能想看对方的页面
-//   · 链接带 ?teacher / ?student → 直接进去（只这一次，不记住）
+// ── 语言：入口页和斑斓备字同一个网址，直接共用记忆（banlanLang）；去斑斓练字时把语言带在链接后面（?lang=）
+var LANG = (function(){ try{ return localStorage.getItem('banlanLang') || 'en'; }catch(e){ return 'en'; } })();
+function setLang(l){
+  LANG = (l === 'ar') ? 'ar' : 'en';
+  try{ localStorage.setItem('banlanLang', LANG); }catch(e){}
+  document.body.classList.remove('lang-mode-en','lang-mode-ar'); document.body.classList.add('lang-mode-' + LANG);
+  document.querySelectorAll('.langsw button').forEach(function(b){ b.classList.toggle('on', b.dataset.l === LANG); });
+}
+setLang(LANG);
+// ── 反馈
+function openFb(){ var f=document.getElementById('fbFrame'); if(!f.src) f.src='https://forms.office.com/Pages/ResponsePage.aspx?id=GDmBaUijT0KBaEskboYkXP-XIYLvRYFDp-c9F9Ke3EJUQlNDOUtESE4wVVJKQ1VXTFcyRkpEVENFRy4u&embed=true'; document.getElementById('fbMask').classList.add('open'); }
+function closeFb(){ document.getElementById('fbMask').classList.remove('open'); }
+// ── 汉字基本结构：点按钮展开/收起（电脑在上面展开一条；手机整屏打开，左上角「返回」）
+function toggleStruct(){ document.getElementById('struct-body').classList.toggle('open'); if(typeof closeAssemblePop==='function') closeAssemblePop(); }
+document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeFb(); var b=document.getElementById('struct-body'); if(b) b.classList.remove('open'); } });
+// 例字「你、好」拆成两个字（同斑斓练字）
+document.querySelectorAll('.struct-card-ex').forEach(function(el){
+  var p=(el.textContent||'').split('、');
+  if(p.length===2) el.innerHTML='<span class="ex-c">'+p[0]+'</span><span class="ex-sep">、</span><span class="ex-c">'+p[1]+'</span>';
+});
+// ── 拼字动画要用的笔画数据：只放 12 个演示字，不用联网
+var _SAP_DATA = {"你":{"strokes":["M 272 567 Q 306 613 342 669 Q 370 718 395 743 Q 405 753 400 769 Q 396 782 365 808 Q 337 827 316 828 Q 297 827 305 802 Q 318 769 306 741 Q 267 647 207 560 Q 150 476 72 385 Q 60 375 58 367 Q 54 355 70 358 Q 82 359 109 384 Q 155 421 213 493 Q 226 509 241 527 L 272 567 Z","M 241 527 Q 262 506 258 375 Q 258 374 258 370 Q 254 253 221 135 Q 215 114 224 80 Q 236 44 248 32 Q 267 16 279 44 Q 294 86 294 134 Q 303 420 314 485 Q 321 515 295 543 Q 289 549 272 567 C 251 589 227 553 241 527 Z","M 521 560 Q 561 621 602 708 Q 620 751 638 773 Q 645 786 639 799 Q 633 811 602 830 Q 572 846 554 843 Q 535 839 546 817 Q 561 795 552 757 Q 513 619 407 448 Q 398 436 397 430 Q 394 418 409 423 Q 439 432 503 532 L 521 560 Z","M 503 532 Q 527 510 555 520 Q 795 608 782 549 Q 783 543 743 468 Q 736 458 741 453 Q 745 447 756 459 Q 852 532 894 549 Q 904 552 905 561 Q 906 574 876 592 Q 852 605 828 621 Q 800 637 783 630 Q 686 590 521 560 C 492 555 479 550 503 532 Z","M 568 72 Q 531 81 494 91 Q 482 94 483 86 Q 484 79 494 71 Q 569 7 596 -33 Q 611 -49 626 -36 Q 659 -3 661 82 Q 655 149 655 345 Q 656 382 667 407 Q 676 426 659 439 Q 634 461 604 470 Q 585 477 577 469 Q 571 462 582 447 Q 619 384 603 127 Q 597 82 589 74 Q 582 67 568 72 Z","M 444 320 Q 419 262 385 208 Q 364 180 381 144 Q 388 128 409 139 Q 460 181 468 264 Q 472 295 467 319 Q 463 328 456 328 Q 449 327 444 320 Z","M 738 307 Q 789 249 847 168 Q 860 146 876 139 Q 885 138 893 146 Q 908 159 900 204 Q 891 264 743 338 Q 734 345 731 332 Q 728 319 738 307 Z"],"medians":[[[317,812],[342,786],[353,759],[303,663],[249,577],[181,485],[93,386],[68,367]],[[273,558],[274,525],[285,495],[284,441],[273,243],[256,123],[260,41]],[[556,828],[574,817],[595,783],[584,746],[539,640],[481,531],[428,453],[406,431]],[[513,532],[704,585],[796,597],[813,585],[827,563],[798,519],[746,460]],[[586,463],[615,438],[632,412],[627,73],[616,41],[604,30],[558,47],[490,85]],[[455,316],[437,243],[397,151]],[[742,326],[812,265],[856,216],[871,190],[878,154]]]},"班":{"strokes":["M 284 610 Q 321 620 363 629 Q 388 636 392 639 Q 401 648 396 656 Q 389 668 358 674 Q 327 678 297 665 Q 269 655 238 647 Q 204 640 164 634 Q 127 627 155 611 Q 188 593 238 599 L 284 610 Z","M 302 411 Q 323 418 348 424 Q 373 431 377 436 Q 384 443 379 450 Q 372 460 347 464 Q 325 467 304 458 L 254 438 Q 244 437 236 433 Q 202 423 161 417 Q 130 410 154 396 Q 197 378 251 398 L 253 398 L 302 411 Z","M 295 223 Q 299 325 302 411 L 304 458 Q 307 588 308 589 Q 296 601 284 610 C 261 629 227 627 238 599 Q 250 580 254 476 Q 254 461 254 438 L 253 398 Q 252 326 251 211 C 251 181 294 193 295 223 Z","M 251 211 Q 133 180 106 180 Q 94 179 92 169 Q 91 156 99 149 Q 120 133 151 115 Q 161 112 173 120 Q 191 135 352 211 Q 374 220 389 232 Q 401 239 402 248 Q 396 252 295 223 L 251 211 Z","M 434 516 Q 425 462 407 412 Q 398 382 417 360 Q 426 348 440 361 Q 476 406 463 476 Q 462 503 452 520 Q 446 526 442 525 Q 435 524 434 516 Z","M 496 772 Q 520 732 522 679 Q 529 606 518 458 Q 512 358 462 236 Q 423 140 307 30 Q 292 17 289 9 Q 288 2 300 2 Q 316 3 339 18 Q 400 63 438 106 Q 531 215 560 390 Q 581 580 580 712 Q 584 734 585 746 Q 592 768 569 778 Q 517 803 500 800 Q 478 796 496 772 Z","M 729 631 Q 882 670 884 671 Q 893 680 888 688 Q 879 700 850 706 Q 819 712 789 698 Q 755 686 719 677 Q 679 667 633 662 Q 596 655 623 638 Q 650 626 677 625 L 729 631 Z","M 748 398 Q 799 408 845 413 Q 870 417 861 431 Q 849 447 821 453 Q 796 456 750 444 L 696 428 Q 653 418 616 407 Q 597 403 620 386 Q 627 380 696 389 L 748 398 Z","M 741 180 Q 745 298 748 398 L 750 444 Q 750 525 755 580 Q 764 608 729 631 C 705 649 667 653 677 625 Q 692 592 697 494 Q 696 469 696 428 L 696 389 Q 695 305 693 173 C 693 143 740 150 741 180 Z","M 693 173 Q 620 163 535 152 Q 516 151 530 135 Q 543 122 559 118 Q 578 114 592 117 Q 700 144 929 145 Q 947 145 951 153 Q 955 163 941 175 Q 887 214 834 197 Q 795 191 741 180 L 693 173 Z"],"medians":[[[156,624],[214,619],[337,649],[385,650]],[[155,407],[224,409],[328,442],[368,444]],[[246,599],[276,576],[279,540],[274,249],[269,233],[256,220]],[[105,166],[161,153],[400,244]],[[444,516],[444,449],[428,368]],[[502,786],[545,751],[551,693],[543,454],[520,321],[483,220],[425,126],[349,46],[297,10]],[[625,651],[672,646],[737,655],[828,683],[881,679]],[[618,396],[805,431],[850,425]],[[684,623],[720,596],[724,535],[718,206],[698,182]],[[532,144],[584,137],[870,173],[941,158]]]},"爸":{"strokes":["M 334 794 Q 325 718 210 640 Q 186 628 164 611 Q 152 599 168 599 Q 226 595 329 677 Q 335 686 398 736 Q 411 745 401 762 Q 365 804 347 807 Q 337 808 334 794 Z","M 609 771 Q 658 737 711 693 Q 726 680 742 682 Q 752 683 757 696 Q 761 712 750 741 Q 735 786 602 819 Q 586 822 580 819 Q 576 815 577 802 Q 581 792 609 771 Z","M 294 407 Q 385 462 507 568 L 538 597 Q 593 648 602 653 Q 612 656 612 667 Q 613 677 604 693 Q 579 732 544 736 Q 534 736 533 723 Q 530 687 488 633 L 462 602 Q 374 509 284 454 Q 218 412 64 340 Q 54 336 64 331 Q 115 328 266 392 L 294 407 Z","M 507 568 Q 586 508 629 470 Q 749 373 791 369 Q 809 369 916 391 Q 953 400 965 407 Q 984 417 965 423 Q 937 433 805 453 Q 748 463 649 525 Q 600 555 538 597 L 488 633 Q 410 678 388 676 Q 369 677 350 671 Q 335 667 335 659 Q 336 649 353 647 Q 398 647 462 602 L 507 568 Z","M 623 259 Q 650 343 683 360 Q 701 379 686 397 Q 670 410 617 437 Q 599 446 577 437 Q 487 404 331 385 C 301 381 323 349 353 353 Q 366 354 382 358 Q 413 364 444 368 L 484 375 Q 520 382 556 388 Q 578 392 587 383 Q 596 376 593 358 Q 584 307 573 266 C 565 237 613 231 623 259 Z","M 444 368 Q 447 356 442 238 C 441 208 478 216 483 246 Q 501 355 500 358 Q 493 367 484 375 C 462 395 440 398 444 368 Z","M 325 186 Q 332 185 343 187 Q 436 208 635 226 Q 645 227 647 235 Q 647 244 623 259 L 573 266 Q 572 266 571 266 Q 525 256 483 246 L 442 238 Q 379 228 327 220 C 297 215 295 186 325 186 Z","M 820 66 Q 807 115 802 200 Q 801 216 794 222 Q 787 228 781 207 Q 757 104 740 87 Q 698 39 520 35 Q 423 36 381 52 Q 344 71 336 95 Q 326 122 325 186 L 327 220 Q 333 293 348 330 Q 352 343 353 353 C 357 368 356 369 331 385 Q 309 401 294 407 C 268 422 253 419 266 392 Q 287 371 283 296 Q 276 98 305 53 Q 362 -32 649 -12 Q 760 -3 802 22 Q 830 35 820 66 Z"],"medians":[[[347,794],[360,752],[327,711],[291,675],[236,635],[173,607]],[[585,813],[699,747],[718,731],[739,700]],[[544,725],[555,710],[564,677],[493,593],[417,523],[321,450],[248,406],[143,360],[68,336]],[[344,659],[396,657],[449,634],[677,472],[764,422],[791,412],[818,411],[966,415]],[[341,384],[351,375],[371,372],[579,413],[602,410],[636,378],[605,288],[580,272]],[[451,367],[472,346],[472,338],[465,266],[447,250]],[[329,191],[349,207],[568,243],[614,243],[638,235]],[[275,393],[294,385],[316,345],[303,197],[306,131],[315,86],[331,58],[379,29],[464,12],[563,9],[677,21],[742,40],[775,59],[791,214]]]},"草":{"strokes":["M 627 692 Q 703 701 803 691 Q 816 690 822 698 Q 826 708 815 723 Q 770 763 669 741 Q 657 740 648 737 L 587 729 Q 517 720 438 711 L 389 706 Q 310 699 226 692 Q 199 689 218 675 Q 258 648 339 663 Q 367 669 397 674 L 440 680 Q 446 687 578 690 L 627 692 Z","M 438 711 Q 435 742 435 768 Q 436 787 416 793 Q 379 814 355 805 Q 336 796 352 777 Q 379 746 389 706 L 397 674 Q 410 619 423 604 Q 436 594 441 605 Q 445 618 440 680 L 438 711 Z","M 578 690 Q 563 633 562 616 Q 563 601 580 613 Q 595 623 627 692 L 648 737 Q 657 756 673 782 Q 688 797 677 808 Q 665 826 630 844 Q 614 854 594 846 Q 584 839 592 828 Q 602 800 587 729 L 578 690 Z","M 349 555 Q 337 561 307 564 Q 294 567 291 561 Q 284 554 294 538 Q 325 477 348 377 Q 352 347 371 327 Q 390 305 395 322 Q 398 332 398 345 L 397 362 Q 396 374 393 388 Q 387 413 383 434 L 379 457 Q 370 500 368 519 C 364 549 364 549 349 555 Z","M 618 361 Q 618 354 621 345 Q 627 329 640 329 Q 655 330 663 346 Q 675 359 697 424 Q 716 479 756 510 Q 777 526 760 544 Q 741 563 689 592 Q 674 601 600 588 Q 569 588 440 568 Q 388 561 349 555 C 319 551 339 513 368 519 Q 371 519 375 520 Q 448 539 612 551 Q 640 552 651 546 Q 660 540 655 512 Q 633 403 623 381 Q 622 381 622 380 C 617 367 617 367 618 361 Z","M 383 434 Q 392 433 404 434 Q 501 449 574 457 Q 596 461 589 473 Q 579 486 555 492 Q 525 495 379 457 C 350 449 353 436 383 434 Z","M 518 350 Q 570 357 615 361 Q 616 362 618 361 C 640 362 640 362 622 380 Q 615 389 600 392 Q 581 396 545 389 Q 466 373 397 362 C 367 357 369 354 398 345 Q 408 339 458 343 L 518 350 Z","M 539 212 Q 680 224 889 213 Q 911 213 918 222 Q 925 235 906 252 Q 846 300 777 285 Q 683 272 540 253 L 477 246 Q 326 233 151 217 Q 127 216 144 195 Q 178 161 223 169 Q 379 208 475 208 Q 476 208 479 207 L 539 212 Z","M 532 1 Q 532 4 539 212 L 540 253 Q 540 256 548 311 Q 551 330 518 350 C 493 367 445 370 458 343 Q 476 313 477 246 L 479 207 Q 485 -39 496 -58 Q 496 -59 498 -61 Q 504 -68 511 -66 Q 529 -54 532 1 Z"],"medians":[[[220,684],[308,678],[463,700],[564,705],[701,722],[759,721],[812,704]],[[360,790],[383,780],[403,761],[432,609]],[[600,836],[616,826],[635,795],[603,691],[571,616]],[[300,553],[329,532],[339,510],[383,327]],[[356,551],[378,540],[614,572],[675,565],[704,527],[680,472],[641,348]],[[388,441],[396,449],[530,472],[557,474],[578,468]],[[405,358],[413,352],[446,354],[593,376],[617,366]],[[148,206],[203,194],[413,223],[802,253],[858,246],[906,229]],[[466,341],[510,309],[507,-56]]]},"可":{"strokes":["M 686 704 Q 770 716 912 703 Q 937 700 943 710 Q 950 723 938 736 Q 907 764 861 784 Q 846 790 819 781 Q 728 760 493 731 Q 156 695 143 694 Q 136 695 129 694 Q 114 694 113 682 Q 112 669 132 654 Q 150 641 182 629 Q 194 625 212 634 Q 257 649 406 674 Q 478 686 620 699 L 686 704 Z","M 293 536 Q 280 540 257 545 Q 244 549 241 543 Q 234 537 243 521 Q 270 463 285 367 Q 288 339 304 320 Q 322 298 327 313 Q 331 326 331 349 L 328 381 Q 313 477 311 505 C 309 531 309 531 293 536 Z","M 498 406 Q 520 481 545 503 Q 570 531 545 549 Q 523 562 493 583 Q 472 596 430 572 Q 367 548 293 536 C 263 531 281 501 311 505 Q 320 506 331 508 Q 380 518 422 527 Q 450 533 457 521 Q 464 515 456 482 Q 449 448 439 409 C 432 380 489 377 498 406 Z","M 331 349 Q 332 349 334 348 Q 344 345 359 349 Q 407 361 512 371 Q 524 372 524 382 Q 524 389 498 406 C 477 420 468 417 439 409 Q 378 391 328 381 C 299 375 302 357 331 349 Z","M 578 106 Q 556 113 526 120 Q 513 124 512 116 Q 513 107 524 96 Q 591 35 634 -13 Q 647 -23 663 -6 Q 711 57 707 146 Q 695 464 708 641 Q 715 672 708 685 Q 702 694 686 704 C 663 723 613 728 620 699 Q 629 678 637 576 Q 637 435 635 154 Q 634 117 622 104 Q 609 97 578 106 Z"],"medians":[[[126,681],[187,663],[480,710],[845,747],[930,719]],[[250,535],[271,517],[283,497],[316,319]],[[302,534],[323,524],[451,554],[480,549],[503,523],[476,436],[447,415]],[[335,355],[348,366],[438,386],[490,388],[515,381]],[[627,698],[670,662],[670,122],[653,70],[636,56],[571,83],[520,114]]]},"历":{"strokes":["M 349 671 Q 358 670 366 666 Q 399 659 434 667 Q 567 689 705 711 Q 768 724 777 732 Q 787 741 783 750 Q 776 763 743 774 Q 709 781 605 750 Q 463 720 342 709 C 312 706 320 678 349 671 Z","M 342 709 Q 339 712 336 713 Q 284 741 268 738 Q 246 734 263 710 Q 294 655 268 435 Q 258 363 219 279 Q 189 210 89 118 Q 73 105 70 97 Q 67 90 80 90 Q 122 90 203 170 Q 288 260 318 412 Q 337 506 344 646 Q 347 661 349 671 C 355 700 355 702 342 709 Z","M 578 415 Q 648 431 717 440 Q 736 441 742 432 Q 749 419 746 380 Q 736 242 709 169 Q 696 123 680 109 Q 667 96 639 103 Q 602 113 569 125 Q 544 132 561 109 Q 610 57 638 16 Q 648 -6 671 0 Q 689 1 711 26 Q 775 87 805 336 Q 812 391 834 423 Q 853 447 842 458 Q 826 477 786 495 Q 758 508 729 496 Q 668 471 587 451 L 526 438 Q 420 420 359 420 Q 337 421 337 410 Q 336 400 360 384 Q 390 365 416 374 Q 467 389 517 400 L 578 415 Z","M 517 400 Q 469 232 280 20 Q 273 10 281 8 Q 291 7 302 14 Q 380 65 440 137 Q 533 239 578 415 L 587 451 Q 602 523 619 569 Q 626 582 617 592 Q 608 602 571 616 Q 544 625 534 621 Q 519 614 524 597 Q 542 528 526 438 L 517 400 Z"],"medians":[[[350,704],[369,689],[422,691],[681,739],[735,747],[769,745]],[[269,723],[283,716],[309,687],[312,672],[306,521],[279,359],[245,273],[208,212],[128,129],[78,98]],[[347,409],[404,397],[719,466],[754,467],[786,445],[757,224],[736,143],[710,87],[670,54],[562,119]],[[540,604],[566,579],[573,564],[549,413],[512,304],[471,226],[416,147],[347,69],[286,14]]]},"这":{"strokes":["M 549 780 Q 633 696 665 698 Q 681 698 688 721 Q 688 737 674 762 Q 658 784 625 793 Q 573 812 551 814 Q 539 815 540 801 Q 539 791 549 780 Z","M 712 590 Q 740 602 846 617 Q 856 616 866 631 Q 867 644 841 654 Q 807 675 733 648 Q 526 597 455 584 Q 424 578 449 560 Q 485 536 526 546 Q 587 564 666 581 L 712 590 Z","M 664 357 Q 677 379 722 486 Q 731 514 747 536 Q 759 552 744 564 Q 729 579 712 590 C 688 607 659 610 666 581 Q 685 527 630 403 Q 627 400 626 395 Q 623 391 619 384 L 596 348 Q 535 273 430 224 Q 417 217 428 212 Q 441 209 478 217 Q 526 230 564 255 Q 607 280 633 313 Q 633 314 634 315 L 664 357 Z","M 634 315 Q 706 252 763 187 Q 776 168 792 159 Q 804 153 815 171 Q 822 187 817 218 Q 814 263 664 357 L 619 384 Q 496 465 481 461 Q 475 460 475 447 Q 476 438 493 427 Q 547 388 596 348 L 634 315 Z","M 269 726 Q 296 701 325 669 Q 340 653 358 654 Q 370 654 376 669 Q 383 685 374 720 Q 365 753 265 781 Q 247 785 240 783 Q 234 779 235 764 Q 239 751 269 726 Z","M 330 197 Q 339 206 344 218 Q 356 258 312 329 Q 282 381 349 472 Q 355 481 362 488 Q 384 506 364 522 Q 345 538 309 552 Q 287 565 269 547 Q 235 525 192 509 Q 134 487 116 490 Q 109 490 106 485 Q 105 481 113 476 Q 155 455 259 494 Q 269 497 278 485 Q 300 463 278 432 Q 230 378 271 316 Q 304 258 303 226 Q 303 210 299 199 C 293 170 312 173 330 197 Z","M 299 199 Q 256 202 212 187 Q 172 171 111 165 Q 104 165 101 157 Q 98 150 107 140 Q 123 121 148 109 Q 160 103 178 117 Q 254 171 328 157 Q 392 144 519 86 Q 741 -17 820 10 Q 883 32 936 69 Q 958 85 935 84 Q 713 84 593 114 Q 508 138 401 178 Q 365 193 330 197 L 299 199 Z"],"medians":[[[549,804],[644,744],[665,718]],[[450,572],[514,569],[798,637],[854,632]],[[674,578],[706,551],[706,535],[662,411],[625,345],[592,305],[535,261],[482,233],[433,217]],[[483,452],[576,392],[715,285],[771,232],[798,176]],[[245,775],[339,709],[357,674]],[[113,483],[139,480],[176,486],[278,520],[293,520],[318,501],[313,457],[284,400],[277,370],[280,347],[308,294],[324,244],[321,217],[307,204]],[[112,153],[157,141],[252,176],[307,179],[402,157],[583,87],[722,52],[814,48],[925,76]]]},"问":{"strokes":["M 313 760 Q 338 729 365 698 Q 386 679 405 677 Q 421 676 429 697 Q 432 713 421 737 Q 409 756 381 768 Q 338 789 319 792 Q 309 795 307 781 Q 304 771 313 760 Z","M 189 661 Q 244 529 205 243 Q 198 197 182 149 Q 163 86 202 42 Q 215 26 227 42 Q 261 84 263 251 Q 263 539 276 625 Q 279 646 260 657 Q 233 679 203 688 Q 191 689 184 680 Q 180 673 189 661 Z","M 518 742 Q 502 742 506 732 Q 513 719 536 709 Q 551 700 574 706 Q 766 761 786 732 Q 796 716 802 657 Q 820 416 807 143 Q 806 103 791 91 Q 772 78 678 103 Q 660 104 662 95 Q 663 88 677 82 Q 759 33 804 -7 Q 826 -28 840 -24 Q 853 -21 864 9 Q 880 57 877 126 Q 856 508 858 651 Q 859 691 871 715 Q 883 737 872 749 Q 862 765 813 789 Q 791 801 728 780 Q 599 750 518 742 Z","M 412 483 Q 399 487 371 493 Q 358 497 355 491 Q 348 485 357 468 Q 385 405 403 303 Q 406 273 423 252 Q 442 230 447 245 Q 453 261 451 286 L 447 320 Q 431 420 429 451 C 427 479 427 479 412 483 Z","M 648 346 Q 672 433 705 458 Q 721 477 707 495 Q 638 552 580 523 Q 508 499 412 483 C 382 478 400 445 429 451 L 585 482 Q 603 486 610 479 Q 620 470 618 450 Q 611 395 598 349 C 590 320 640 317 648 346 Z","M 451 286 Q 455 286 463 287 Q 527 300 663 310 Q 673 311 675 320 Q 675 327 648 346 C 633 357 627 356 598 349 Q 514 330 447 320 C 417 315 421 284 451 286 Z"],"medians":[[[316,783],[387,725],[405,702]],[[195,675],[204,671],[239,626],[242,577],[244,430],[237,263],[213,108],[215,48]],[[516,733],[549,725],[582,727],[687,754],[780,766],[808,757],[832,726],[829,671],[842,224],[837,87],[820,48],[772,56],[670,95]],[[364,483],[389,462],[399,443],[436,252]],[[421,481],[431,473],[449,471],[595,506],[634,500],[660,474],[630,372],[605,354]],[[457,292],[470,307],[603,327],[641,328],[666,319]]]},"画":{"strokes":["M 310 713 Q 268 709 297 688 Q 339 658 406 667 Q 533 685 666 702 Q 727 712 736 720 Q 746 729 743 738 Q 736 753 703 763 Q 676 770 559 742 Q 400 715 310 713 Z","M 337 544 Q 312 560 286 566 Q 279 569 274 563 Q 267 557 276 546 Q 313 489 324 339 Q 325 276 363 250 Q 364 249 367 247 Q 383 243 385 267 L 385 296 Q 382 318 375 345 Q 372 376 367 415 Q 361 469 359 512 C 358 531 358 531 337 544 Z","M 620 296 Q 636 272 653 265 Q 663 258 679 279 Q 697 309 729 470 Q 739 501 763 528 Q 776 541 764 555 Q 748 573 704 600 Q 688 609 606 590 Q 602 590 337 544 C 307 539 330 505 359 512 Q 408 525 477 536 L 516 543 Q 645 570 664 550 Q 680 531 676 514 Q 646 340 627 328 C 613 305 613 305 620 296 Z","M 537 415 Q 576 422 610 425 Q 632 429 625 441 Q 615 454 591 460 Q 572 463 539 456 L 490 443 Q 447 433 407 424 Q 391 421 410 406 Q 420 399 440 402 Q 465 406 491 409 L 537 415 Z","M 539 456 Q 545 516 540 523 Q 528 535 516 543 C 492 560 462 562 477 536 Q 480 530 484 525 Q 487 518 490 443 L 491 409 Q 491 372 492 315 C 493 285 532 293 533 323 Q 534 372 537 415 L 539 456 Z","M 385 267 Q 415 277 620 296 C 650 299 653 313 627 328 Q 612 343 533 323 L 492 315 Q 434 305 385 296 C 355 291 356 259 385 267 Z","M 782 186 Q 487 170 264 118 Q 233 109 239 147 Q 243 222 246 299 Q 249 327 236 344 Q 217 363 186 378 Q 173 385 160 381 Q 147 375 158 353 Q 195 280 188 203 Q 184 130 156 97 Q 122 67 177 27 Q 192 18 207 30 Q 234 60 422 101 Q 593 140 709 143 Q 754 146 773 138 C 802 132 812 188 782 186 Z","M 773 138 Q 755 83 780 27 Q 790 8 805 21 Q 835 49 841 150 Q 865 321 871 332 Q 874 339 877 344 Q 887 362 875 379 Q 853 398 814 421 Q 799 430 785 422 Q 775 418 778 402 Q 805 354 783 192 Q 782 191 782 186 L 773 138 Z"],"medians":[[[300,702],[324,694],[378,690],[664,733],[728,734]],[[282,555],[317,525],[329,502],[355,306],[371,257]],[[351,546],[366,532],[620,577],[659,578],[691,570],[717,535],[676,364],[655,305],[659,285]],[[408,415],[564,440],[593,442],[614,436]],[[484,533],[510,517],[515,503],[513,348],[497,324]],[[386,274],[423,290],[602,313],[620,324]],[[168,368],[211,316],[217,231],[206,112],[208,92],[222,86],[251,86],[373,116],[539,146],[670,161],[756,164],[773,181]],[[792,408],[809,396],[835,356],[794,30]]]},"区":{"strokes":["M 309 675 Q 345 656 428 666 Q 551 687 681 707 Q 744 720 753 728 Q 763 737 759 746 Q 752 759 719 770 Q 685 777 581 746 Q 428 713 310 704 C 280 702 281 687 309 675 Z","M 619 373 Q 653 425 687 501 Q 700 529 719 557 Q 728 567 722 578 Q 716 590 684 609 Q 662 622 652 621 Q 637 618 638 602 Q 644 512 575 405 L 549 366 Q 480 282 352 187 Q 345 180 351 176 Q 358 173 371 177 Q 441 204 502 249 Q 551 283 587 329 L 619 373 Z","M 587 329 Q 731 188 735 187 Q 742 186 749 194 Q 759 206 748 242 Q 738 287 619 373 L 575 405 Q 473 478 416 512 Q 409 516 407 506 Q 406 494 415 486 Q 479 432 549 366 L 587 329 Z","M 310 704 Q 283 731 240 735 Q 227 736 218 730 Q 208 723 223 705 Q 254 666 243 302 Q 228 77 197 53 Q 175 34 188 16 Q 194 0 210 -13 Q 225 -25 247 -10 Q 325 50 723 39 Q 781 38 812 32 Q 837 28 850 34 Q 862 41 862 48 Q 861 63 827 85 Q 793 106 772 106 Q 732 105 416 71 Q 295 53 286 66 Q 274 78 285 184 Q 285 368 304 625 Q 305 661 309 675 C 312 703 312 703 310 704 Z"],"medians":[[[317,696],[328,687],[397,687],[657,735],[711,743],[745,741]],[[654,605],[673,576],[676,560],[626,438],[578,361],[525,300],[460,245],[356,181]],[[416,502],[554,394],[672,291],[721,238],[740,195]],[[228,721],[256,703],[272,679],[263,245],[246,43],[289,37],[458,58],[762,72],[851,49]]]},"回":{"strokes":["M 201 650 Q 177 663 153 670 Q 143 674 137 667 Q 127 660 139 645 Q 211 516 208 229 Q 209 154 256 113 Q 257 113 260 111 Q 282 104 284 144 Q 284 147 284 149 L 281 190 Q 278 212 273 234 Q 243 498 242 599 C 241 629 228 637 201 650 Z","M 700 179 Q 712 151 734 106 Q 744 87 755 88 Q 773 91 783 120 Q 832 220 837 355 Q 846 439 854 536 Q 858 596 886 632 Q 907 657 891 673 Q 864 698 807 723 Q 783 735 744 720 Q 626 684 492 666 Q 374 653 201 650 C 171 649 213 593 242 599 Q 260 608 706 659 Q 757 666 776 642 Q 789 620 789 596 Q 788 418 752 245 Q 748 214 736 212 Q 733 211 727 212 C 706 191 698 183 700 179 Z","M 416 495 Q 406 502 369 508 Q 359 511 355 506 Q 349 500 357 485 Q 382 434 399 349 Q 402 324 417 307 Q 433 286 438 301 Q 441 308 441 318 L 439 351 Q 439 354 439 356 Q 426 432 422 463 C 418 493 418 494 416 495 Z","M 614 363 Q 636 435 660 455 Q 685 482 662 498 Q 641 511 613 533 Q 594 546 572 534 Q 524 510 416 495 C 386 491 392 458 422 463 Q 467 470 538 480 Q 569 484 575 472 Q 582 466 575 437 Q 568 407 561 374 C 555 345 605 334 614 363 Z","M 441 318 Q 448 317 459 319 Q 510 329 619 334 Q 629 335 631 344 Q 631 351 614 363 L 561 374 Q 558 375 555 374 Q 491 359 439 351 C 409 346 411 319 441 318 Z","M 284 149 Q 293 148 304 149 Q 431 171 700 179 C 730 180 750 193 727 212 Q 694 245 625 229 Q 435 199 281 190 C 251 188 254 150 284 149 Z"],"medians":[[[147,659],[182,626],[205,584],[224,455],[242,220],[266,125]],[[210,649],[220,640],[259,627],[508,650],[763,691],[788,686],[821,662],[832,649],[832,639],[801,317],[782,216],[755,169],[755,104]],[[363,499],[392,474],[428,306]],[[427,469],[438,481],[450,484],[554,503],[592,504],[620,475],[595,396],[569,379]],[[445,324],[461,337],[552,352],[621,344]],[[289,156],[303,171],[717,211]]]},"品":{"strokes":["M 373 728 Q 363 735 323 740 Q 310 743 307 738 Q 300 731 310 714 Q 347 642 369 523 Q 373 487 395 464 Q 414 442 419 458 Q 423 471 422 490 L 418 525 Q 402 591 384 689 C 379 719 377 726 373 728 Z","M 643 551 Q 680 662 725 690 Q 744 712 729 733 Q 681 773 636 785 Q 620 788 604 781 Q 510 745 373 728 C 343 724 354 684 384 689 Q 397 690 414 695 Q 502 708 586 723 Q 608 727 616 719 Q 632 698 585 557 C 576 529 633 523 643 551 Z","M 422 490 Q 429 489 442 491 Q 509 504 655 516 Q 665 517 667 526 Q 667 533 643 551 C 624 566 614 564 585 557 Q 491 535 418 525 C 388 521 392 491 422 490 Z","M 182 317 Q 169 324 135 328 Q 122 332 119 326 Q 112 319 122 303 Q 156 230 178 108 Q 182 72 203 48 Q 222 26 227 42 Q 234 64 227 107 L 220 143 Q 201 245 195 282 C 190 312 190 314 182 317 Z","M 414 173 Q 436 263 469 290 Q 485 309 470 328 Q 452 341 397 365 Q 378 372 308 345 Q 253 330 182 317 C 153 312 166 275 195 282 Q 208 286 345 312 Q 361 316 368 309 Q 378 300 377 279 Q 370 222 361 175 C 356 146 407 144 414 173 Z","M 227 107 Q 234 107 243 108 Q 301 123 432 135 Q 442 136 444 146 Q 444 155 414 173 C 396 184 390 183 361 175 Q 282 154 220 143 C 190 138 197 106 227 107 Z","M 584 356 Q 562 369 540 374 Q 533 377 528 371 Q 521 365 530 354 Q 569 296 580 151 Q 581 97 619 65 Q 620 65 623 63 Q 641 59 641 88 Q 641 107 637 128 L 628 167 Q 625 195 620 227 Q 613 279 611 321 C 610 342 610 342 584 356 Z","M 843 189 Q 876 300 911 324 Q 930 345 913 364 Q 832 427 774 398 Q 701 373 584 356 C 554 352 582 313 611 321 Q 621 324 633 327 Q 708 340 779 353 Q 798 357 805 349 Q 815 339 814 316 Q 802 250 788 196 C 781 167 834 160 843 189 Z","M 637 128 Q 641 128 649 129 Q 716 142 857 150 Q 870 151 871 161 Q 871 170 843 189 L 788 196 Q 787 197 785 196 Q 698 177 628 167 C 598 163 607 126 637 128 Z"],"medians":[[[315,731],[348,705],[359,675],[408,464]],[[383,724],[398,711],[607,753],[642,745],[671,712],[623,582],[593,568]],[[426,496],[438,509],[582,533],[634,534],[657,525]],[[128,318],[159,294],[165,278],[216,48]],[[195,289],[208,304],[346,336],[393,332],[420,304],[393,201],[368,181]],[[227,138],[241,128],[367,152],[413,153],[435,146]],[[536,363],[566,339],[582,310],[607,142],[627,75]],[[593,354],[623,343],[800,380],[830,372],[860,342],[823,220],[796,201]],[[636,162],[661,151],[781,171],[834,170],[861,161]]]}};
+async function loadStrokeData(c){ return _SAP_DATA[c] || null; }
+const _compSvgCache = {};
+// ↓↓↓ 以下从斑斓练字原样搬来：点结构卡 → 弹窗演示「部件拼合成字」 ↓↓↓
+const STRUCT_EX = {
+  '你':[['你','nǐ',[[0,1],[2,3,4,5,6]]],['好','hǎo',[[0,1,2],[3,4,5]]]],
+  '班':[['班','bān',[[0,1,2,3],[4,5],[6,7,8,9]]],['街','jiē',[[0,1,2],[3,4,5,6,7,8],[9,10,11]]]],
+  '爸':[['爸','bà',[[0,1,2,3],[4,5,6,7]]],['家','jiā',[[0,1,2],[3,4,5,6,7,8,9]]]],
+  '草':[['草','cǎo',[[0,1,2],[3,4,5,6],[7,8]]],['意','yì',[[0,1,2,3,4],[5,6,7,8],[9,10,11,12]]]],
+  '可':[['可','kě',[[0,4],[1,2,3]]],['句','jù',[[0,1],[2,3,4]]]],
+  '历':[['历','lì',[[0,1],[2,3]]],['病','bìng',[[0,1,2,3,4],[5,6,7,8,9]]]],
+  '这':[['这','zhè',[[4,5,6],[0,1,2,3]]],['进','jìn',[[4,5,6],[0,1,2,3]]]],
+  '问':[['问','wèn',[[0,1,2],[3,4,5]]],['间','jiān',[[0,1,2],[3,4,5,6]]]],
+  '画':[['画','huà',[[0,1,2,3,4,5],[6,7]]],['函','hán',[[0,1,2,3,4,5],[6,7]]]],
+  '区':[['区','qū',[[0,3],[1,2]]],['医','yī',[[0,6],[1,2,3,4,5]]]],
+  '回':[['回','huí',[[0,1,5],[2,3,4]]],['国','guó',[[0,1,7],[2,3,4,5,6]]]],
+  '品':[['品','pǐn',[[0,1,2],[3,4,5],[6,7,8]]],['森','sēn',[[0,1,2,3],[4,5,6,7],[8,9,10,11]]]],
+};
+const SAP_COLORS = ['#374a42','#c84b2f','#b5763a'];   // 墨绿 / 朱砂 / 竹黄,每片一色
+// 部件联动-103:6 个半包围的「外框来向」(按首例字,屏幕向量 y-down);内片走反向。全包围(回)另特判。其余结构用几何法。
+const SAP_ENCL = { '可':[0.72,-0.72], '历':[-0.72,-0.72], '这':[-0.72,0.72], '问':[0,-1], '画':[0,1], '区':[-1,0] };
+let _sapKey = null;
+let _sapTimer = null;
+function closeAssemblePop(){
+  if(_sapTimer){ clearTimeout(_sapTimer); _sapTimer = null; }
+  const p = document.getElementById('struct-assemble-pop');
+  if(p) p.classList.remove('open');
+  _sapKey = null;
+}
+// 由 medians 中线点求一组笔画的包围盒(中心+尺寸,HanziWriter y-up 坐标)
+function _sapMedBox(medians, idxList){
+  let minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9,n=0;
+  idxList.forEach(function(idx){ const m=medians&&medians[idx]; if(!m)return; m.forEach(function(p){ if(p[0]<minX)minX=p[0]; if(p[0]>maxX)maxX=p[0]; if(p[1]<minY)minY=p[1]; if(p[1]>maxY)maxY=p[1]; n++; }); });
+  if(!n) return null;
+  return {cx:(minX+maxX)/2, cy:(minY+maxY)/2, w:maxX-minX, h:maxY-minY};
+}
+async function _sapBuildStage(stage, char, ranges, key){
+  let data=null; try{ data = await loadStrokeData(char); }catch(e){}
+  const medians = data && data.medians;
+  const pieces = [];
+  for(let i=0;i<ranges.length;i++){
+    const pc = document.createElement('div'); pc.className = 'sap-piece';
+    const inner = document.createElement('div'); inner.className = 'sap-piece-inner';
+    pc.appendChild(inner); stage.appendChild(pc); pieces.push(pc);
+    try{
+      const svg = await renderComponentStrokes(char, ranges[i], SAP_COLORS[i%3], 'whole');
+      if(svg) inner.appendChild(svg);
+    }catch(e){}
+  }
+  // 部件联动-103:重心法定向散开 —— 每片沿"偏离整字中心"的方向拉开,归位即拼合,自动匹配每种结构方向
+  const N = pieces.length, DIST = 50;
+  const allIdx=[]; let whole=null;
+  if(medians){ for(let k=0;k<medians.length;k++) allIdx.push(k); whole=_sapMedBox(medians, allIdx); }
+  const wholeArea = whole ? Math.max(1, whole.w*whole.h) : 1;
+  const diag = whole ? Math.hypot(whole.w, whole.h) : 1024;
+  const boxes = ranges.map(function(r){ return medians ? _sapMedBox(medians, r) : null; });
+  const enc = SAP_ENCL[key];
+  if((enc || key==='回') && boxes.every(Boolean)){
+    // 半包围/全包围:bbox 面积最大者=外框,按结构固定方向;内片反向(全包围内片改"由小嵌入")
+    let fi=0, fa=-1;
+    boxes.forEach(function(b,j){ const a=b.w*b.h; if(a>fa){ fa=a; fi=j; } });
+    pieces.forEach(function(pc, i){
+      if(i===fi){
+        pc.style.transform = (key==='回') ? 'none' : ('translate('+(enc[0]*DIST).toFixed(1)+'px,'+(enc[1]*DIST).toFixed(1)+'px)');
+      } else if(key==='回'){
+        pc.style.transform = 'scale(0.4)'; pc.style.opacity = '0.2';   // 全包围内片:由小放大嵌入
+      } else {
+        pc.style.transform = 'translate('+(-enc[0]*DIST).toFixed(1)+'px,'+(-enc[1]*DIST).toFixed(1)+'px)';  // 半包围内片:从开口侧(反向)进
+      }
+    });
+  } else {
+    // 非包围(左右/左中右/上下/上中下/品字):方向 = 本片几何中心 相对【其他片几何中心均值】偏移
+    pieces.forEach(function(pc, i){
+      const bi = boxes[i];
+      let ox=0, oy=0, k=0;
+      boxes.forEach(function(b,j){ if(j!==i && b){ ox+=b.cx; oy+=b.cy; k++; } });
+      if(bi && k){
+        ox/=k; oy/=k;
+        const dx = bi.cx - ox, dy = -(bi.cy - oy);   // y 翻转→屏幕坐标
+        const mag = Math.hypot(dx, dy);
+        if(mag > diag*0.08){
+          pc.style.transform = 'translate(' + (dx/mag*DIST).toFixed(1) + 'px,' + (dy/mag*DIST).toFixed(1) + 'px)';
+        } else {
+          pc.style.transform = 'scale(0.4)'; pc.style.opacity = '0.2';   // 居中片(左中右/上中下的"中"):由小放大
+        }
+      } else {
+        pc.style.transform = 'translate(' + ((i-(N-1)/2)*DIST*0.6) + 'px,0)';
+      }
+    });
+  }
+  void stage.offsetWidth;
+  setTimeout(function(){ pieces.forEach(function(pc){ pc.style.transform='none'; pc.style.opacity='1'; }); }, 580);
+}
+async function openAssemblePop(cardEl, key){
+  if(_sapKey === key){ closeAssemblePop(); return; }
+  const ex = STRUCT_EX[key]; if(!ex) return;
+  _sapKey = key;   // 部件联动-106:提前置位,使"再点收起"在异步加载/快速点击下也可靠 toggle
+  let pop = document.getElementById('struct-assemble-pop');
+  if(!pop){ pop = document.createElement('div'); pop.id = 'struct-assemble-pop'; pop.className = 'sap-pop'; document.body.appendChild(pop); }
+  const row = document.createElement('div'); row.className = 'sap-row';
+  const proms = [];
+  ex.slice(0,1).forEach(function(item){   // 部件联动-105:只保留一个例字
+    const cc = document.createElement('div'); cc.className = 'sap-char';
+    const stage = document.createElement('div'); stage.className = 'sap-stage'; cc.appendChild(stage);
+    const pyEl = document.createElement('div'); pyEl.className = 'sap-py'; pyEl.textContent = item[1]; cc.appendChild(pyEl);
+    row.appendChild(cc);
+    proms.push(_sapBuildStage(stage, item[0], item[2], key));
+  });
+  pop.innerHTML = ''; pop.appendChild(row);
+  await Promise.all(proms);
+  // 定位:挂被点 tile 正下方、水平居中(fixed,绕开 struct-body 的 overflow:hidden);下方放不下则放上方
+  const r = cardEl.getBoundingClientRect();
+  const pw = pop.offsetWidth, ph = pop.offsetHeight;
+  let left = Math.max(8, Math.min(window.innerWidth - pw - 8, r.left + r.width/2 - pw/2));
+  let top = r.bottom + 10;
+  if(top + ph > window.innerHeight - 8) top = Math.max(8, r.top - ph - 10);
+  pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  _sapKey = key;
+  setTimeout(function(){ if(_sapKey===key){ pop.classList.add('open'); } }, 20);
+  // 部件联动-104:拼合完成(散开580ms+滑动700ms≈1.3s)后自动关弹窗;-105:停留 3→2 秒
+  if(_sapTimer) clearTimeout(_sapTimer);
+  _sapTimer = setTimeout(function(){ if(_sapKey===key) closeAssemblePop(); }, 3300);
+}
+// 点 tile → 弹窗;点别处 → 关闭
+document.addEventListener('click', function(e){
+  const card = e.target.closest ? e.target.closest('.struct-card') : null;
+  if(card){
+    const exEl = card.querySelector('.struct-card-ex');
+    const key = exEl ? exEl.textContent.split('、')[0].trim() : null;
+    if(key && STRUCT_EX[key]){ e.stopPropagation(); openAssemblePop(card, key); }
+    return;
+  }
+  if(!(e.target.closest && e.target.closest('#struct-assemble-pop'))) closeAssemblePop();
+});
+
+
+async function renderComponentStrokes(srcChar, strokeIdx, color, sharedScale){
+  const _ck=srcChar+'|'+(Array.isArray(strokeIdx)?strokeIdx.join(','):strokeIdx)+'|'+sharedScale+'|'+(color||'#fff');
+  if(_compSvgCache[_ck]) return _compSvgCache[_ck].cloneNode(true);
+  let data;
+  try{ data = await loadStrokeData(srcChar); }catch(e){ return null; }
+  if(!data || !data.strokes) return null;
+  const NS='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('xmlns',NS);
+  const g=document.createElementNS(NS,'g');
+  g.setAttribute('transform','translate(0,900) scale(1,-1)'); // 与整字渲染一致的 Y 翻转
+  const _idxList=(strokeIdx==='all'||strokeIdx==null)?data.strokes.map((_,i)=>i):strokeIdx;
+  _idxList.forEach(idx=>{
+    const d=data.strokes[idx];
+    if(d==null) return;
+    const p=document.createElementNS(NS,'path');
+    p.setAttribute('d', d);
+    p.setAttribute('fill', color||'#ffffff');
+    g.appendChild(p);
+  });
+  svg.appendChild(g);
+  // 离屏挂载测量所选笔画的真实包围盒
+  svg.setAttribute('viewBox','0 0 1024 1024');
+  svg.style.cssText='position:absolute;left:-9999px;top:-9999px;width:120px;height:120px';
+  document.body.appendChild(svg);
+  let bb=null, full=null;
+  try{ bb=g.getBBox(); }catch(e){}
+  if(sharedScale){
+    // 额外测量整字包围盒，作为统一缩放基准（保证各部件笔画粗细一致）
+    const gF=document.createElementNS(NS,'g');
+    gF.setAttribute('transform','translate(0,900) scale(1,-1)');
+    data.strokes.forEach(d=>{ if(d==null) return; const pp=document.createElementNS(NS,'path'); pp.setAttribute('d',d); gF.appendChild(pp); });
+    svg.appendChild(gF);
+    try{ full=gF.getBBox(); }catch(e){}
+    svg.removeChild(gF);
+  }
+  document.body.removeChild(svg);
+  if(bb && bb.width && bb.height){
+    if(sharedScale === 'whole' && full && full.width && full.height){
+      // v75：以**整字中心**为原点（而非部件中心）,部件按原字坐标显示
+      //      用于合体时两片完全叠加 → 视觉上拼成完整字
+      const S=Math.max(full.width, full.height)*1.16;
+      const wcx=full.x+full.width/2, wcy=full.y+full.height/2;
+      const fx=wcx-S/2, fy=(900-wcy)-S/2;
+      svg.setAttribute('viewBox',`${fx} ${fy} ${S} ${S}`);
+    } else if(sharedScale && full && full.width && full.height){
+      // 统一缩放：视窗边长 = 整字最大边*1.16，以部件中心定位 → 部件真实大小、粗细与整字一致
+      const S=Math.max(full.width, full.height)*1.16;
+      const pcx=bb.x+bb.width/2, pcy=bb.y+bb.height/2;
+      const fx=pcx-S/2, fy=(900-pcy)-S/2;
+      svg.setAttribute('viewBox',`${fx} ${fy} ${S} ${S}`);
+    } else {
+      // 独立适配（干扰项整字）：裁剪到自身包围盒
+      const pad=Math.max(bb.width,bb.height)*0.14;
+      const fx=bb.x-pad, fy=(900-bb.y-bb.height)-pad, fw=bb.width+pad*2, fh=bb.height+pad*2;
+      svg.setAttribute('viewBox',`${fx} ${fy} ${fw} ${fh}`);
+    }
+  }
+  svg.removeAttribute('style');
+  _compSvgCache[_ck] = svg.cloneNode(true);   // ★ 联动-145:缓存渲染结果,下次同部件秒返
+  return svg;
+}
+// ── 进老师端 / 学生端（不记身份、不自动跳；链接带 ?teacher / ?student 直接进去）
 var URLS = { teacher: '/teacher', student: 'https://banlan-bujian.vercel.app/' };
 function go(role){
   var u = URLS[role]; if(location.protocol === 'file:' && role === 'teacher') u = 'teacher.html';
-  location.href = u;
+  location.href = u + (u.indexOf('?') < 0 ? '?' : '&') + 'lang=' + LANG;   // 语言一起带过去
 }
-try{ localStorage.removeItem('banlan_role'); }catch(e){}   // 清掉 v1 记过的身份
+try{ localStorage.removeItem('banlan_role'); }catch(e){}
 (function(){
   var q = location.search;
   if(/[?&]teacher\b/.test(q)) return go('teacher');

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- 斑斓汉字(老师端) · 汉字UI-226 (2026-12-14) — 音乐默认关闭；入口页换斑斓石头 -->
+<!-- 斑斓汉字(老师端) · 汉字UI-227 (2026-12-15) — 去掉用户反馈（搬到入口页，两端共用学生端问卷）；读 ?lang=；入口-4 -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
     <title>斑斓备字</title>
-    <meta name="version" content="汉字UI-226">
+    <meta name="version" content="汉字UI-227">
     <meta name="theme-color" content="#374a42">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
@@ -16,7 +16,7 @@
 
     <!-- ====== 📱 手机端调试浮层：任何JS报错都会在屏幕底部红条显示 ====== -->
     <script>
-console.log('%c[斑斓汉字] 汉字UI-226 已加载', 'color:#374a42;font-weight:bold;font-size:13px;');
+console.log('%c[斑斓汉字] 汉字UI-227 已加载', 'color:#374a42;font-weight:bold;font-size:13px;');
     (function() {
         // 创建错误显示条
         function showError(msg) {
@@ -100,7 +100,11 @@ console.log('%c[斑斓汉字] 汉字UI-226 已加载', 'color:#374a42;font-weigh
     .bl-btn-ghost { background: #fff; color: var(--ink-green); border: 1px solid #d0d7d3; cursor: pointer; padding: 8px 16px; border-radius: 8px; font-size: 14px; }
     .bl-cp-label { display: block; font-size: 14px; color: var(--ink-green); font-weight: 600; margin-bottom: 6px; }
     .bl-cp-select { width: 100%; padding: 8px 10px; border: 1px solid #d0d7d3; border-radius: 8px; font-size: 14px; }
-    </style>
+    
+        /* ★ 汉字-227（墨舟定）：「用户反馈」搬到入口页（斑斓汉字），老师、学生共用一张问卷；这里不再显示 */
+        .controls-bar > .btn-feedback, .btn-feedback { display: none !important; }
+        @media (max-width: 600px) { .controls-bar > .btn-linkage { grid-column: 1 / -1; } }   /* 手机端少了反馈，「布置作业」占满一整行 */
+</style>
     <!-- 背景音乐：HTML5 Audio + 外部 URL（见脚本 MUSIC_URL） -->
     <style>
         /* ====================================================
@@ -5637,7 +5641,12 @@ console.log('%c[斑斓汉字] 汉字UI-226 已加载', 'color:#374a42;font-weigh
 
     // 提前给 <body> 加上语言 class，防止刷新瞬间所有语言全部闪现
     var savedLang = (function() {
-        try { return localStorage.getItem(KEY) || 'en'; } catch (e) { return 'en'; }
+        try {
+            // ★ 汉字-227：从入口页（斑斓汉字）点进来会带 ?lang=en / ?lang=ar，入口页的语言按钮同时管两端
+            var q = new URLSearchParams(location.search).get('lang');
+            if (q === 'en' || q === 'ar') { localStorage.setItem(KEY, q); return q; }
+            return localStorage.getItem(KEY) || 'en';
+        } catch (e) { return 'en'; }
     })();
     function ensureClass() {
         var b = document.body;
