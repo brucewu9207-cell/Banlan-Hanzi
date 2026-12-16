@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="入口-8">
+<meta name="version" content="入口-9">
 <title>斑斓汉字 · Brilliant Hanzi</title>
 <meta name="theme-color" content="#374a42">
 <link rel="icon" href="icon-192.png">
@@ -1407,7 +1407,7 @@ function renderSeason(){
   document.body.insertAdjacentHTML('afterbegin', ART_DEFS);
   // ① 节气插画（整个节气期间）
   if (tn.cur && TERM_ART[tn.cur.name]){ var ti = TERM_INFO[tn.cur.name];
-    var pm = tn.isDay ? TERM_POEM[tn.cur.name] : null, ch = CHEER[TODAY_N % CHEER.length];
+    var pm = TERM_POEM[tn.cur.name], ch = CHEER[TODAY_N % CHEER.length];   // 入口-9：整个节气期间都显示这个节气的古诗，换节气才换
     var words = pm ? '<div class="poem" lang="zh">' + poemCols(pm[0]) + '<i>' + pm[1] + '</i></div>' : '<div class="poem cheer" lang="zh">' + poemCols(ch[0]) + '</div>';
     var trans = pm ? tri('', pm[2], pm[3]) : tri('', ch[1], ch[2]);
     document.getElementById('termArt').innerHTML = '<div class="art-row"><div class="art-pic"><svg viewBox="0 0 200 160" aria-hidden="true">' + TERM_ART[tn.cur.name]() + '</svg><div class="tcap"><b>' + tn.cur.name + '</b>' + tri('', ti[0], ti[1]) + '</div></div>' + words + '</div><div class="ptrans">' + trans + '</div>'; }
