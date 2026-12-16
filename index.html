@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="入口-7">
+<meta name="version" content="入口-8">
 <title>斑斓汉字 · Brilliant Hanzi</title>
 <meta name="theme-color" content="#374a42">
 <link rel="icon" href="icon-192.png">
@@ -253,6 +253,143 @@ body.lang-mode-en .struct-bar-body .lang-ar,body.lang-mode-ar .struct-bar-body .
 .bl-seal{position:fixed;right:1.6%;bottom:3.5%;width:112px;height:112px;background:center/contain no-repeat;mix-blend-mode:multiply;opacity:.88;z-index:1;pointer-events:none}
 .today .lunar{font-size:.74rem;color:#8b2c2c;letter-spacing:.04em}
 @media (max-width:768px){.bl-seal{position:relative;right:auto;bottom:auto;align-self:flex-end;width:64px;height:64px;margin:0 16px 14px 0}}
+
+/* ══ 入口-8：节气插画 + 节日装饰 + A 撕页日历 + B 节气字 + 预览面板 ══ */
+.fest-bars{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 auto 14px;max-width:760px}
+.fest-bars:empty{display:none}
+.fest-bar{display:inline-flex;align-items:center;gap:10px;padding:5px 16px;border-radius:999px;font-size:.9rem;box-shadow:0 3px 10px rgba(36,58,48,.18)}
+.fest-bar b{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:1.3rem;letter-spacing:.08em;margin-right:6px}
+.fest-bar.sm{font-size:.78rem;padding:3px 14px 3px 8px}.fest-bar.sm b{font-size:1.02rem}.fest-bar.sm .fi{width:20px;height:20px}
+.fest-bar .fi{width:34px;height:34px;flex:none;margin:-4px 0}
+.g-cn{background:linear-gradient(#c0392b,#a52a22);color:#fbe9c8;border:1.5px solid #d8a640}
+.g-isl{background:linear-gradient(#2f6d55,#22503f);color:#f6e3b0;border:1.5px solid #d8a640}
+.g-ncn{background:linear-gradient(#de2910,#c22209);color:#ffde00;border:1.5px solid #ffde00}
+.g-nae{background:#fff;color:#00732f;border:2px solid #00732f;border-left:10px solid #ff0000}
+.fest-side{position:absolute;top:0;width:130px;height:325px;pointer-events:none;z-index:0}
+.fest-side:empty{display:none}
+.fest-side.l{left:calc(50% - 545px)}.fest-side.r{right:calc(50% - 545px)}
+.fest-side svg{width:100%;height:100%;display:block}
+@media (max-width:1120px){.fest-side{display:none}}
+.term-art{position:fixed;left:1.4%;bottom:2%;width:190px;z-index:1;pointer-events:none;text-align:center}
+.term-art:empty{display:none}
+.term-art svg{width:100%;height:auto;display:block}
+.term-art .tcap{font-size:.72rem;color:#374a42;margin-top:-6px}
+.term-art .tcap b{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:1.1rem;color:#8b2c2c;margin-right:6px;letter-spacing:.12em}
+@media (max-width:768px){
+  .bdeco{display:flex;justify-content:space-between;align-items:flex-end;padding:0 8px 0 10px;position:relative;z-index:1}
+  .term-art{position:relative;left:auto;bottom:auto;width:150px;margin-bottom:10px}
+}
+.today .tearcal{position:relative;width:80px;flex:none;align-self:center;background:#fffdf7;border-radius:3px;text-align:center;color:#243a30;line-height:1.15;padding-bottom:6px;margin:6px 4px 8px 0;
+  box-shadow:2px 3px 0 -1px #f1e8d4,4px 6px 0 -2px #e2d6bc,0 4px 10px rgba(36,58,48,.2)}
+.today .tearcal[hidden]{display:none}
+.tearcal .tc-top{background:#b33939;color:#fbe9c8;font-size:.6rem;padding:7px 2px 3px;border-radius:3px 3px 0 0;letter-spacing:.03em}
+.tearcal .tc-top span{display:block}
+.tearcal::before,.tearcal::after{content:'';position:absolute;top:-4px;width:6px;height:10px;border-radius:3px;background:#4a3f2f;box-shadow:inset 0 1px 1px rgba(255,255,255,.35)}
+.tearcal::before{left:20px}.tearcal::after{right:20px}
+.tearcal .tc-day{font:700 2.1rem/1 Georgia,"Times New Roman",serif;margin:5px 0 2px}
+.tearcal .tc-day.red{color:#b33939}
+.tearcal .tc-wk{font-size:.62rem;color:#55675a}
+.tearcal .tc-lu{font-size:.62rem;color:#8b2c2c;margin:4px 6px 0;padding-top:3px;border-top:1px dashed rgba(139,44,44,.35)}
+.tearcal .tc-lu b{display:block;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:.8rem}
+.today .fact{font-size:.76rem;color:#374a42;line-height:1.4}
+.today .fact[hidden]{display:none}
+.today .fact b{color:#8b2c2c;margin-right:6px;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:.95rem}
+.today .chip.tag{background:#b33939;color:#fbe9c8}
+.pv{position:fixed;right:12px;bottom:140px;z-index:60;background:rgba(255,253,247,.97);border:1px solid #c9b890;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.2);font-size:.8rem;width:250px;color:#243a30;font-family:system-ui,sans-serif;text-align:left}
+.pv-h{padding:6px 10px;background:#374a42;color:#fff;border-radius:9px 9px 0 0;cursor:pointer;font-weight:600}
+.pv.min .pv-b{display:none}.pv.min .pv-h{border-radius:9px}
+.pv-b{padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.pv-b>label{display:flex;gap:6px;align-items:center}
+.pv-ab{display:flex;flex-direction:column;gap:2px}
+.pv select,.pv input[type=date]{font:inherit;padding:3px;width:100%}
+.pv button{font:inherit;padding:2px 8px;flex:none}
+.pv-row{display:flex;gap:4px;align-items:center}
+@media (max-width:768px){
+  .today{flex-wrap:wrap;justify-content:center}.today .info{flex:1 1 100%;align-items:center;text-align:center}.today .row1,.today .meta{justify-content:center}
+  .today .tearcal{width:70px}
+}
+@media (max-width:768px){.pv{bottom:8px;right:8px;width:220px}}
+
+/* 入口-8（定稿方向）：左上角 = 节气插画 + 下面撕页日历；今日一字已去掉 */
+.leftcol{position:absolute;top:8px;left:max(12px,calc(50% - 705px));width:180px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none}
+.leftcol .term-art{position:static;width:180px;margin:0}
+.leftcol .tearcal{position:relative;width:112px;background:#fffdf7;border-radius:4px;text-align:center;color:#243a30;line-height:1.2;padding-bottom:8px;box-shadow:2px 3px 0 -1px #f1e8d4,4px 6px 0 -2px #e2d6bc,0 4px 10px rgba(36,58,48,.2)}
+.leftcol .tearcal[hidden]{display:none}
+.leftcol .tc-top{font-size:.74rem;padding:9px 4px 4px}
+.leftcol .tearcal::before{left:30px}.leftcol .tearcal::after{right:30px}
+.leftcol .tc-day{font-size:2.8rem;margin:7px 0 3px}
+.leftcol .tc-wk{font-size:.8rem}
+.leftcol .tc-lu{font-size:.8rem;margin:6px 10px 0;padding-top:5px}
+.leftcol .tc-lu b{font-size:1rem}
+.fest-side.l{left:calc(50% - 525px)}
+@media (min-width:1181px){.family{margin-top:110px}}
+@media (max-width:1180px){
+  .leftcol{position:static;width:auto;flex-direction:row;justify-content:center;align-items:center;gap:20px;margin:0 auto 16px}
+  .leftcol .term-art{width:170px}
+  .fest-side{display:none}
+}
+@media (max-width:768px){.leftcol .term-art{width:150px}.leftcol .tearcal{width:100px}.leftcol .tc-day{font-size:2.3rem}}
+
+/* 入口-8 第五版：左上角 [日历][插画 + 竖排古诗/鼓励句]；斑斓家族固定在底部 */
+.leftcol{flex-direction:row !important;align-items:flex-start !important;width:auto !important;left:max(8px,calc(50% - 722px)) !important;gap:8px !important}
+.leftcol .tearcal{width:96px;flex:none;margin-top:14px}
+.leftcol .tc-day{font-size:2.4rem !important}
+.leftcol .term-art{width:auto !important}
+.art-row{display:flex;align-items:flex-start;gap:4px}
+.art-pic{width:140px}
+.art-pic svg{width:100%;height:auto;display:block}
+.poem{writing-mode:vertical-rl;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:.98rem;line-height:1.45;letter-spacing:.12em;color:#374a42;padding-top:12px;max-height:200px;text-align:left}
+.poem span{display:block}
+.poem i{font-style:normal;font-size:.72rem;color:#8b2c2c;letter-spacing:.1em;margin-top:.6em}
+.poem.cheer{color:#8b2c2c;font-size:1.15rem}
+.ptrans{font-size:.7rem;color:#55675a;line-height:1.35;max-width:210px;margin-top:4px;text-align:left}
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:0 20px 10px;pointer-events:none}
+.bottombar>*{pointer-events:auto;max-width:1040px;margin-left:auto;margin-right:auto}
+.bottombar .family{margin-top:0 !important}
+.main{padding-bottom:120px !important}
+@media (max-width:1439px){
+  .leftcol{position:static !important;justify-content:center !important;margin:0 auto 16px !important}
+  .fest-side{display:none}
+}
+@media (max-width:768px){
+  .leftcol .tearcal{width:92px}.art-pic{width:130px}.poem{font-size:.95rem;max-height:170px}.ptrans{max-width:170px}
+  .bottombar{padding:0 10px 6px;background:#cfded6;box-shadow:0 -4px 12px rgba(36,58,48,.12)}
+  .bottombar .family{font-size:.76rem;gap:4px 12px;padding-top:8px}.bottombar .foot{font-size:.68rem;margin-top:4px}
+  .main{padding-bottom:130px !important}
+}
+
+/* 入口-8 第六版：插画固定左上角；[日历][我是老师][我是学生] 一排、等高、整体居中 */
+.leftcol{position:absolute !important;top:8px !important;left:12px !important;margin:0 !important;justify-content:flex-start !important}
+.hero{grid-template-columns:118px 1fr 1fr !important;max-width:896px !important}
+.hero .tearcal{position:relative;width:118px;align-self:stretch;display:flex;flex-direction:column;background:#fffdf7;border-radius:6px;text-align:center;color:#243a30;line-height:1.2;padding-bottom:14px;
+  box-shadow:2px 3px 0 -1px #f1e8d4,4px 6px 0 -2px #e2d6bc,0 4px 14px rgba(36,58,48,.2)}
+.hero .tearcal[hidden]{display:none}
+.hero .tearcal::before{left:32px}.hero .tearcal::after{right:32px}
+.hero .tc-top{font-size:.8rem;padding:13px 4px 7px;border-radius:6px 6px 0 0}
+.hero .tc-day{flex:1;display:flex;align-items:center;justify-content:center;font-size:3.6rem;margin:0}
+.hero .tc-wk{font-size:.9rem}
+.hero .tc-lu{font-size:.86rem;margin:8px 12px 0;padding-top:6px}
+.hero .tc-lu b{font-size:1.05rem}
+.fest-side.r{right:max(8px,calc(50% - 610px)) !important}
+@media (min-width:1400px){.art-pic{width:165px !important}}
+@media (max-width:1399px){
+  .leftcol{position:static !important;justify-content:center !important;margin:0 auto 16px !important}
+}
+@media (max-width:1300px){.fest-side{display:none}}
+@media (max-width:768px){
+  .hero{grid-template-columns:1fr !important}
+  .hero .tearcal{width:150px;justify-self:center}.hero .tc-day{font-size:2.8rem;padding:6px 0}
+}
+
+/* 入口-8 第七版：底部温暖的话 */
+.foot.warm{display:flex;flex-direction:column;align-items:center;gap:2px;color:#55675a}
+.foot.warm .wz{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:1.02rem;color:#8b2c2c;letter-spacing:.08em}
+
+/* 入口-8 第八版：去掉斑斓家族；[日历][老师][学生] 在整个页面上下左右居中；底部只留横线 + 温暖的话 */
+.main{align-items:center !important;padding-top:20px !important;padding-bottom:80px !important}
+.bottombar .foot.warm{margin-top:0 !important;padding-top:10px;border-top:1px solid rgba(55,74,66,.18)}
+@media (max-width:1399px){.main{flex-direction:column;justify-content:center}}
+@media (max-width:768px){.main{padding-bottom:90px !important}.bottombar .foot.warm{padding-top:8px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
 </head>
@@ -407,13 +544,16 @@ body.lang-mode-en .struct-bar-body .lang-ar,body.lang-mode-ar .struct-bar-body .
     </div>
   </div>
 
-<div class="main"><div class="wrap">
+<div class="main"><div class="fest-side l" id="festL"></div><div class="fest-side r" id="festR"></div><div class="wrap">
+  <div class="leftcol" id="leftCol"><div class="term-art" id="termArt"></div></div>
+  <div class="fest-bars" id="festBars"></div>
   <div class="cards hero">
+    <div class="tearcal" id="tearCal" hidden></div>
     <div class="card t">
       <span class="ic">👨‍🏫</span>
       <span class="who">我是老师<small><span class="lang-en">I'm a teacher</span><span class="lang-ar ar">أنا معلّم</span></small></span>
-      <span class="apps"><button type="button" onclick="go('teacher')">斑斓备字<small><span class="lang-en">Lessons · Tasks · Results</span><span class="lang-ar ar">الدروس · الواجبات · النتائج</span></small></button><button type="button" onclick="go('ketang')">斑斓课堂<small><span class="lang-en">Class · Stars · Scores</span><span class="lang-ar ar">الصف · النجوم · الدرجات</span></small></button></span>
-      <span class="what">备课 · 布置任务 · 看成绩 · 课堂点名加星</span>
+      <span class="apps"><button type="button" onclick="go('teacher')">斑斓备字<small><span class="lang-en">Lessons · Tasks · Results</span><span class="lang-ar ar">الدروس · الواجبات · النتائج</span></small></button></span>
+      <span class="what">备课 · 布置任务 · 看成绩</span>
     </div>
     <button type="button" class="card s" onclick="go('student')">
       <span class="ic">🧒</span>
@@ -422,18 +562,11 @@ body.lang-mode-en .struct-bar-body .lang-ar,body.lang-mode-ar .struct-bar-body .
       <span class="what">练字 · 做作业 · 错题本<br><span class="lang-en">Practice · Homework · Review</span><span class="lang-ar ar">تدريب · واجبات · مراجعة</span></span>
     </button>
   </div>
-  <div class="today" id="today" onclick="playToday()" title="再看一遍笔顺">
-    <div class="tz"><svg class="grid" viewBox="0 0 64 64"><path d="M0 0L64 64M64 0L0 64M32 0V64M0 32H64" stroke="rgba(139,44,44,.28)" stroke-width="1" stroke-dasharray="3 3"/></svg><div id="todayChar"></div></div>
-    <div class="info">
-      <div class="row1"><span class="lbl"><b>今日一字</b><span class="lang-en">Character of the day</span><span class="lang-ar ar">حرف اليوم</span></span><span class="py" id="todayPy"></span><span class="mean" id="todayMean"></span></div>
-      <div class="meta"><span class="chip st" id="todaySt"></span><span class="chip" id="todayLv"></span><span class="lunar" id="todayLunar"></span><span class="hint"><span class="lang-en">Tap to replay strokes</span><span class="lang-ar ar">اضغط لإعادة الكتابة</span></span></div>
-    </div>
-  </div>
-  <div class="family"><span class="fl">斑斓家族</span><a href="#" onclick="go('teacher');return false">斑斓备字</a><a href="#" onclick="go('student');return false">斑斓练字</a><a href="#" onclick="go('ketang');return false">斑斓课堂</a><span class="soon">斑斓电打 · <span class="lang-en">coming soon</span><span class="lang-ar ar">قريبًا</span></span></div>
-  <div class="foot">老师、学生都可以点进去看看对方的页面<br><span class="lang-en">Teachers and students can open either side</span><span class="lang-ar ar">يمكن للمعلّمين والطلاب فتح الصفحتين</span></div>
+  <div class="bottombar">
+  <div class="foot warm" id="warmLine"></div></div>
 </div></div>
 
-<div class="bl-seal" id="blSeal" aria-hidden="true"></div>
+<div class="bdeco"><div class="bl-seal" id="blSeal" aria-hidden="true"></div></div>
 
 <!-- 反馈：老师、学生共用一张问卷（墨舟定：用学生端那张） -->
 <div class="mask" id="fbMask" onclick="if(event.target===this)closeFb()">
@@ -673,7 +806,7 @@ function go(role){
 }
 
 // ══ 入口-5：电脑上「汉字基本结构」默认展开（手机默认收起，展开是整屏）
-if (window.matchMedia('(min-width:769px)').matches) document.getElementById('struct-body').classList.add('open');
+// 入口-8：汉字基本结构电脑上也默认折叠（Bruce 定）
 // ══ 入口-5：今日一字（HSK 1–2 级，按迪拜日期每天换一个；同一天所有人看到同一个字）
 var TODAY_POOL = [["一","yī","one","whole","1"],["二","èr","two","whole","1"],["三","sān","three","whole","1"],["四","sì","four","whole","1"],["五","wǔ","five","whole","1"],["六","liù","six","whole","1"],["七","qī","seven","whole","1"],["八","bā","eight","whole","1"],["九","jiǔ","nine","whole","1"],["十","shí","ten","whole","1"],["口","kǒu","mouth","whole","1"],["大","dà","big","whole","1"],["小","xiǎo","small","whole","1"],["日","rì","sun / day","whole","1"],["月","yuè","moon / month","whole","1"],["人","rén","person","whole","1"],["女","nǚ","female","whole","1"],["子","zǐ","child","whole","1"],["工","gōng","work","whole","1"],["手","shǒu","hand","whole","1"],["火","huǒ","fire","whole","1"],["水","shuǐ","water","whole","1"],["牛","niú","cow / ox","whole","1"],["米","mǐ","rice / meter","whole","1"],["天","tiān","sky / day","whole","1"],["中","zhōng","middle / China","whole","1"],["上","shàng","up / on","whole","1"],["下","xià","down / below","whole","1"],["不","bù","not / no","whole","1"],["也","yě","also / too","whole","1"],["来","lái","to come","whole","1"],["去","qù","to go","whole","1"],["出","chū","to go out","whole","1"],["文","wén","language / writing","whole","1"],["儿","ér","child / son","whole","1"],["么","me","particle","whole","1"],["了","le","completion particle","whole","1"],["两","liǎng","two / both","whole","1"],["半","bàn","half","whole","1"],["千","qiān","thousand","whole","1"],["元","yuán","yuan (currency)","whole","1"],["生","shēng","student / give birth","whole","1"],["开","kāi","to open / start","whole","1"],["关","guān","to close / about","whole","1"],["电","diàn","electricity","whole","1"],["雨","yǔ","rain","whole","1"],["门","mén","door / gate","whole","2"],["书","shū","book","whole","1"],["为","wèi","for / because of","whole","2"],["你","nǐ","you","lr","1"],["好","hǎo","good","lr","1"],["妈","mā","mother","lr","1"],["姐","jiě","elder sister","lr","1"],["妹","mèi","younger sister","lr","1"],["他","tā","he / him","lr","1"],["她","tā","she / her","lr","1"],["们","men","plural marker","lr","1"],["时","shí","time","lr","1"],["明","míng","bright / clear","lr","1"],["吃","chī","to eat","lr","1"],["吗","ma","question particle","lr","1"],["吧","ba","suggestion particle","lr","1"],["喝","hē","to drink","lr","1"],["说","shuō","to speak","lr","1"],["读","dú","to read","lr","1"],["请","qǐng","please / invite","lr","1"],["谢","xiè","to thank","lr","1"],["认","rèn","to recognize","lr","1"],["语","yǔ","language","lr","1"],["话","huà","speech / word","lr","1"],["汉","hàn","Chinese / Han","lr","1"],["没","méi","not / without","lr","1"],["打","dǎ","to hit / play","lr","1"],["找","zhǎo","to look for","lr","1"],["玩","wán","to play","lr","1"],["在","zài","at / in / on","lu","1"],["忙","máng","busy","lr","1"],["我","wǒ","I / me","whole","1"],["很","hěn","very","lr","1"],["对","duì","correct / towards","lr","1"],["什","shén","what (in 什么)","lr","1"],["那","nà","that","whole","1"],["哪","nǎ","which","lr","1"],["钱","qián","money","lr","1"],["钟","zhōng","clock / bell","lr","1"],["饭","fàn","meal / rice","lr","1"],["冷","lěng","cold","lr","1"],["睡","shuì","to sleep","lr","1"],["知","zhī","to know","lr","1"],["住","zhù","to live","lr","1"],["作","zuò","to do / make","lr","1"],["做","zuò","to do (colloquial)","lr","1"],["朋","péng","friend","lr","1"],["以","yǐ","by means of","whole","1"],["校","xiào","school","lr","1"],["课","kè","class / lesson","lr","1"],["爸","bà","father","tb","1"],["家","jiā","home / family","tb","1"],["客","kè","guest","tb","1"],["字","zì","character","tb","1"],["学","xué","to study","tb","1"],["早","zǎo","early / morning","tb","1"],["星","xīng","star","tb","1"],["是","shì","to be","tb","1"],["名","míng","name / famous","tb","1"],["多","duō","many / much","tb","1"],["高","gāo","tall / high","whole","1"],["想","xiǎng","to think / want","tb","1"],["思","sī","to think","tb","2"],["男","nán","male","tb","1"],["看","kàn","to look / watch","tb","1"],["花","huā","flower","tb","2"],["茶","chá","tea","tb","1"],["菜","cài","vegetable / dish","tb","1"],["分","fēn","minute / divide","tb","1"],["热","rè","hot","tb","1"],["年","nián","year","whole","1"],["百","bǎi","hundred","tb","1"],["会","huì","can / meeting","tb","1"],["雪","xuě","snow","tb","1"],["喜","xǐ","happy / like","tb","1"],["班","bān","class / shift","lr","1"],["国","guó","country","full","1"],["回","huí","to return","full","1"],["因","yīn","cause / because","full","2"],["同","tóng","same / together","whole","1"],["间","jiān","between / room","lur","1"],["问","wèn","to ask","lur","1"],["可","kě","can / may","ur","1"],["司","sī","manage / company","whole","1"],["病","bìng","illness","lu","1"],["房","fáng","room / house","lu","1"],["这","zhè","this","ld","1"],["进","jìn","to enter","ld","2"],["还","hái","still / also","ld","1"],["几","jǐ","how many; several","whole","1"],["个","gè","(general measure word)","whole","1"],["块","kuài","piece","lr","1"],["岁","suì","years (of age)","tb","1"],["零","líng","zero","tb","1"],["东","dōng","east","whole","1"],["西","xī","west","whole","1"],["里","lǐ","inside","whole","1"],["外","wài","outside","lr","1"],["前","qián","front; before","tb","1"],["后","hòu","back; after","lu","1"],["边","biān","side; edge","ld","1"],["面","miàn","face; side; noodle","whole","1"],["今","jīn","today; now","whole","1"],["晚","wǎn","late; evening","lr","1"],["昨","zuó","yesterday","lr","1"],["期","qī","period; week","lr","1"],["候","hòu","time; wait","lr","1"],["现","xiàn","present; now","lr","1"],["它","tā","it","tb","1"],["您","nín","you (respectful)","tb","1"],["呢","ne","(question particle)","lr","1"],["些","xiē","some; few","tb","1"],["只","zhī","only; (measure)","tb","1"],["买","mǎi","to buy","tb","1"],["卖","mài","to sell","tb","1"],["叫","jiào","to call; be called","lr","1"],["听","tīng","to listen","lr","1"],["唱","chàng","to sing","lr","1"],["坐","zuò","to sit","tb","1"],["穿","chuān","to wear","tb","1"],["能","néng","can; able to","whole","1"],["要","yào","want; need","tb","1"],["见","jiàn","to see","whole","1"],["到","dào","to arrive","lr","1"],["飞","fēi","to fly","whole","1"],["起","qǐ","to rise; get up","ld","1"],["写","xiě","to write","tb","1"],["识","shí","to know; recognize","lr","1"],["视","shì","to see; vision","lr","1"],["觉","jué","to feel; sense","tb","1"],["谁","shéi","who","lr","1"],["得","de","(structural particle)","lr","1"],["兴","xìng","interest; mood","tb","1"],["休","xiū","rest","lr","1"],["息","xī","breath; rest","tb","1"],["爱","ài","to love","tb","1"],["欢","huān","happy; joyful","lr","1"],["正","zhèng","right; just","whole","1"],["真","zhēn","true; really","whole","1"],["再","zài","again","whole","1"],["怎","zěn","how","tb","1"],["床","chuáng","bed","lu","1"],["桌","zhuō","table","tb","1"],["椅","yǐ","chair","lr","1"],["杯","bēi","cup","lr","1"],["本","běn","book; root","whole","1"],["机","jī","machine","lr","1"],["车","chē","vehicle","whole","1"],["衣","yī","clothing","whole","1"],["服","fú","clothes; service","lr","1"],["果","guǒ","fruit; result","whole","1"],["苹","píng","apple (in 苹果)","tb","1"],["蛋","dàn","egg","tb","1"],["鸡","jī","chicken","lr","1"],["狗","gǒu","dog","lr","1"],["猫","māo","cat","lr","1"],["题","tí","topic; question","lr","1"],["事","shì","matter; affair","whole","1"],["影","yǐng","shadow; movie","lr","1"],["院","yuàn","courtyard; institute","lr","1"],["医","yī","medicine; doctor","tlb","1"],["商","shāng","commerce","tb","1"],["士","shì","scholar; gentleman","whole","1"],["市","shì","market; city","whole","1"],["友","yǒu","friend","lu","1"],["哥","gē","elder brother","tb","1"],["弟","dì","younger brother","whole","1"],["奶","nǎi","milk; grandma","lr","1"],["老","lǎo","old","whole","1"],["师","shī","teacher; master","lr","1"],["孩","hái","child","lr","1"],["脑","nǎo","brain","lr","1"],["白","bái","white","whole","1"],["号","hào","number","tb","1"],["气","qì","air; gas","whole","1"],["亮","liàng","bright","tb","1"],["漂","piào","pretty (in 漂亮)","lr","1"],["贵","guì","expensive","tb","1"],["便","pián","cheap (in 便宜)","lr","1"],["宜","yí","suitable; (in 便宜)","tb","1"],["新","xīn","new","lr","1"],["超","chāo","exceed; super","ld","1"],["太","tài","too; very","whole","1"],["少","shǎo","few; little","whole","1"],["非","fēi","not; non-","whole","1"],["常","cháng","often; usual","tb","1"],["和","hé","and; with","lr","1"],["都","dōu","all","lr","1"],["给","gěi","give; for","lr","1"],["系","xì","system; tie","whole","1"],["第","dì","(ordinal prefix)","tb","1"],["先","xiān","first; earlier","whole","1"],["公","gōng","public; male","tb","1"],["件","jiàn","(measure for items)","lr","1"],["条","tiáo","(measure for long things)","tb","1"],["样","yàng","kind; manner","lr","1"],["租","zū","to rent","lr","1"],["道","dào","way; road","ld","1"],["喂","wèi","hello (phone)","lr","1"],["包","bāo","bag; wrap","lu","1"],["歌","gē","song","lr","1"],["习","xí","study; practice","whole","1"],["午","wǔ","noon","whole","1"],["有","yǒu","have; there is","lu","1"],["的","de","(possessive particle)","lr","1"],["万","wàn","ten thousand","whole","2"],["丈","zhàng","unit of length","whole","2"],["次","cì","time / order","lr","2"],["已","yǐ","already","whole","2"],["经","jīng","pass through","lr","2"],["最","zuì","most","tb","2"],["左","zuǒ","left","lu","2"],["右","yòu","right","lu","2"],["旁","páng","side","tb","2"],["远","yuǎn","far","ld","2"],["近","jìn","near","ld","2"],["过","guò","pass; cross","ld","2"],["己","jǐ","self","whole","2"],["自","zì","self / from","whole","2"],["从","cóng","from","lr","2"],["介","jiè","introduce","whole","2"],["绍","shào","connect; introduce","lr","2"],["动","dòng","move","lr","2"],["运","yùn","transport; luck","ld","2"],["走","zǒu","walk","whole","2"],["跑","pǎo","run","lr","2"],["步","bù","step","tb","2"],["跳","tiào","jump","lr","2"],["舞","wǔ","dance","whole","2"],["踢","tī","kick","lr","2"],["足","zú","foot","whole","2"],["跟","gēn","follow; with","lr","2"],["路","lù","road","lr","2"],["游","yóu","swim; tour","lr","2"],["泳","yǒng","swim","lr","2"],["洗","xǐ","wash","lr","2"],["送","sòng","send; give","ld","2"],["画","huà","paint","whole","2"],["笑","xiào","laugh","tb","2"],["让","ràng","let; allow","lr","2"],["告","gào","tell","tb","2"],["诉","sù","tell","lr","2"],["记","jì","record; remember","lr","2"],["忘","wàng","forget","tb","2"],["懂","dǒng","understand","lr","2"],["希","xī","hope","tb","2"],["望","wàng","look; hope","tb","2"],["帮","bāng","help","tb","2"],["拿","ná","take","tb","2"],["教","jiāo","teach","lr","2"],["考","kǎo","test; exam","whole","2"],["试","shì","try; test","lr","2"],["比","bǐ","compare","whole","2"],["坏","huài","bad; broken","lr","2"],["错","cuò","wrong","lr","2"],["夫","fū","man; husband","whole","2"],["妻","qī","wife","tb","2"],["爷","yé","grandfather","tb","2"],["姓","xìng","surname","lr","2"],["店","diàn","shop","lu","2"],["馆","guǎn","building; hall","lr","2"],["楼","lóu","building","lr","2"],["室","shì","room","tb","2"],["场","chǎng","field; place","lr","2"],["站","zhàn","station; stand","lr","2"],["地","dì","ground; place","lr","2"],["体","tǐ","body","lr","2"],["身","shēn","body","whole","2"],["眼","yǎn","eye","lr","2"],["睛","jīng","eyeball","lr","2"],["头","tóu","head","whole","2"],["疼","téng","pain","lu","2"],["药","yào","medicine","tb","2"],["票","piào","ticket","tb","2"],["酒","jiǔ","wine","lr","2"],["咖","kā","coffee (in 咖啡)","lr","2"],["啡","fēi","coffee (in 咖啡)","lr","2"],["肉","ròu","meat","whole","2"],["鱼","yú","fish","whole","2"],["鸟","niǎo","bird","whole","2"],["篮","lán","basket","tb","2"],["球","qiú","ball","lr","2"],["笔","bǐ","pen","tb","2"],["裤","kù","pants","lr","2"],["词","cí","word","lr","2"],["网","wǎng","net","whole","2"],["铁","tiě","iron","lr","2"],["位","wèi","position; (measure)","lr","2"],["别","bié","other; do not","lr","2"],["但","dàn","but","lr","2"],["准","zhǔn","accurate; allow","lr","2"],["备","bèi","prepare","tb","2"],["完","wán","finish","tb","2"],["始","shǐ","begin","lr","2"],["就","jiù","just; precisely","lr","2"],["快","kuài","fast","lr","2"],["慢","màn","slow","lr","2"],["累","lèi","tired","tb","2"],["舒","shū","comfortable","lr","2"],["情","qíng","feeling","lr","2"],["意","yì","meaning; intent","tb","2"],["晴","qíng","clear; sunny","lr","2"],["阴","yīn","cloudy; shade","lr","2"],["虽","suī","although","tb","2"],["然","rán","thus; -ly","tb","2"],["色","sè","color","tb","2"],["颜","yán","face; color","lr","2"],["红","hóng","red","lr","2"],["绿","lǜ","green","lr","2"],["黑","hēi","black","whole","2"],["周","zhōu","week; circle","lur","2"],["所","suǒ","place; that which","lr","2"],["往","wǎng","toward; go to","lr","2"],["离","lí","leave; away from","whole","2"],["旅","lǚ","travel","lr","2"],["交","jiāo","cross; exchange","whole","2"],["等","děng","wait; rank","tb","2"],["留","liú","stay; remain","tb","2"],["啊","a","(exclamation)","lr","2"],["乐","lè","happy","whole","2"],["每","měi","every","tb","2"],["表","biǎo","watch; form","whole","2"],["着","zhe","(particle)","tb","2"],["长","cháng","long","whole","2"]];
 var ST_NAME = { whole:['独体字','Single-comp.','مفرد'], lr:['左右结构','Left-right','يسار-يمين'], tb:['上下结构','Up-down','أعلى-أسفل'],
@@ -702,7 +835,7 @@ function showToday(){
   } else document.getElementById('todayChar').innerHTML = '<div style="font:50px/64px KaiTi,STKaiti,serif;text-align:center;color:#243a30">' + c + '</div>';
 }
 function playToday(){ if (todayWriter) { todayWriter.hideCharacter(); todayWriter.animateCharacter(); } }
-showToday();
+// 入口-8：showToday() 改到最后由 renderSeason() 调用（要先知道今天是不是节日/节气）
 
 // ══ 入口-7：右下角「斑斓」印章（与斑斓备字原来那枚同一套画法：方形朱文、做旧、毛边）
 const SEAL_RED = '#8e2127';
@@ -927,15 +1060,409 @@ function lunarText(d){
     return mo && dy ? '农历' + mo + CN[dy - 1] : '';
   } catch (e) { return ''; }
 }
-(function(){
-  var now = new Date(Date.now() + 4 * 3600e3), y = now.getUTCFullYear(), m = now.getUTCMonth() + 1, d = now.getUTCDate(), key = m * 100 + d;
-  var all = termList(y - 1).map(function(t){ t.y = y - 1; return t; }).concat(termList(y).map(function(t){ t.y = y; return t; }), termList(y + 1).map(function(t){ t.y = y + 1; return t; }));
-  var val = function(t){ return t.y * 10000 + t.m * 100 + t.d; }, today = y * 10000 + key, cur = null, next = null;
-  all.forEach(function(t){ if (val(t) <= today) cur = t; else if (!next) next = t; });
-  var lunar = lunarText(new Date(Date.UTC(y, m - 1, d, 12)));
-  var txt = (lunar ? lunar + ' · ' : '') + (cur && val(cur) === today ? '今日' + cur.name : (cur ? cur.name + '时节' : '')) + (next ? ' · ' + next.m + '月' + next.d + '日' + next.name : '');
-  document.getElementById('todayLunar').textContent = txt;
+// 入口-8：原来用 Intl 算农历的这段换成内置表，见下面 renderSeason()
+var LUNAR_M=[[20251220,11,0],[20260119,12,0],[20260217,1,0],[20260319,2,0],[20260417,3,0],[20260517,4,0],[20260615,5,0],[20260714,6,0],[20260813,7,0],[20260911,8,0],[20261010,9,0],[20261109,10,0],[20261209,11,0],[20270108,12,0],[20270206,1,0],[20270308,2,0],[20270407,3,0],[20270506,4,0],[20270605,5,0],[20270704,6,0],[20270802,7,0],[20270901,8,0],[20270930,9,0],[20271029,10,0],[20271128,11,0],[20271228,12,0],[20280126,1,0],[20280225,2,0],[20280326,3,0],[20280425,4,0],[20280524,5,0],[20280623,5,1],[20280722,6,0],[20280820,7,0],[20280919,8,0],[20281018,9,0],[20281116,10,0],[20281216,11,0],[20290115,12,0],[20290213,1,0],[20290315,2,0],[20290414,3,0],[20290513,4,0],[20290612,5,0],[20290711,6,0],[20290810,7,0],[20290908,8,0],[20291008,9,0],[20291106,10,0],[20291205,11,0],[20300104,12,0],[20300203,1,0],[20300304,2,0],[20300403,3,0],[20300502,4,0],[20300601,5,0],[20300701,6,0],[20300730,7,0],[20300829,8,0],[20300927,9,0],[20301027,10,0],[20301125,11,0],[20301225,12,0],[20310123,1,0],[20310221,2,0],[20310323,3,0],[20310422,3,1],[20310521,4,0],[20310620,5,0],[20310719,6,0],[20310818,7,0],[20310917,8,0],[20311016,9,0],[20311115,10,0],[20311214,11,0],[20320113,12,0],[20320211,1,0],[20320312,2,0],[20320410,3,0],[20320509,4,0],[20320608,5,0],[20320707,6,0],[20320806,7,0],[20320905,8,0],[20321004,9,0],[20321103,10,0],[20321203,11,0],[20330101,12,0],[20330131,1,0],[20330301,2,0],[20330331,3,0],[20330429,4,0],[20330528,5,0],[20330627,6,0],[20330726,7,0],[20330825,8,0],[20330923,9,0],[20331023,10,0],[20331122,11,0],[20331222,11,1],[20340120,12,0],[20340219,1,0],[20340320,2,0],[20340419,3,0],[20340518,4,0],[20340616,5,0],[20340716,6,0],[20340814,7,0],[20340913,8,0],[20341012,9,0],[20341111,10,0],[20341211,11,0],[20350109,12,0],[20350208,1,0],[20350310,2,0],[20350408,3,0],[20350508,4,0],[20350606,5,0],[20350705,6,0],[20350804,7,0],[20350902,8,0],[20351001,9,0],[20351031,10,0],[20351130,11,0],[20351229,12,0],[20360128,1,0],[20360227,2,0]];
+var CN_FEST=[[2025,20260216,20250129,20250212,20250301,20250531,20250829,20251006,20251029,20260126,20260210],[2026,20270205,20260217,20260303,20260320,20260619,20260819,20260925,20261018,20270115,20270130],[2027,20280125,20270206,20270220,20270309,20270609,20270808,20270915,20271008,20280104,20280119],[2028,20290212,20280126,20280209,20280226,20280528,20280826,20281003,20281026,20290122,20290206],[2029,20300202,20290213,20290227,20290316,20290616,20290816,20290922,20291016,20300111,20300126],[2030,20310122,20300203,20300217,20300305,20300605,20300805,20300912,20301005,20310101,20310116],[2031,20320210,20310123,20310206,20310222,20310624,20310824,20311001,20311024,20320120,20320204],[2032,20330130,20320211,20320225,20320313,20320612,20320812,20320919,20321012,20330108,20330123],[2033,20340218,20330131,20330214,20330302,20330601,20330801,20330908,20331001,20340127,20340211],[2034,20350207,20340219,20340305,20340321,20340620,20340820,20340927,20341020,20350116,20350131],[2035,20360127,20350208,20350222,20350311,20350610,20350810,20350916,20351009,20360105,20360120]];
+var ISL_FEST=[[1447,20260218,20260320,20260526,20260527,20250626,20250904],[1448,20270208,20270309,20270515,20270516,20260616,20260825],[1449,20280128,20280226,20280504,20280505,20270606,20270814],[1450,20290116,20290214,20290423,20290424,20280525,20280803],[1451,20300105,20300204,20300412,20300413,20290514,20290724],[1452,20301226,20310124,20310401,20310402,20300503,20300713],[1453,20311215,20320114,20320321,20320322,20310423,20310702],[1454,20321204,20330102,20330310,20330311,20320411,20320620],[1455,20331123,20331223,20340228,20340301,20330401,20330609],[1456,20341112,20341212,20350217,20350218,20340321,20340530],[1457,20351101,20351201,20360206,20360207,20350311,20350520],[1458,20361020,20361119,20370125,20370126,20360228,20360508]];
+var TERM_TAB={"2025":[105,120,203,218,305,320,404,420,505,521,605,621,707,722,807,823,907,923,1008,1023,1107,1122,1207,1221],"2026":[105,120,204,218,305,320,405,420,505,521,605,621,707,723,807,823,907,923,1008,1023,1107,1122,1207,1222],"2027":[105,120,204,219,306,321,405,420,506,521,606,621,707,723,808,823,908,923,1008,1023,1107,1122,1207,1222],"2028":[106,120,204,219,305,320,404,419,505,520,605,621,706,722,807,822,907,922,1008,1023,1107,1122,1206,1221],"2029":[105,120,203,218,305,320,404,420,505,521,605,621,707,722,807,823,907,923,1008,1023,1107,1122,1207,1221],"2030":[105,120,204,218,305,320,405,420,505,521,605,621,707,723,807,823,907,923,1008,1023,1107,1122,1207,1222],"2031":[105,120,204,219,306,321,405,420,506,521,606,621,707,723,808,823,908,923,1008,1023,1107,1122,1207,1222],"2032":[106,120,204,219,305,320,404,419,505,520,605,621,706,722,807,822,907,922,1008,1023,1107,1122,1206,1221],"2033":[105,120,203,218,305,320,404,420,505,521,605,621,707,722,807,823,907,923,1008,1023,1107,1122,1207,1221],"2034":[105,120,204,218,305,320,405,420,505,521,605,621,707,723,807,823,907,923,1008,1023,1107,1122,1207,1222],"2035":[105,120,204,219,306,321,405,420,505,521,606,621,707,723,807,823,908,923,1008,1023,1107,1122,1207,1222],"2036":[106,120,204,219,305,320,404,419,505,520,605,621,706,722,807,822,907,922,1008,1023,1107,1122,1206,1221]};
+// ══ 入口-8：24 节气插画（水墨淡彩，纯 SVG 手绘，透明背景）
+//   每幅 viewBox 200×160；共用两个滤镜：#blInk（墨线毛边）、#blWash（淡彩晕开）
+var ART_DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
+  '<filter id="blInk" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>' +
+  '<filter id="blWash" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>' +
+  '<filter id="blSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4"/></filter>' +
+  '</defs></svg>';
+var INK = '#374a42', ZHU = '#b33939', ZHU2 = '#c8574a', BAM = '#b5763a', GOLD = '#d8a640', LEAF = '#6f9a7c', LEAF2 = '#9dbf8f', SKY = '#8fb3c4';
+function _w(cx, cy, rx, ry, c, o){ return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'" opacity="'+(o||.35)+'" filter="url(#blWash)"/>'; }
+function _s(d, c, w, o){ return '<path d="'+d+'" fill="none" stroke="'+(c||INK)+'" stroke-width="'+(w||2)+'" stroke-linecap="round" stroke-linejoin="round" opacity="'+(o||1)+'" filter="url(#blInk)"/>'; }
+function _f(d, c, o){ return '<path d="'+d+'" fill="'+c+'" opacity="'+(o||1)+'" filter="url(#blInk)"/>'; }
+function _c(x, y, r, c, o, extra){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+(o==null?1:o)+'" '+(extra||'')+'/>'; }
+// 叶子：在 (x,y) 处，长 l，角度 a（度）
+function _leaf(x, y, l, a, c, o){ var w = l * .38; return '<path transform="translate('+x+' '+y+') rotate('+a+')" d="M0 0 C'+(l*.3)+' '+(-w)+' '+(l*.75)+' '+(-w*.8)+' '+l+' 0 C'+(l*.75)+' '+(w*.8)+' '+(l*.3)+' '+w+' 0 0Z" fill="'+(c||LEAF)+'" opacity="'+(o||.85)+'" filter="url(#blInk)"/>'; }
+// 五瓣花
+function _flower(x, y, r, c, core){ var s = ''; for (var i = 0; i < 5; i++){ var a = i * 72 * Math.PI / 180 - Math.PI / 2; s += _c((x + Math.cos(a) * r * .62).toFixed(1), (y + Math.sin(a) * r * .62).toFixed(1), (r * .5).toFixed(1), c, .9); } return s + _c(x, y, r * .26, core || GOLD, 1); }
+// 雪花点
+function _snow(arr){ return arr.map(function(p){ return _c(p[0], p[1], p[2] || 2.2, '#fff', .95, 'stroke="rgba(55,74,66,.28)" stroke-width=".7"'); }).join(''); }
+// 草
+function _grass(x0, x1, y, n, c){ var s = ''; for (var i = 0; i < n; i++){ var x = x0 + (x1 - x0) * i / (n - 1), h = 8 + (i * 37 % 11); s += _s('M'+x+' '+y+' q'+(i%2?3:-3)+' '+(-h/2)+' '+(i%2?6:-5)+' '+(-h), c || LEAF, 1.4, .8); } return s; }
+function _ground(c){ return _w(100, 148, 85, 9, c || LEAF2, .35); }
+// 燕子
+function _swallow(x, y, s, a){ return '<g transform="translate('+x+' '+y+') rotate('+(a||0)+') scale('+(s||1)+')">' + _f('M0 0 C-8 -6 -18 -8 -26 -4 C-16 -3 -8 0 -4 4 L-12 14 L-2 6 L4 12 L2 4 C10 4 18 0 22 -6 C14 -4 6 -3 0 0Z', INK, .92) + _c(-2, 3, 1.6, ZHU, .9) + '</g>'; }
+// 蜻蜓
+function _dragonfly(x, y, a){ return '<g transform="translate('+x+' '+y+') rotate('+(a||0)+')">' + _s('M0 0 L22 0', INK, 2.2) + _c(-1.5, 0, 2.6, INK) + '<ellipse cx="7" cy="-6" rx="9" ry="3" fill="'+SKY+'" opacity=".55" transform="rotate(-20 7 -6)"/><ellipse cx="7" cy="6" rx="9" ry="3" fill="'+SKY+'" opacity=".55" transform="rotate(20 7 6)"/><ellipse cx="5" cy="-4" rx="7" ry="2.4" fill="'+SKY+'" opacity=".45" transform="rotate(-45 5 -4)"/><ellipse cx="5" cy="4" rx="7" ry="2.4" fill="'+SKY+'" opacity=".45" transform="rotate(45 5 4)"/></g>'; }
+// 灯笼
+function _lantern(x, y, s){ return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')">' + _s('M0 -18 L0 -8', INK, 1.4) + '<rect x="-7" y="-9" width="14" height="4" rx="1" fill="'+GOLD+'"/>' + '<ellipse cx="0" cy="6" rx="15" ry="12" fill="'+ZHU+'"/>' + _s('M-8 -4 Q-11 6 -8 16 M0 -5 L0 17 M8 -4 Q11 6 8 16', '#8e2127', 1, .7) + '<rect x="-7" y="16" width="14" height="4" rx="1" fill="'+GOLD+'"/>' + _s('M-3 21 L-4 32 M0 21 L0 34 M3 21 L4 32', GOLD, 1.3) + '</g>'; }
+
+var TERM_ART = {
+  // 立春：柳枝吐芽，淡淡朝阳
+  '立春': function(){ return _w(150, 40, 26, 22, '#f2c58a', .45) + _s('M20 8 C60 10 100 14 140 6', INK, 3) +
+    [40, 62, 84, 106, 126].map(function(x, i){ return _s('M'+x+' '+(11+i)+' C'+(x-4)+' 50 '+(x+6)+' 90 '+(x-2)+' '+(108+i*6), '#7a8f5e', 1.4, .85) + _leaf(x-3, 40+i*4, 7, 100, LEAF2) + _leaf(x+2, 66+i*3, 7, 70, LEAF2) + _leaf(x-2, 90+i*4, 6, 110, '#b8d39c'); }).join('') + _ground(); },
+  // 雨水：斜雨、油纸伞、新芽
+  '雨水': function(){ var r = ''; for (var i = 0; i < 16; i++){ var x = 14 + i * 12, y = 10 + (i * 29 % 50); r += _s('M'+x+' '+y+' l-6 14', SKY, 1.3, .7); }
+    return r + _f('M70 70 Q105 30 140 70 Q130 64 122 70 Q114 62 105 70 Q96 62 88 70 Q80 64 70 70Z', BAM, .9) + _s('M105 44 L105 128 q0 8 -7 6', INK, 2) + _s('M105 44 L80 69 M105 44 L94 70 M105 44 L116 70 M105 44 L130 69', '#7a4a22', .8, .6) +
+      _grass(40, 70, 142, 5) + _leaf(150, 140, 12, -60, LEAF) + _leaf(150, 140, 12, -120, LEAF2) + _ground(); },
+  // 惊蛰：春雷、桃花苞、小瓢虫
+  '惊蛰': function(){ return _w(70, 26, 50, 16, '#9aa6ad', .5) + _w(120, 22, 40, 14, '#9aa6ad', .45) + _f('M96 30 L82 58 L96 56 L86 86 L112 48 L98 50 L108 30Z', GOLD, .95) +
+    _s('M130 140 C135 115 145 98 165 82', INK, 3) + _flower(165, 82, 9, '#f2a7a2') + _c(150, 100, 4, '#f2a7a2', .9) + _leaf(140, 112, 14, -20, LEAF) +
+    '<g transform="translate(60 132)">' + _c(0, 0, 7, ZHU) + _s('M0 -7 L0 7', INK, 1) + _c(-3, -2, 1.4, INK) + _c(3, 2, 1.4, INK) + _c(-7.5, 0, 3, INK) + '</g>' + _leaf(46, 140, 16, -10, LEAF) + _ground(); },
+  // 春分：竖蛋、燕子、桃花枝（昼夜平分）
+  '春分': function(){ return _swallow(58, 40, 1, -8) + _swallow(98, 26, .7, -14) + _s('M196 6 C170 20 150 34 138 60', INK, 3) + _flower(150, 40, 9, '#f2a7a2') + _flower(166, 22, 8, '#f6c1bc') + _flower(140, 62, 7, '#f2a7a2') +
+    '<ellipse cx="100" cy="120" rx="15" ry="20" fill="#fbf3e3" stroke="'+INK+'" stroke-width="1.6" filter="url(#blInk)"/>' + _w(104, 126, 8, 9, BAM, .25) + _ground(); },
+  // 清明：细雨、柳、青团
+  '清明': function(){ var r = ''; for (var i = 0; i < 10; i++) r += _s('M'+(20 + i * 18)+' '+(8 + i * 17 % 36)+' l-3 12', SKY, 1, .55);
+    return r + _s('M10 6 C40 4 70 8 90 4', INK, 2.6) + [26, 44, 62, 78].map(function(x, i){ return _s('M'+x+' 6 C'+(x-3)+' 40 '+(x+4)+' 70 '+(x-1)+' '+(88+i*5), '#7a8f5e', 1.2, .8) + _leaf(x-2, 50+i*3, 6, 100, LEAF2); }).join('') +
+      '<ellipse cx="128" cy="136" rx="44" ry="8" fill="#e8dcc0" stroke="'+INK+'" stroke-width="1.4" filter="url(#blInk)"/>' + _c(112, 122, 15, '#5f8d4e', .95, 'filter="url(#blInk)"') + _c(142, 120, 15, '#6d9a58', .95, 'filter="url(#blInk)"') + _c(127, 110, 13, '#7aa864', .95, 'filter="url(#blInk)"') +
+      _c(108, 116, 4, '#fff', .35) + _c(138, 114, 4, '#fff', .35) + _c(123, 104, 3.5, '#fff', .35); },
+  // 谷雨：牡丹、新茶
+  '谷雨': function(){ return _w(80, 80, 40, 34, '#f2b8b8', .4) + '<g filter="url(#blInk)">' + [[0, 18], [72, 18], [144, 18], [216, 18], [288, 18], [36, 11], [108, 11], [180, 11], [252, 11], [324, 11]].map(function(p){ var a = p[0] * Math.PI / 180; return _c((80 + Math.cos(a) * p[1]).toFixed(1), (78 + Math.sin(a) * p[1]).toFixed(1), p[1] > 12 ? 14 : 11, p[1] > 12 ? '#e58a8a' : ZHU2, .85); }).join('') + '</g>' + _c(80, 78, 6, GOLD) +
+    _leaf(56, 104, 22, 150, LEAF) + _leaf(104, 104, 22, 30, LEAF) + _s('M80 98 L80 146', INK, 2.4) +
+    _s('M150 146 C150 120 154 100 160 80', INK, 2) + _leaf(160, 80, 12, -70, '#4f8a5b') + _leaf(158, 92, 14, -20, '#5f9a68') + _leaf(156, 104, 14, -160, '#5f9a68') + _leaf(154, 118, 13, -25, '#6faa76') + _ground(); },
+  // 立夏：小荷才露尖尖角，蜻蜓立上头
+  '立夏': function(){ return _w(100, 140, 90, 14, SKY, .35) + '<ellipse cx="62" cy="126" rx="34" ry="10" fill="'+LEAF+'" opacity=".85" filter="url(#blInk)"/>' + _s('M62 126 L44 122 M62 126 L80 121 M62 126 L62 117', '#4f7a5b', 1, .7) +
+    '<ellipse cx="150" cy="132" rx="24" ry="7" fill="'+LEAF2+'" opacity=".85" filter="url(#blInk)"/>' + _s('M118 140 C116 110 118 90 120 70', '#5f7f5a', 2) + _f('M120 48 C112 58 112 70 120 74 C128 70 128 58 120 48Z', '#f2a7a2', .95) + _f('M120 48 C118 56 118 66 120 74', '#e58a8a', .6) + _dragonfly(122, 42, -15); },
+  // 小满：麦穗渐满
+  '小满': function(){ var s = ''; [[60, 30, -6], [90, 20, 2], [120, 34, 8], [146, 44, 14]].forEach(function(p){ var x = p[0], y = p[1];
+      s += _s('M'+(x-10)+' 150 C'+(x-6)+' 110 '+(x-2)+' 80 '+x+' '+(y+44), '#7f9a55', 1.8);
+      for (var i = 0; i < 7; i++){ s += _leaf(x, y + 40 - i * 6, 9, -60 + p[2], '#a9b86a', .95) + _leaf(x, y + 40 - i * 6, 9, -120 + p[2], '#bcc77a', .95); }
+      for (var j = 0; j < 6; j++) s += _s('M'+(x+2)+' '+(y+36-j*6)+' l'+(6+j)+' -12', '#8f8a4a', .6, .7); });
+    return s + _leaf(40, 130, 26, -40, LEAF) + _leaf(160, 128, 24, -140, LEAF) + _ground('#c9cf8c'); },
+  // 芒种：水田插秧、斗笠
+  '芒种': function(){ var s = _w(100, 130, 95, 18, SKY, .4); for (var r = 0; r < 3; r++) for (var c = 0; c < 6; c++){ var x = 24 + c * 28 + r * 8, y = 104 + r * 16; s += _s('M'+x+' '+y+' l-4 -14 M'+x+' '+y+' l1 -16 M'+x+' '+y+' l5 -13', '#5f9a58', 1.4); s += _s('M'+(x-6)+' '+(y+1)+' l12 0', '#7fa6b8', .8, .6); }
+    return s + _f('M120 52 L160 34 L200 52 Q160 60 120 52Z', BAM, .95) + _s('M126 52 L160 36 L194 52', '#7a4a22', .9, .7) + _c(160, 35, 3, '#7a4a22'); },
+  // 夏至：荷花盛开、烈日
+  '夏至': function(){ return _w(160, 30, 22, 22, ZHU2, .55) + _c(160, 30, 12, ZHU2, .85) + '<ellipse cx="60" cy="116" rx="44" ry="14" fill="'+LEAF+'" opacity=".85" filter="url(#blInk)"/>' + _s('M60 116 L22 112 M60 116 L100 110 M60 116 L56 103 M60 116 L84 127', '#4f7a5b', 1, .6) +
+    _s('M110 150 C108 120 110 100 112 84', '#5f7f5a', 2.2) + ['M112 50 C100 60 100 80 112 86 C124 80 124 60 112 50Z', 'M112 86 C94 84 86 70 88 58 C100 62 110 74 112 86Z', 'M112 86 C130 84 138 70 136 58 C124 62 114 74 112 86Z', 'M112 86 C96 92 84 88 80 80 C92 76 104 80 112 86Z', 'M112 86 C128 92 140 88 144 80 C132 76 120 80 112 86Z'].map(function(d, i){ return _f(d, i ? '#f2a7a2' : '#f6c1bc', .93); }).join('') + _c(112, 80, 4, GOLD) + _w(100, 150, 90, 8, SKY, .3); },
+  // 小暑：团扇、竹
+  '小暑': function(){ return _s('M30 150 L36 20', '#6f9a5c', 4) + _s('M33 100 l-1 1 M34 62 l-1 1', INK, 4) + _leaf(36, 40, 26, -30, '#5f9a68') + _leaf(36, 46, 24, -60, '#6faa76') + _leaf(34, 80, 22, -20, '#6faa76') +
+    '<circle cx="118" cy="70" r="38" fill="#fbf3e3" stroke="'+BAM+'" stroke-width="3.5" filter="url(#blInk)"/>' + _s('M98 84 C108 70 118 66 132 56', INK, 1.6, .8) + _leaf(116, 66, 10, -40, LEAF) + _leaf(124, 61, 9, 10, LEAF2) + _c(134, 56, 3.5, ZHU2) +
+    '<rect x="114" y="106" width="8" height="34" rx="3" fill="'+BAM+'"/>' + _s('M118 140 L118 154', ZHU, 1.6); },
+  // 大暑：西瓜、萤火虫
+  '大暑': function(){ return _f('M40 92 A60 60 0 0 0 160 92Z', '#3f7a4a', .95) + _f('M46 92 A54 54 0 0 0 154 92Z', '#eef0d8', 1) + _f('M52 92 A48 48 0 0 0 148 92Z', '#e2524b', .95) +
+    [[72,104],[92,118],[112,118],[130,106],[100,104],[84,110],[118,110]].map(function(p){ return '<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="2" ry="3.2" fill="#2c2416"/>'; }).join('') +
+    [[50, 30], [90, 16], [140, 36], [170, 20], [24, 60]].map(function(p){ return _c(p[0], p[1], 7, '#f4e28a', .35, 'filter="url(#blSoft)"') + _c(p[0], p[1], 2, '#f4e28a'); }).join(''); },
+  // 立秋：一叶知秋、秋月
+  '立秋': function(){ return _c(150, 40, 20, '#f3e6c4', .9) + _w(150, 40, 26, 26, '#f3e6c4', .4) + _s('M20 10 C50 24 70 40 82 60', INK, 2.8) + _leaf(60, 34, 22, 60, '#c99a3c') + _leaf(78, 56, 20, 90, '#d4a245') +
+    '<g transform="translate(110 104) rotate(-30)">' + _f('M0 0 C-14 -10 -18 -26 -6 -34 C0 -24 4 -24 6 -34 C18 -26 14 -10 0 0Z', '#e0a33c', .95) + _s('M0 0 L0 12', '#7a4a22', 1.4) + _s('M0 0 L0 -30 M0 -14 L-8 -22 M0 -14 L8 -22', '#a8692a', .7, .7) + '</g>' + _ground('#d6c48c'); },
+  // 处暑：莲蓬、残荷、凉风
+  '处暑': function(){ return _s('M70 150 C68 120 70 96 74 70', '#5f7f5a', 2) + _f('M60 62 L90 62 Q88 80 75 80 Q62 80 60 62Z', '#6f8f5a', .95) + [[66, 66], [74, 66], [82, 66], [70, 72], [78, 72]].map(function(p){ return _c(p[0], p[1], 2, '#3c5a3a'); }).join('') +
+    _s('M130 150 C134 120 132 100 128 84', '#5f7f5a', 1.8) + _f('M110 84 Q128 66 150 84 Q140 92 130 86 Q120 94 110 84Z', '#a8a060', .85) +
+    _s('M20 30 q20 -8 40 0 t40 0', SKY, 1.4, .7) + _s('M110 24 q18 -7 36 0 t36 0', SKY, 1.4, .6) + _w(100, 150, 90, 8, SKY, .3); },
+  // 白露：草上露珠、芦苇、大雁南飞
+  '白露': function(){ return _s('M40 30 l8 5 l8 -5 M66 22 l7 4 l7 -4 M90 32 l6 4 l6 -4', INK, 1.6, .85) +
+    _s('M150 150 C152 110 156 80 158 50', '#8f8a5a', 1.6) + _f('M158 50 C152 36 156 22 160 16 C164 26 164 40 158 50Z', '#b9a880', .9) + _s('M170 150 C170 116 172 90 176 66', '#8f8a5a', 1.4) + _f('M176 66 C170 54 174 42 178 36 C182 46 181 58 176 66Z', '#c9b890', .9) +
+    _leaf(40, 150, 40, -70, LEAF) + _leaf(60, 150, 46, -95, LEAF2) + _leaf(84, 150, 38, -120, LEAF) + _leaf(100, 150, 30, -60, LEAF2) +
+    [[52, 118], [61, 104], [78, 124], [106, 128]].map(function(p){ return _c(p[0], p[1], 3.4, '#dff0f6', .95, 'stroke="'+SKY+'" stroke-width="1"') + _c(p[0] - 1, p[1] - 1, 1, '#fff'); }).join(''); },
+  // 秋分：昼夜平分（半明半暗的月）、稻穗丰收
+  '秋分': function(){ return '<circle cx="150" cy="40" r="22" fill="#f3e6c4"/><path d="M150 18 A22 22 0 0 1 150 62Z" fill="'+INK+'" opacity=".55"/>' +
+    [40, 70, 100].map(function(x, k){ var s = _s('M'+x+' 150 C'+(x+2)+' 110 '+(x+10)+' 80 '+(x+30)+' '+(70+k*6), '#9a8a4a', 1.8); for (var i = 0; i < 8; i++) s += '<ellipse cx="'+(x+14+i*2.4)+'" cy="'+(80+k*6+i*1.2+(i%2?3:-2))+'" rx="2.8" ry="4.6" fill="'+GOLD+'" opacity=".95" transform="rotate(30 '+(x+14+i*2.4)+' '+(80+k*6+i*1.2)+')"/>'; return s; }).join('') + _ground('#e2c98a'); },
+  // 寒露：菊花
+  '寒露': function(){ function mum(x, y, r, c){ var s = ''; for (var i = 0; i < 16; i++){ var a = i * 22.5; s += '<ellipse cx="'+x+'" cy="'+(y-r*.55)+'" rx="'+(r*.16)+'" ry="'+(r*.55)+'" fill="'+c+'" opacity=".9" transform="rotate('+a+' '+x+' '+y+')"/>'; } return '<g filter="url(#blInk)">'+s+'</g>' + _c(x, y, r * .22, '#c87a2a'); }
+    return _s('M80 150 C78 120 84 90 90 70', '#5f7f5a', 2) + _s('M120 150 C124 124 128 104 136 90', '#5f7f5a', 1.8) + mum(90, 60, 26, GOLD) + mum(138, 84, 18, '#e8c26a') + _leaf(84, 110, 18, 160, LEAF) + _leaf(92, 124, 18, 20, LEAF) + _leaf(126, 126, 15, -20, LEAF2) + _ground(); },
+  // 霜降：柿子挂霜
+  '霜降': function(){ var s = _s('M10 20 C60 30 100 40 150 30 M80 36 C90 54 96 70 98 80', INK, 3); [[60, 56], [100, 92], [146, 54]].forEach(function(p){ s += _s('M'+p[0]+' '+(p[1]-24)+' L'+p[0]+' '+(p[1]-14), INK, 1.6) + _c(p[0], p[1], 15, '#e5742f', .95, 'filter="url(#blInk)"') + _f('M'+(p[0]-8)+' '+(p[1]-14)+' l8 -4 l8 4 l-4 4 l-4 -2 l-4 2Z', '#3f5a3a', .95) + _c(p[0] - 5, p[1] - 4, 4, '#fff', .35); });
+    return s + _leaf(40, 26, 16, 60, '#a86a3a') + _leaf(124, 34, 16, 80, '#b8823a') + _snow([[20, 110, 1.4], [44, 130, 1.4], [130, 120, 1.4], [170, 100, 1.4], [180, 140, 1.4]]); },
+  // 立冬：大白菜、枯枝
+  '立冬': function(){ return _s('M140 10 C134 40 136 60 150 80 M138 40 L118 30 M142 58 L168 46', INK, 2.2) + _leaf(118, 30, 10, 170, '#b8823a', .7) +
+    _f('M60 146 C40 140 38 100 60 80 C76 70 96 74 100 96 C104 120 90 146 60 146Z', '#dfe9cf', .95) + _f('M60 146 C50 120 54 96 66 80 C80 88 86 116 76 146Z', '#f7f6ea', .95) + _f('M46 120 C40 100 46 84 62 78 C56 96 54 112 58 140Z', '#8fbf7a', .9) + _f('M92 120 C96 100 90 86 78 80 C84 98 86 116 80 140Z', '#7aa864', .9) + _ground(); },
+  // 小雪：枯枝、小麻雀、细雪
+  '小雪': function(){ return _s('M10 60 C50 56 90 66 140 50 M80 62 L96 40 M110 58 L130 70', INK, 2.6) +
+    '<g transform="translate(96 40)">' + _f('M0 0 C-12 0 -16 10 -10 16 C-4 20 10 18 14 10 C16 4 10 -2 0 0Z', '#a8743a', .95) + _c(-6, 3, 6, '#b88450') + _c(-8, 2, 1.4, INK) + _f('M-13 3 l-5 1 l5 2Z', INK) + _f('M12 8 l12 -4 l-10 8Z', '#7a4a22') + '<ellipse cx="2" cy="12" rx="7" ry="4" fill="#f3e6c4"/>' + '</g>' +
+    _snow([[30, 20], [60, 34, 1.6], [150, 20], [176, 40, 1.8], [40, 96], [120, 100, 1.6], [160, 120], [70, 130, 1.8], [100, 80, 1.4], [190, 90]]) + _ground('#dde6e8'); },
+  // 大雪：雪松
+  '大雪': function(){ function pine(x, y, s){ return '<g transform="translate('+x+' '+y+') scale('+s+')">' + _s('M0 0 L0 -90', '#5a4632', 3) + [0, 1, 2, 3].map(function(i){ var w = 34 - i * 7, yy = -18 - i * 20; return _f('M'+(-w)+' '+yy+' L0 '+(yy-26)+' L'+w+' '+yy+'Z', '#3f6a4e', .92) + _f('M'+(-w)+' '+yy+' Q0 '+(yy-14)+' '+w+' '+yy+' Q0 '+(yy-6)+' '+(-w)+' '+yy+'Z', '#fff', .95); }).join('') + '</g>'; }
+    return pine(70, 146, 1) + pine(140, 146, .7) + _snow([[20, 30, 2.6], [110, 20, 2.4], [180, 40, 2.6], [30, 90, 2.2], [176, 90, 2.4], [110, 70, 2], [150, 10, 2]]) + _w(100, 148, 95, 10, '#e6eef0', .9) + '<ellipse cx="100" cy="150" rx="96" ry="6" fill="#fff" opacity=".9"/>'; },
+  // 冬至：汤圆、饺子
+  '冬至': function(){ return _s('M70 50 q-6 -12 0 -24 M90 46 q6 -12 0 -24 M110 50 q-6 -12 0 -24', '#b8c4c0', 1.6, .8) +
+    '<path d="M44 70 L136 70 Q132 120 90 124 Q48 120 44 70Z" fill="#fbf3e3" stroke="'+ZHU+'" stroke-width="2" filter="url(#blInk)"/>' + _s('M52 84 L128 84', ZHU, 1.2, .6) + '<ellipse cx="90" cy="70" rx="46" ry="8" fill="#f1e2c6" stroke="'+INK+'" stroke-width="1.4"/>' +
+    _c(74, 68, 8, '#fff', 1, 'stroke="#d8cbb0"') + _c(92, 66, 8, '#fff', 1, 'stroke="#d8cbb0"') + _c(108, 69, 7, '#f6c1bc', 1, 'stroke="#e8a8a0"') +
+    [[150, 132], [176, 126]].map(function(p){ return '<g transform="translate('+p[0]+' '+p[1]+')">' + _f('M-16 4 C-14 -12 14 -12 16 4 Q0 8 -16 4Z', '#fbf6ea', 1) + _s('M-12 -2 q3 3 6 0 q3 3 6 0 q3 3 6 0 q3 3 4 0', '#c9b890', 1) + '</g>'; }).join('') + '<ellipse cx="163" cy="138" rx="28" ry="5" fill="'+INK+'" opacity=".12"/>'; },
+  // 小寒：红梅映雪
+  '小寒': function(){ return _s('M14 150 C30 110 40 90 70 70 C100 50 120 46 150 24 M70 70 C80 90 96 100 120 104 M110 50 C116 36 126 30 132 18', INK, 3.2) +
+    _flower(150, 24, 9, ZHU2, GOLD) + _flower(122, 104, 9, ZHU, GOLD) + _flower(88, 60, 8, ZHU2, GOLD) + _flower(132, 18, 6, ZHU, GOLD) + _flower(52, 96, 7, ZHU2, GOLD) + _c(104, 96, 3.5, ZHU) + _c(138, 40, 3.2, ZHU2) +
+    _f('M60 72 Q70 66 82 68 Q72 74 60 72Z', '#fff', .95) + _f('M100 52 Q112 46 124 48 Q112 54 100 52Z', '#fff', .95) + _snow([[30, 30], [180, 80, 1.8], [160, 130], [60, 130, 1.8], [100, 20, 1.6]]); },
+  // 大寒：腊梅、红灯笼（快过年了）
+  '大寒': function(){ return _s('M10 140 C40 110 60 90 100 70 M60 96 C64 76 72 64 86 54', INK, 3) + _flower(100, 70, 8, '#f0cd5a', '#a8692a') + _flower(86, 54, 7, '#f4d872', '#a8692a') + _flower(70, 90, 6, '#f0cd5a', '#a8692a') + _c(44, 116, 3.5, '#f0cd5a') + _c(54, 106, 3, '#f4d872') +
+    _s('M150 0 L150 26', INK, 1.4) + _lantern(150, 44, 1.5) + _snow([[30, 30], [110, 30, 1.8], [186, 110], [120, 130, 1.6], [24, 76, 1.8]]); }
+};
+// 节气名（中/英/阿）+ 节气字（B 方案）+ 小知识
+var TERM_INFO = {
+  '立春':['Start of Spring','بداية الربيع','春','chūn','spring','tb','立春是一年中第一个节气，春天从这天开始。','The first of the 24 solar terms: spring officially begins.','أول الفصول الشمسية الأربعة والعشرين، يبدأ فيه الربيع.'],
+  '雨水':['Rain Water','مياه الأمطار','雨','yǔ','rain','whole','雨水时节，下雪变成下雨，雨水越来越多。','Snow turns to rain, and rainfall slowly increases.','يتحوّل الثلج إلى مطر، وتزداد الأمطار شيئًا فشيئًا.'],
+  '惊蛰':['Awakening of Insects','استيقاظ الحشرات','雷','léi','thunder','tb','春雷响了，睡了一冬的小虫子都醒了。','Spring thunder wakes the insects from their winter sleep.','رعد الربيع يوقظ الحشرات من سباتها الشتوي.'],
+  '春分':['Spring Equinox','الاعتدال الربيعي','分','fēn','to divide','tb','春分这天白天和黑夜一样长，很多人玩竖鸡蛋。','Day and night are equal; people try to stand an egg upright.','يتساوى الليل والنهار، ويحاول الناس إيقاف البيضة منتصبة.'],
+  '清明':['Clear and Bright','الصفاء والإشراق','清','qīng','clear','lr','清明时天气晴朗，人们踏青、扫墓、吃青团。','Fresh, clear weather: people go on spring outings and eat green rice balls (qingtuan).','طقس صافٍ ومنعش: يخرج الناس في نزهات الربيع ويأكلون كرات الأرز الخضراء.'],
+  '谷雨':['Grain Rain','مطر الحبوب','茶','chá','tea','tb','谷雨的雨水帮助庄稼生长，这时的新茶叫“谷雨茶”。','Rain helps the crops grow; tea picked now is called “Grain Rain tea”.','يساعد المطر المحاصيل على النمو، ويُسمّى الشاي المقطوف الآن «شاي مطر الحبوب».'],
+  '立夏':['Start of Summer','بداية الصيف','夏','xià','summer','tb','立夏是夏天的开始，天气慢慢热起来。','Summer begins and the days grow warmer.','يبدأ الصيف وتزداد الأيام دفئًا.'],
+  '小满':['Grain Buds','امتلاء الحبوب','满','mǎn','full','lr','小满时，麦子的颗粒开始饱满，但还没完全成熟。','Wheat grains are filling out but are not yet ripe.','تمتلئ حبوب القمح لكنها لم تنضج بعد.'],
+  '芒种':['Grain in Ear','زراعة الحبوب','种','zhòng','to plant','lr','芒种是农民最忙的时候，一边收麦子，一边种水稻。','The busiest farm season: harvest wheat and plant rice.','أكثر مواسم الزراعة انشغالًا: حصاد القمح وزراعة الأرز.'],
+  '夏至':['Summer Solstice','الانقلاب الصيفي','热','rè','hot','tb','夏至这天白天最长、黑夜最短。','The longest day and the shortest night of the year.','أطول نهار وأقصر ليل في السنة.'],
+  '小暑':['Minor Heat','الحرّ الأصغر','风','fēng','wind','lur','小暑时天气开始变得很热，风也是热的。','The real heat begins; even the wind feels warm.','يبدأ الحرّ الحقيقي، وحتى الرياح تصبح دافئة.'],
+  '大暑':['Major Heat','الحرّ الأكبر','瓜','guā','melon','whole','大暑是一年中最热的时候，吃西瓜最舒服。','The hottest time of the year — perfect for watermelon.','أشدّ أوقات السنة حرارة — وقت مثالي للبطيخ.'],
+  '立秋':['Start of Autumn','بداية الخريف','秋','qiū','autumn','lr','立秋是秋天的开始，“一叶知秋”。','Autumn begins: “one falling leaf tells you autumn is here.”','يبدأ الخريف: «ورقة واحدة تسقط تخبرك بقدوم الخريف».'],
+  '处暑':['End of Heat','انتهاء الحرّ','凉','liáng','cool','lr','处暑的意思是热天快结束了，早晚开始凉快。','The heat is ending; mornings and evenings turn cool.','ينتهي الحرّ وتصبح الصباحات والأمسيات باردة.'],
+  '白露':['White Dew','الندى الأبيض','露','lù','dew','tb','白露时早上的草上有白白的露水，大雁往南飞。','White dew appears on the grass in the morning; wild geese fly south.','يظهر الندى الأبيض على العشب صباحًا، وتهاجر الإوزّ البري جنوبًا.'],
+  '秋分':['Autumn Equinox','الاعتدال الخريفي','收','shōu','to harvest','lr','秋分这天白天和黑夜一样长，也是中国农民丰收节。','Day and night are equal again — also China’s Farmers’ Harvest Festival.','يتساوى الليل والنهار مرة أخرى، وهو أيضًا عيد الحصاد للمزارعين في الصين.'],
+  '寒露':['Cold Dew','الندى البارد','菊','jú','chrysanthemum','tb','寒露时露水变冷，菊花开得正好。','The dew turns cold and chrysanthemums are in full bloom.','يبرد الندى وتتفتّح زهور الأقحوان.'],
+  '霜降':['Frost’s Descent','نزول الصقيع','霜','shuāng','frost','tb','霜降时开始下霜，柿子红了。','The first frost appears and persimmons turn red.','يظهر أول صقيع ويحمرّ الكاكي.'],
+  '立冬':['Start of Winter','بداية الشتاء','冬','dōng','winter','tb','立冬是冬天的开始，北方人家家存大白菜。','Winter begins; families in the north store Chinese cabbage.','يبدأ الشتاء، وتخزّن العائلات في الشمال الملفوف الصيني.'],
+  '小雪':['Minor Snow','الثلج الأصغر','雪','xuě','snow','tb','小雪时北方开始下小雪。','Light snow begins to fall in northern China.','يبدأ تساقط ثلج خفيف في شمال الصين.'],
+  '大雪':['Major Snow','الثلج الأكبر','冰','bīng','ice','lr','大雪时雪越下越大，河水结冰。','Heavy snow falls and rivers freeze.','يتساقط ثلج كثيف وتتجمّد الأنهار.'],
+  '冬至':['Winter Solstice','الانقلاب الشتوي','饺','jiǎo','dumpling','lr','冬至白天最短，北方吃饺子，南方吃汤圆。','The shortest day: the north eats dumplings, the south eats sweet rice balls.','أقصر نهار في السنة: يأكل أهل الشمال الزلابية وأهل الجنوب كرات الأرز الحلوة.'],
+  '小寒':['Minor Cold','البرد الأصغر','梅','méi','plum blossom','lr','小寒很冷，梅花却在雪里开了。','Very cold, yet plum blossoms open in the snow.','برد شديد، ومع ذلك تتفتّح أزهار البرقوق في الثلج.'],
+  '大寒':['Major Cold','البرد الأكبر','寒','hán','cold','tb','大寒是最后一个节气，过了大寒就快过年了。','The last solar term — Chinese New Year is just around the corner.','آخر الفصول الشمسية — رأس السنة الصينية على الأبواب.']
+};
+// ══ 入口-8：日期核心（可预览）+ 农历/节气内置表 + 节日自动装饰 + A 撕页日历 + B 节气字
+//   ?date=2027-02-07  把「今天」换成任意一天（预览用）
+//   ?ab=A / B / AB / 0  只开 A、只开 B、都开、都关（预览用）
+//   ?preview          显示右下角预览面板
+function tri(zh, en, ar){ return (zh ? zh : '') + '<span class="lang-en">' + (zh ? ' ' : '') + en + '</span><span class="lang-ar ar">' + (zh ? ' ' : '') + ar + '</span>'; }
+// ── 「今天」：默认迪拜日期；?date= 可改
+var TODAY = (function(){
+  var q = location.search.match(/[?&]date=(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (q) return { y: +q[1], m: +q[2], d: +q[3] };
+  var n = new Date(Date.now() + 4 * 3600e3); return { y: n.getUTCFullYear(), m: n.getUTCMonth() + 1, d: n.getUTCDate() };
 })();
+function dn(k){ return Math.floor(Date.UTC(Math.floor(k / 10000), Math.floor(k / 100) % 100 - 1, k % 100) / 864e5); }   // yyyymmdd → 第几天
+function kn(n){ var t = new Date(n * 864e5); return t.getUTCFullYear() * 10000 + (t.getUTCMonth() + 1) * 100 + t.getUTCDate(); } // 反过来
+var TODAY_K = TODAY.y * 10000 + TODAY.m * 100 + TODAY.d, TODAY_N = dn(TODAY_K);
+dubaiDayNo = function(){ return TODAY_N; };              // 今日一字跟着预览日期走
+var AB = (function(){ var q = location.search.match(/[?&]ab=(\w+)/); return q ? q[1].toUpperCase() : 'AB'; })();
+var SHOW_A = AB.indexOf('A') >= 0, SHOW_B = AB.indexOf('B') >= 0;
+
+// ── 农历：用内置月初表（2025-12 ~ 2036-02，已和万年历核对），不再用浏览器 Intl（会差一天）
+var CN_DAY = ['初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
+var CN_MON = ['','正月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+function lunarOf(k){
+  var hit = null; for (var i = 0; i < LUNAR_M.length; i++){ if (LUNAR_M[i][0] <= k) hit = LUNAR_M[i]; else break; }
+  if (!hit || k > 20360301) return null;
+  return { m: hit[1], leap: hit[2], d: dn(k) - dn(hit[0]) + 1, text: (hit[2] ? '闰' : '') + CN_MON[hit[1]] + CN_DAY[dn(k) - dn(hit[0])] };
+}
+// ── 节气：内置表（天文算法，北京时间）；表外年份退回原来的公式
+var TERM_NAMES = ['小寒','大寒','立春','雨水','惊蛰','春分','清明','谷雨','立夏','小满','芒种','夏至','小暑','大暑','立秋','处暑','白露','秋分','寒露','霜降','立冬','小雪','大雪','冬至'];
+function termsOf(y){ var t = TERM_TAB[y]; return TERM_NAMES.map(function(n, i){ return { name: n, k: t ? y * 10000 + t[i] : y * 10000 + (Math.floor(i / 2) + 1) * 100 + termDay(y, i) }; }); }
+function termNow(k){
+  var y = Math.floor(k / 10000), all = termsOf(y - 1).concat(termsOf(y), termsOf(y + 1)), cur = null, next = null;
+  all.forEach(function(t){ if (t.k <= k) cur = t; else if (!next) next = t; });
+  return { cur: cur, next: next, isDay: cur && cur.k === k };
+}
+
+// ── 节日：p 越大越优先；g 是「哪一边」：cn 中国传统 / isl 伊斯兰 / ncn 中国国庆 / nae 阿联酋国庆
+var FEST = {
+  chuxi:     { g:'cn', n:['除夕','Chinese New Year’s Eve','ليلة رأس السنة الصينية'], w:['除夕快乐 · 阖家团圆','Happy New Year’s Eve!','ليلة رأس سنة صينية سعيدة'], c:['福','fú','good fortune','lr'], dec:'cny' },
+  chunjie:   { g:'cn', n:['春节','Spring Festival','عيد الربيع'], w:['新年快乐 · 春节快乐','Happy Chinese New Year!','سنة صينية جديدة سعيدة'], c:['春','chūn','spring','tb'], dec:'cny' },
+  yuanxiao:  { g:'cn', n:['元宵节','Lantern Festival','عيد الفوانيس'], w:['元宵节快乐','Happy Lantern Festival!','عيد فوانيس سعيد'], c:['灯','dēng','lantern; lamp','lr'], dec:'lanterns' },
+  longtaitou:{ g:'cn', n:['龙抬头','Dragon Raises Its Head','يوم رفع التنين رأسه'], w:['二月二 · 龙抬头','The dragon raises its head — good luck!','التنين يرفع رأسه — حظًّا سعيدًا'], c:['龙','lóng','dragon','whole'], dec:'cloud' },
+  duanwu:    { g:'cn', n:['端午节','Dragon Boat Festival','عيد قوارب التنين'], w:['端午安康','Happy Dragon Boat Festival!','عيد قوارب تنين سعيد'], c:['粽','zòng','rice dumpling (zongzi)','lr'], dec:'duanwu' },
+  qixi:      { g:'cn', n:['七夕','Qixi Festival','عيد تشيشي'], w:['七夕快乐','Happy Qixi, the Chinese star festival!','عيد تشيشي سعيد، مهرجان النجوم الصيني'], c:['星','xīng','star','tb'], dec:'qixi' },
+  zhongqiu:  { g:'cn', n:['中秋节','Mid-Autumn Festival','عيد منتصف الخريف'], w:['中秋快乐 · 花好月圆','Happy Mid-Autumn Festival!','عيد منتصف خريف سعيد'], c:['月','yuè','moon','whole'], dec:'moon' },
+  chongyang: { g:'cn', n:['重阳节','Double Ninth Festival','عيد التاسع المزدوج'], w:['重阳安康 · 敬老爱老','Happy Double Ninth — honour our elders!','عيد سعيد — لنكرّم كبار السن'], c:['高','gāo','high; tall','whole'], dec:'chongyang' },
+  laba:      { g:'cn', n:['腊八节','Laba Festival','عيد لابا'], w:['腊八快乐 · 喝碗腊八粥','Happy Laba — time for Laba porridge!','عيد لابا سعيد — حان وقت عصيدة لابا'], c:['粥','zhōu','porridge','tb'], dec:'laba' },
+  xiaonian:  { g:'cn', n:['小年','Little New Year','رأس السنة الصغير'], w:['小年快乐','Happy Little New Year!','رأس سنة صغير سعيد'], c:['年','nián','year','whole'], dec:'xiaonian' },
+  ramadan:   { g:'isl', n:['斋月','Ramadan','رمضان'], w:['斋月吉庆','Ramadan Kareem','رمضان كريم'], c:['月','yuè','moon; month','whole'], dec:'ramadan' },
+  fitr:      { g:'isl', n:['开斋节','Eid al-Fitr','عيد الفطر'], w:['开斋节快乐','Eid Mubarak!','عيد مبارك'], c:['乐','lè','happy; joy','whole'], dec:'eid' },
+  arafah:    { g:'isl', n:['阿拉法日','Day of Arafah','يوم عرفة'], w:['阿拉法日吉祥','Blessed Day of Arafah','يوم عرفة مبارك'], c:['山','shān','mountain','whole'], dec:'arafah' },
+  adha:      { g:'isl', n:['宰牲节','Eid al-Adha','عيد الأضحى'], w:['宰牲节快乐','Eid al-Adha Mubarak!','عيد أضحى مبارك'], c:['节','jié','festival','tb'], dec:'eid' },
+  hijri:     { g:'isl', n:['伊斯兰新年','Islamic New Year','رأس السنة الهجرية'], w:['伊斯兰新年快乐','Happy Islamic New Year!','كل عام وأنتم بخير'], c:['新','xīn','new','lr'], dec:'hijri' },
+  mawlid:    { g:'isl', n:['先知诞辰','The Prophet’s Birthday','المولد النبوي الشريف'], w:['先知诞辰吉祥','Blessed Mawlid','مولد نبوي شريف مبارك'], c:['光','guāng','light','whole'], dec:'mawlid' },
+  ncn:       { g:'ncn', n:['中国国庆节','China’s National Day','اليوم الوطني الصيني'], w:['国庆快乐','Happy National Day, China!','عيد وطني سعيد للصين'], c:['国','guó','country','full'], dec:'cnflag' },
+  nae:       { g:'nae', n:['阿联酋国庆','Eid Al Etihad','عيد الاتحاد'], w:['阿联酋国庆快乐','Happy Eid Al Etihad!','عيد اتحاد سعيد'], c:['家','jiā','home; family','tb'], dec:'aeflag' }
+};
+// 某一天有哪些节日 → [{id, p}]，按优先级从高到低
+function festOn(k){
+  var n = dn(k), out = [], y = Math.floor(k / 10000);
+  function at(id, p){ out.push({ id: id, p: p }); }
+  function range(id, a, len, p1, p2){ var s = dn(a); if (n >= s && n < s + len) at(id, n === s ? p1 : p2); }
+  CN_FEST.forEach(function(r){            // [农历年, 除夕, 春节, 元宵, 龙抬头, 端午, 七夕, 中秋, 重阳, 腊八, 小年]
+    if (r[1] === k) at('chuxi', 90);
+    range('chunjie', r[2], 7, 95, 70);      // 初一~初七
+    if (r[3] === k) at('yuanxiao', 80); if (r[4] === k) at('longtaitou', 40); if (r[5] === k) at('duanwu', 80);
+    if (r[6] === k) at('qixi', 60); if (r[7] === k) at('zhongqiu', 85); if (r[8] === k) at('chongyang', 60);
+    if (r[9] === k) at('laba', 60); if (r[10] === k) at('xiaonian', 55);
+  });
+  ISL_FEST.forEach(function(r){           // [回历年, 斋月始, 开斋节, 阿拉法日, 宰牲节, 伊斯兰新年, 先知诞辰]
+    var rs = dn(r[1]), fs = dn(r[2]);
+    if (n >= rs && n < fs) at('ramadan', 50);   // 斋月整月
+    range('fitr', r[2], 3, 92, 88);           // 开斋节 3 天
+    if (r[3] === k) at('arafah', 75);
+    range('adha', r[4], 3, 92, 88);           // 宰牲节 3 天
+    if (r[5] === k) at('hijri', 70); if (r[6] === k) at('mawlid', 70);
+  });
+  range('ncn', y * 10000 + 1001, 7, 95, 65);     // 10/1 ~ 10/7
+  range('nae', y * 10000 + 1130, 4, 75, 75);     // 11/30 ~ 12/3，12/2 当天最高
+  out.forEach(function(f){ if (f.id === 'nae' && k % 10000 === 1202) f.p = 95; });
+  return out.sort(function(a, b){ return b.p - a.p; });
+}
+// 主节日 + 「另一边」的副节日（例：2027 春节初三~初七 和 斋月重叠 → 左边灯笼、右边新月灯）
+function festPick(k){ var l = festOn(k); if (!l.length) return null; var sec = null; for (var i = 1; i < l.length; i++) if (FEST[l[i].id].g !== FEST[l[0].id].g){ sec = l[i]; break; } return { main: l[0].id, sec: sec ? sec.id : null }; }
+
+// ══ 节日装饰（挂在两张大卡片的左右两边；窄屏只在祝福条两端放小图标）
+function _star(cx, cy, r, c, n, inner){ n = n || 5; inner = inner || .45; var p = []; for (var i = 0; i < n * 2; i++){ var a = Math.PI / n * i - Math.PI / 2, rr = i % 2 ? r * inner : r; p.push((cx + Math.cos(a) * rr).toFixed(1) + ' ' + (cy + Math.sin(a) * rr).toFixed(1)); } return '<path d="M' + p.join('L') + 'Z" fill="' + c + '"/>'; }
+function _str(x, y1, y2){ return '<path d="M' + x + ' ' + y1 + ' L' + x + ' ' + y2 + '" stroke="#5a4632" stroke-width="1.3" opacity=".75"/>'; }
+function _crescent(cx, cy, r, c){ return '<path d="M' + (cx + r * .3) + ' ' + (cy - r) + ' A' + r + ' ' + r + ' 0 1 0 ' + (cx + r * .3) + ' ' + (cy + r) + ' A' + (r * .78) + ' ' + (r * .78) + ' 0 1 1 ' + (cx + r * .3) + ' ' + (cy - r) + 'Z" fill="' + c + '"/>'; }
+function _fanous(x, y, s, glow){ return '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')">' +
+  '<circle cx="0" cy="-4" r="4" fill="none" stroke="#b8862a" stroke-width="1.6"/>' + '<path d="M0 0 C-4 8 -14 12 -16 20 L16 20 C14 12 4 8 0 0Z" fill="#c9962f"/>' +
+  '<rect x="-18" y="20" width="36" height="4" fill="#9a6e1e"/>' + '<path d="M-16 24 L-12 58 L12 58 L16 24Z" fill="' + (glow || '#f6d27a') + '" stroke="#9a6e1e" stroke-width="2"/>' +
+  '<path d="M-4 24 L-4 58 M4 24 L4 58" stroke="#9a6e1e" stroke-width="1.4"/>' + _star(0, 41, 6, '#b8862a', 8, .55) +
+  '<path d="M-14 58 L14 58 L8 68 L-8 68Z" fill="#c9962f"/>' + '<path d="M0 68 L0 76" stroke="#9a6e1e" stroke-width="2"/><circle cx="0" cy="78" r="2.4" fill="#c9962f"/>' +
+  '<ellipse cx="0" cy="41" rx="24" ry="26" fill="#f6d27a" opacity=".22" filter="url(#blWash)"/></g>'; }
+function _cnflag(x, y, w){ var h = w * 2 / 3, u = w / 30; return '<g transform="translate(' + x + ' ' + y + ')"><rect width="' + w + '" height="' + h + '" fill="#de2910"/>' + _star(5 * u, 5 * u, 3 * u, '#ffde00') +
+  [[10, 2], [12, 4], [12, 7], [10, 9]].map(function(p){ return _star(p[0] * u, p[1] * u, u, '#ffde00'); }).join('') + '</g>'; }
+function _aeflag(x, y, w){ var h = w / 2; return '<g transform="translate(' + x + ' ' + y + ')"><rect x="' + (w / 4) + '" width="' + (w * 3 / 4) + '" height="' + (h / 3) + '" fill="#00732f"/><rect x="' + (w / 4) + '" y="' + (h / 3) + '" width="' + (w * 3 / 4) + '" height="' + (h / 3) + '" fill="#fff"/><rect x="' + (w / 4) + '" y="' + (h * 2 / 3) + '" width="' + (w * 3 / 4) + '" height="' + (h / 3) + '" fill="#000"/><rect width="' + (w / 4) + '" height="' + h + '" fill="#ff0000"/></g>'; }
+function _mooncake(x, y, r){ return '<g transform="translate(' + x + ' ' + y + ')"><circle r="' + r + '" fill="#c98a3a"/><circle r="' + (r * .78) + '" fill="#d99c4a" stroke="#a86a2a" stroke-width="1"/>' + [0, 45, 90, 135].map(function(a){ return '<ellipse rx="' + (r * .7) + '" ry="' + (r * .14) + '" fill="none" stroke="#a86a2a" stroke-width="1" transform="rotate(' + a + ')"/>'; }).join('') + '</g>'; }
+var DECOR = {
+  // 春节/除夕：长短两串灯笼 + 福字斗方
+  cny: function(side){ var a = side ? 70 : 40, b = side ? 40 : 70; return _str(30, 0, a) + _lantern(30, a + 18, 2) + _str(92, 0, b) + _lantern(92, b + 18, 1.5) +
+    '<g transform="translate(60 ' + (Math.max(a, b) + 150) + ') rotate(45)"><rect x="-26" y="-26" width="52" height="52" fill="' + ZHU + '" stroke="' + GOLD + '" stroke-width="2"/></g><text x="60" y="' + (Math.max(a, b) + 164) + '" text-anchor="middle" font-family="STKaiti,KaiTi,serif" font-size="38" font-weight="700" fill="#1f1a10">福</text>'; },
+  lanterns: function(side){ return [[22, side ? 30 : 60, 1.3], [62, side ? 90 : 20, 1.8], [102, side ? 50 : 100, 1.3]].map(function(l){ return _str(l[0], 0, l[1]) + _lantern(l[0], l[1] + 18, l[2]); }).join('') +
+    [[30, 250], [60, 262], [90, 250]].map(function(p){ return _c(p[0], p[1], 9, '#fff', 1, 'stroke="#d8cbb0"'); }).join('') + '<path d="M14 250 Q60 290 106 250" fill="none" stroke="' + ZHU + '" stroke-width="2"/>'; },
+  cloud: function(){ var cl = function(x, y, s){ return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')" fill="none" stroke="' + GOLD + '" stroke-width="3" stroke-linecap="round"><path d="M-30 10 C-30 -6 -10 -10 -6 2 C-4 -14 18 -14 18 2 C30 -6 40 8 30 14 Z" fill="#fbf1d8"/><path d="M-14 6 c4 -6 10 -2 6 2"/></g>'; };
+    return cl(60, 40, 1.4) + cl(40, 120, 1) + cl(80, 190, 1.2) + '<g transform="translate(60 260)"><rect x="-20" y="-20" width="40" height="40" fill="' + ZHU + '"/><text y="12" text-anchor="middle" font-family="STKaiti,KaiTi,serif" font-size="30" fill="#fbe9c8">龙</text></g>'; },
+  duanwu: function(side){ var z = function(x, y, s){ return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M0 -20 L20 14 L-20 14Z" fill="#4f8a4a" stroke="#2f5a2a" stroke-width="1.4"/><path d="M-12 0 L12 0 M-6 -10 L16 8" stroke="#c9b27a" stroke-width="2"/></g>'; };
+    return _str(30, 0, side ? 60 : 90) + z(30, (side ? 60 : 90) + 20, 1.4) + _str(90, 0, side ? 100 : 50) + z(90, (side ? 100 : 50) + 20, 1.1) +
+      '<g transform="translate(60 210)">' + _s('M0 -50 L0 50 M0 -40 L-14 -60 M0 -30 L14 -52 M0 -14 L-16 -30', '#4f7a4a', 3) + _leaf(0, -50, 18, -80, '#6f9a6a') + _leaf(-14, -60, 14, -120, '#6f9a6a') + _leaf(14, -52, 14, -50, '#7aa874') + '<rect x="-8" y="10" width="16" height="6" fill="' + ZHU + '"/></g>' +
+      '<g transform="translate(' + (side ? 30 : 92) + ' 140)"><path d="M0 0 C-14 0 -16 20 0 30 C16 20 14 0 0 0Z" fill="' + ZHU + '"/><path d="M0 30 L0 52 M-3 30 L-5 50 M3 30 L5 50" stroke="' + GOLD + '" stroke-width="1.4"/></g>'; },
+  qixi: function(side){ var s = ''; [[24, 50], [62, 100], [100, 40], [40, 170], [92, 150]].forEach(function(p, i){ var y = side ? p[1] + 20 : p[1]; s += _str(p[0], 0, y - 8) + _star(p[0], y, i % 2 ? 9 : 12, GOLD) + '<circle cx="' + p[0] + '" cy="' + y + '" r="16" fill="' + GOLD + '" opacity=".25" filter="url(#blWash)"/>'; });
+    return s + '<path d="M10 260 Q60 200 110 260" fill="none" stroke="#5a7a9a" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>' + _swallow(42, 222, .7, -20) + _swallow(80, 222, .7, 200); },
+  moon: function(side){ return '<circle cx="60" cy="70" r="44" fill="#f7e7b4"/><circle cx="60" cy="70" r="56" fill="#f7e7b4" opacity=".35" filter="url(#blWash)"/>' + '<ellipse cx="46" cy="62" rx="8" ry="6" fill="#e8d396"/><ellipse cx="72" cy="84" rx="6" ry="4" fill="#e8d396"/>' +
+    _s('M' + (side ? 120 : 0) + ' 130 C' + (side ? 90 : 30) + ' 140 60 150 40 172', '#5a4632', 2.4) + [[52, 152], [70, 148], [44, 166], [84, 142]].map(function(p){ return _c(p[0], p[1], 3, GOLD) + _c(p[0] + 4, p[1] + 2, 2.4, '#f0b840'); }).join('') + _leaf(62, 150, 14, 120, LEAF) + _leaf(80, 144, 12, 30, LEAF2) +
+    _mooncake(46, 236, 24) + _mooncake(84, 254, 18); },
+  chongyang: function(side){ function mum(x, y, r, c){ var s = ''; for (var i = 0; i < 14; i++) s += '<ellipse cx="' + x + '" cy="' + (y - r * .55) + '" rx="' + (r * .17) + '" ry="' + (r * .55) + '" fill="' + c + '" transform="rotate(' + (i * 25.7) + ' ' + x + ' ' + y + ')"/>'; return s + _c(x, y, r * .2, '#c87a2a'); }
+    return _str(60, 0, 40) + mum(60, 70, 30, GOLD) + mum(32, 150, 20, '#e8c26a') + mum(90, 170, 22, '#f0a840') + _s('M60 100 L60 260 M60 200 L32 170 M60 220 L90 192', '#5f7f5a', 2) + [[40, 240], [48, 250], [36, 254], [82, 236], [90, 246]].map(function(p){ return _c(p[0], p[1], 4, ZHU); }).join('') + _leaf(60, 230, 16, 150, LEAF) + _leaf(60, 210, 16, 20, LEAF2); },
+  laba: function(){ return '<path d="M60 40 q-8 -14 0 -28 M76 40 q8 -14 0 -28 M44 40 q8 -14 0 -28" fill="none" stroke="#b8c4c0" stroke-width="2"/>' + '<path d="M14 54 L106 54 Q102 110 60 114 Q18 110 14 54Z" fill="#fbf3e3" stroke="' + ZHU + '" stroke-width="2.4"/>' + '<ellipse cx="60" cy="54" rx="46" ry="9" fill="#b9805a"/>' +
+    [[40, 52, '#7a2a2a'], [52, 56, '#e8c26a'], [64, 51, '#5a3a2a'], [76, 55, '#c9a070'], [86, 52, '#7a2a2a'], [46, 57, '#d9b880'], [70, 57, '#3a2a1a']].map(function(p){ return _c(p[0], p[1], 3, p[2]); }).join('') +
+    '<g transform="translate(60 190)">' + [[-20, 0], [0, -10], [20, 0], [-10, 14], [12, 14]].map(function(p){ return '<path transform="translate(' + p[0] + ' ' + p[1] + ')" d="M0 -10 C-9 -6 -9 8 0 10 C9 8 9 -6 0 -10Z" fill="#9ad08a" stroke="#5f9a58" stroke-width="1.4"/>'; }).join('') + '</g>'; },
+  xiaonian: function(side){ var p = ''; for (var i = 0; i < 8; i++){ var a = i * 45; p += '<path transform="rotate(' + a + ')" d="M0 -10 C8 -18 6 -32 0 -38 C-6 -32 -8 -18 0 -10Z" fill="#fbe9c8"/>'; }
+    return _str(60, 0, side ? 60 : 30) + '<g transform="translate(60 ' + ((side ? 60 : 30) + 50) + ')"><circle r="46" fill="' + ZHU + '"/>' + p + '<circle r="8" fill="' + ZHU + '" stroke="#fbe9c8" stroke-width="2"/></g>' + _str(30, 0, 190) + _lantern(30, 208, 1.2) + _str(92, 0, 210) + _lantern(92, 228, 1); },
+  ramadan: function(side){ return _str(30, 0, side ? 40 : 80) + _fanous(30, (side ? 40 : 80) + 6, 1.2) + _str(92, 0, side ? 110 : 30) + _fanous(92, (side ? 110 : 30) + 6, .9) +
+    _str(60, 0, 186) + _crescent(60, 210, 22, GOLD) + _star(72, 206, 6, GOLD) + [[16, 160], [104, 230], [40, 250]].map(function(p){ return _str(p[0], 0, p[1] - 8) + _star(p[0], p[1], 6, '#e8c26a'); }).join(''); },
+  eid: function(side){ return _str(60, 0, 30) + _crescent(56, 70, 36, GOLD) + _star(80, 62, 10, GOLD) + '<circle cx="60" cy="70" r="50" fill="' + GOLD + '" opacity=".18" filter="url(#blWash)"/>' + _str(24, 0, 140) + _fanous(24, 146, .9) + _str(96, 0, side ? 160 : 120) + _fanous(96, (side ? 160 : 120) + 6, 1) +
+    '<g transform="translate(60 262)">' + _star(0, 0, 18, '#2f6d55', 8, .72) + _star(0, 0, 9, GOLD, 8, .6) + '</g>'; },
+  arafah: function(){ return _crescent(70, 40, 20, GOLD) + _star(82, 36, 5, GOLD) + '<path d="M0 250 L30 196 L46 210 L64 170 L90 214 L104 200 L120 250Z" fill="#a08a6a"/><path d="M64 170 L70 182 L60 186Z" fill="#fff" opacity=".6"/><rect x="62" y="154" width="4" height="18" fill="#f3e6c4"/>' + _c(64, 150, 3, '#f3e6c4') + '<path d="M0 250 L120 250" stroke="#7a6a4a" stroke-width="2"/>'; },
+  hijri: function(side){ return '<circle cx="60" cy="80" r="60" fill="#2f4d6a" opacity=".18" filter="url(#blWash)"/>' + _str(60, 0, 40) + _crescent(56, 84, 40, GOLD) + _star(84, 76, 11, GOLD) + [[20, 170, 8], [94, 190, 6], [44, 230, 6], [86, 250, 9]].map(function(p){ return _str(p[0], 0, p[1] - p[2]) + _star(p[0], p[1], p[2], '#e8c26a'); }).join(''); },
+  mawlid: function(side){ var s = ''; for (var i = 0; i < 9; i++){ var x = 10 + i * 12.5, y = 30 + Math.sin(i / 8 * Math.PI) * 40; s += _c(x, y, 4, '#f6d27a') + _c(x, y, 9, '#f6d27a', .3, 'filter="url(#blSoft)"'); }
+    return '<path d="M10 30 Q60 120 110 30" fill="none" stroke="#5a4632" stroke-width="1.2"/>' + s + '<g transform="translate(60 150)">' + _star(0, 0, 30, '#2f6d55', 8, .72) + _star(0, 0, 16, GOLD, 8, .6) + '</g>' + _crescent(60, 236, 18, GOLD) + _star(70, 232, 5, GOLD); },
+  cnflag: function(side){ var s = '<path d="M0 16 Q60 40 120 16" fill="none" stroke="#5a4632" stroke-width="1.2"/>'; [10, 40, 70, 100].forEach(function(x, i){ s += _cnflag(x, 18 + Math.sin((i + .5) / 4 * Math.PI) * 10, 20); });
+    return s + _str(30, 0, side ? 110 : 80) + _lantern(30, (side ? 110 : 80) + 18, 1.6) + _str(92, 0, side ? 80 : 120) + _lantern(92, (side ? 80 : 120) + 18, 1.3) + '<g transform="translate(60 250)"><rect x="-1.5" y="-60" width="3" height="80" fill="#8a7a65"/>' + _cnflag(1.5, -60, 48) + '</g>'; },
+  aeflag: function(side){ var s = '<path d="M0 16 Q60 40 120 16" fill="none" stroke="#5a4632" stroke-width="1.2"/>'; [10, 40, 70, 100].forEach(function(x, i){ s += _aeflag(x, 18 + Math.sin((i + .5) / 4 * Math.PI) * 10, 22); });
+    return s + '<g transform="translate(60 230)"><rect x="-1.5" y="-110" width="3" height="140" fill="#8a7a65"/>' + _aeflag(1.5, -110, 60) + '</g>'; }
+};
+var ICON = { cn: function(){ return _lantern(20, 13, .68); }, isl: function(){ return _crescent(17, 20, 15, GOLD) + _star(27, 15, 5, GOLD); }, ncn: function(){ return _cnflag(5, 10, 30); }, nae: function(){ return _aeflag(5, 12, 30); } };
+function iconSvg(g){ return '<svg class="fi" viewBox="0 0 40 40" aria-hidden="true">' + ICON[g]() + '</svg>'; }
+
+// ══ 画页面
+var MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var MON_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var WK = [['周日','Sun','الأحد'],['周一','Mon','الاثنين'],['周二','Tue','الثلاثاء'],['周三','Wed','الأربعاء'],['周四','Thu','الخميس'],['周五','Fri','الجمعة'],['周六','Sat','السبت']];
+// ══ 入口-8：节气当天 → 一句节气古诗（竖排）；平时 → 一句鼓励的话（每天换）
+//   [中文两句, 作者, 英文意思, 阿语意思]
+var TERM_POEM = {
+  '立春':['律回岁晚冰霜少，春到人间草木知','张栻','Spring comes, and every plant can feel it.','جاء الربيع، وكل نبتة تشعر به.'],
+  '雨水':['好雨知时节，当春乃发生','杜甫','Good rain knows its season — it falls in spring.','المطر الطيب يعرف موسمه، فيهطل في الربيع.'],
+  '惊蛰':['微雨众卉新，一雷惊蛰始','韦应物','Light rain refreshes the plants; the first thunder wakes the insects.','مطر خفيف يجدد النباتات، وأول رعد يوقظ الحشرات.'],
+  '春分':['竹外桃花三两枝，春江水暖鸭先知','苏轼','Peach blossoms by the bamboo; the ducks know first the river is warm.','أزهار الخوخ قرب الخيزران، والبطّ أول من يعلم أن النهر دافئ.'],
+  '清明':['清明时节雨纷纷，路上行人欲断魂','杜牧','At Qingming the rain falls softly on travellers.','في تشينغمينغ يهطل المطر برفق على المسافرين.'],
+  '谷雨':['唯有牡丹真国色，花开时节动京城','刘禹锡','When the peonies bloom, the whole city comes to see.','حين تتفتح زهور الفاوانيا تأتي المدينة كلها لتراها.'],
+  '立夏':['小荷才露尖尖角，早有蜻蜓立上头','杨万里','A young lotus bud peeks out — a dragonfly already stands on it.','برعم لوتس صغير يطلّ، وعليه يعسوب واقف.'],
+  '小满':['夜来南风起，小麦覆陇黄','白居易','The south wind blows at night, and the wheat turns gold.','تهبّ ريح الجنوب ليلًا فيصفرّ القمح.'],
+  '芒种':['时雨及芒种，四野皆插秧','陆游','Timely rain at Grain in Ear — everyone plants rice.','مطر في وقته، والجميع يزرع الأرز.'],
+  '夏至':['接天莲叶无穷碧，映日荷花别样红','杨万里','Lotus leaves reach the sky; lotus flowers glow red in the sun.','أوراق اللوتس تلامس السماء، وأزهاره حمراء تحت الشمس.'],
+  '小暑':['倏忽温风至，因循小暑来','元稹','Suddenly the warm wind arrives, and Minor Heat comes.','فجأة تهبّ الريح الدافئة ويأتي الحرّ الأصغر.'],
+  '大暑':['绿树阴浓夏日长，楼台倒影入池塘','高骈','Deep green shade, long summer days, towers mirrored in the pond.','ظلال خضراء وأيام صيف طويلة، والأبراج تنعكس في البركة.'],
+  '立秋':['乳鸦啼散玉屏空，一枕新凉一扇风','刘翰','A fresh coolness and a gentle breeze — autumn begins.','برودة منعشة ونسيم لطيف، يبدأ الخريف.'],
+  '处暑':['空山新雨后，天气晚来秋','王维','After fresh rain in the empty hills, evening feels like autumn.','بعد المطر في الجبال الهادئة، يصبح المساء خريفيًا.'],
+  '白露':['露从今夜白，月是故乡明','杜甫','From tonight the dew is white; the moon is brightest at home.','من الليلة يبيضّ الندى، والقمر أجمل في الوطن.'],
+  '秋分':['金气秋分，风清露冷秋期半','谢逸','At the autumn equinox the wind is clear and the dew is cool.','في الاعتدال الخريفي تصفو الريح ويبرد الندى.'],
+  '寒露':['袅袅凉风动，凄凄寒露零','白居易','A cool wind stirs, and cold dew falls.','تهبّ ريح باردة ويتساقط الندى البارد.'],
+  '霜降':['停车坐爱枫林晚，霜叶红于二月花','杜牧','Frosted maple leaves are redder than spring flowers.','أوراق القيقب بعد الصقيع أحمر من أزهار الربيع.'],
+  '立冬':['细雨生寒未有霜，庭前木叶半青黄','仇远','Fine rain brings the cold; the leaves are half green, half yellow.','مطر خفيف يجلب البرد، والأوراق نصفها أخضر ونصفها أصفر.'],
+  '小雪':['千里黄云白日曛，北风吹雁雪纷纷','高适','The north wind blows the wild geese, and snow falls everywhere.','ريح الشمال تدفع الإوزّ، والثلج يتساقط في كل مكان.'],
+  '大雪':['忽如一夜春风来，千树万树梨花开','岑参','Overnight the snow covers every tree, like pear blossoms.','في ليلة واحدة يغطّي الثلج كل الأشجار كأزهار الكمثرى.'],
+  '冬至':['天时人事日相催，冬至阳生春又来','杜甫','After the winter solstice the sun returns, and spring is on its way.','بعد الانقلاب الشتوي تعود الشمس ويقترب الربيع.'],
+  '小寒':['墙角数枝梅，凌寒独自开','王安石','A few plum branches by the wall bloom alone in the cold.','أغصان برقوق قليلة عند الجدار تتفتّح وحدها في البرد.'],
+  '大寒':['窗含西岭千秋雪，门泊东吴万里船','杜甫','Snow on the western hills in my window; boats from far away at my door.','ثلج الجبال الغربية في نافذتي، وسفن من بعيد عند بابي.']
+};
+var CHEER = [
+  ['每天进步一点点','Get a little better every day.','كل يوم تتحسّن قليلًا.'],
+  ['千里之行，始于足下','A journey of a thousand miles begins with one step.','رحلة الألف ميل تبدأ بخطوة.'],
+  ['有志者事竟成','Where there is a will, there is a way.','من جدّ وجد.'],
+  ['熟能生巧','Practice makes perfect.','الممارسة تصنع الإتقان.'],
+  ['一分耕耘，一分收获','You reap what you sow.','من زرع حصد.'],
+  ['今天也要加油','Keep going today!','واصل اليوم أيضًا!'],
+  ['不怕慢，就怕站','Slow is fine — just don’t stop.','لا بأس بالبطء، المهم ألّا تتوقف.'],
+  ['学而时习之','Learn, and practise often.','تعلّم وراجِع باستمرار.'],
+  ['好好学习，天天向上','Study well and grow every day.','ادرس جيدًا وتقدّم كل يوم.'],
+  ['写好每一笔','Write every stroke with care.','اكتب كل خطّ بإتقان.'],
+  ['错了没关系，再试一次','Mistakes are okay — try again!','لا بأس بالخطأ، حاول مرة أخرى!'],
+  ['一寸光阴一寸金','Time is gold.','الوقت من ذهب.'],
+  ['坚持就是胜利','Keep going and you will succeed.','الاستمرار طريق النجاح.'],
+  ['三人行，必有我师','I can learn from everyone.','أتعلّم من كل الناس.'],
+  ['中文，我能学好','I can learn Chinese well!','أستطيع أن أتعلّم الصينية جيدًا!'],
+  ['你真棒','You are great!','أنت رائع!']
+];
+// 竖排：按「，」分两列
+function poemCols(s){ return s.split('，').map(function(x){ return '<span>' + x + '</span>'; }).join(''); }
+
+function renderSeason(){
+  var lun = lunarOf(TODAY_K), tn = termNow(TODAY_K), fp = festPick(TODAY_K);
+  document.body.insertAdjacentHTML('afterbegin', ART_DEFS);
+  // ① 节气插画（整个节气期间）
+  if (tn.cur && TERM_ART[tn.cur.name]){ var ti = TERM_INFO[tn.cur.name];
+    var pm = tn.isDay ? TERM_POEM[tn.cur.name] : null, ch = CHEER[TODAY_N % CHEER.length];
+    var words = pm ? '<div class="poem" lang="zh">' + poemCols(pm[0]) + '<i>' + pm[1] + '</i></div>' : '<div class="poem cheer" lang="zh">' + poemCols(ch[0]) + '</div>';
+    var trans = pm ? tri('', pm[2], pm[3]) : tri('', ch[1], ch[2]);
+    document.getElementById('termArt').innerHTML = '<div class="art-row"><div class="art-pic"><svg viewBox="0 0 200 160" aria-hidden="true">' + TERM_ART[tn.cur.name]() + '</svg><div class="tcap"><b>' + tn.cur.name + '</b>' + tri('', ti[0], ti[1]) + '</div></div>' + words + '</div><div class="ptrans">' + trans + '</div>'; }
+  // ② 节日：两边装饰 + 祝福条
+  var bar = '';
+  if (fp){
+    var M = FEST[fp.main], S = fp.sec ? FEST[fp.sec] : null;
+    document.getElementById('festR').innerHTML = '<svg viewBox="0 0 120 300">' + DECOR[M.dec](1) + '</svg>';
+    document.body.classList.add('has-fest');
+    bar = '<div class="fest-bar g-' + M.g + '">' + iconSvg(M.g) + '<span class="fw"><b>' + M.w[0] + '</b>' + tri('', M.w[1], M.w[2]) + '</span>' + iconSvg(M.g) + '</div>';
+    if (S) bar += '<div class="fest-bar sm g-' + S.g + '">' + iconSvg(S.g) + '<span class="fw"><b>' + S.w[0] + '</b>' + tri('', S.w[1], S.w[2]) + '</span></div>';
+    document.getElementById('festBars').innerHTML = bar;
+  }
+  // ③ 今日一字已去掉（Bruce 定）
+  // ④ 撕页日历（放在插画下面）
+  { var wd = new Date(TODAY_N * 864e5).getUTCDay(), cal = document.getElementById('tearCal');
+    cal.innerHTML = '<div class="tc-top">' + TODAY.y + ' · ' + TODAY.m + '月<span class="lang-en"> ' + MON_EN[TODAY.m - 1] + '</span><span class="lang-ar ar"> ' + MON_AR[TODAY.m - 1] + '</span></div>' +
+      '<div class="tc-day' + (fp ? ' red' : '') + '">' + TODAY.d + '</div><div class="tc-wk">' + WK[wd][0] + tri('', WK[wd][1], WK[wd][2]) + '</div>' +
+      '<div class="tc-lu">' + (lun ? lun.text : '') + (tn.isDay ? '<b>' + tn.cur.name + '</b>' : '') + '</div>';
+    cal.hidden = false; }
+}
+renderSeason();
+
+// ══ 入口-8：底部一句温暖的话（每天换一句）
+var WARM = [
+  ['欢迎来到斑斓汉字，一起把汉字写得漂漂亮亮','Welcome to Brilliant Hanzi — let’s write beautiful characters together.','أهلًا بك في «Brilliant Hanzi»، لنكتب الحروف الصينية بجمال معًا.'],
+  ['每一个汉字，都是一幅小小的画','Every Chinese character is a little painting.','كل حرف صيني لوحة صغيرة.'],
+  ['老师用心教，学生开心学','Teachers teach with heart, students learn with joy.','المعلّم يعلّم بقلبه، والطالب يتعلّم بفرح.'],
+  ['从迪拜到北京，汉字连接你我','From Dubai to Beijing, Chinese characters connect us.','من دبي إلى بكين، الحروف الصينية تجمعنا.'],
+  ['谢谢你今天也来学中文','Thank you for learning Chinese today.','شكرًا لأنك تتعلّم الصينية اليوم.'],
+  ['慢慢来，你已经很棒了','Take your time — you’re already doing great.','على مهلك، أنت رائع بالفعل.'],
+  ['愿你在这里，遇见喜欢的汉字','May you find a character you love here.','نتمنى أن تجد هنا حرفًا تحبّه.']
+];
+(function(){ var w = WARM[TODAY_N % WARM.length], el = document.getElementById('warmLine');
+  if (el) el.innerHTML = '<span class="wz">' + w[0] + '</span><span class="lang-en">' + w[1] + '</span><span class="lang-ar ar">' + w[2] + '</span>'; })();
+
+// ══ 预览面板（?preview 或 ?date= 时出现；正式上线不显示）
+if (/[?&](preview|date=)/.test(location.search)) (function(){
+  var Y = TODAY.y, iso = function(k){ return Math.floor(k / 10000) + '-' + ('0' + Math.floor(k / 100) % 100).slice(-2) + '-' + ('0' + k % 100).slice(-2); };
+  var terms = termsOf(Y).map(function(t){ return '<option value="' + iso(t.k) + '">' + t.name + ' ' + (Math.floor(t.k / 100) % 100) + '/' + (t.k % 100) + '</option>'; }).join('');
+  var seen = {}, fl = '';
+  for (var n = dn(Y * 10000 + 101); n <= dn(Y * 10000 + 1231); n++){ var k = kn(n); festOn(k).forEach(function(f){ if (seen[f.id] !== n - 1) fl += '<option value="' + iso(k) + '">' + FEST[f.id].n[0] + ' ' + (Math.floor(k / 100) % 100) + '/' + (k % 100) + '</option>'; seen[f.id] = n; }); }
+  var ov = [['2027-02-06','春节+斋月 重叠'],['2027-02-10','春节初五+斋月'],['2028-10-03','中秋+国庆 重叠']].map(function(o){ return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('');
+  var el = document.createElement('div'); el.className = 'pv' + (innerWidth < 769 ? ' min' : ''); el.innerHTML =
+    '<div class="pv-h" onclick="this.parentNode.classList.toggle(\'min\')">预览面板 ▾</div><div class="pv-b">' +
+    '<div class="pv-row"><button type="button" id="pvPrev" title="前一天">◀</button><input type="date" id="pvDate" value="' + iso(TODAY_K) + '"><button type="button" id="pvNext" title="后一天">▶</button></div>' +
+    '<select id="pvT"><option value="">跳到 ' + Y + ' 节气…</option>' + terms + '</select><select id="pvF"><option value="">跳到 ' + Y + ' 节日…</option>' + fl + '<option disabled>── 重叠的例子 ──</option>' + ov + '</select></div>';
+  document.body.appendChild(el);
+  function go2(d){ location.search = '?preview&date=' + d; }
+  document.getElementById('pvDate').onchange = function(){ if (this.value) go2(this.value); };
+  document.getElementById('pvT').onchange = document.getElementById('pvF').onchange = function(){ if (this.value) go2(this.value); };
+  document.getElementById('pvPrev').onclick = function(){ go2(iso(kn(TODAY_N - 1))); };
+  document.getElementById('pvNext').onclick = function(){ go2(iso(kn(TODAY_N + 1))); };
+})();
+
 try{ localStorage.removeItem('banlan_role'); }catch(e){}
 (function(){
   var q = location.search;
