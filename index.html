@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="入口-5">
+<meta name="version" content="入口-6">
 <title>斑斓汉字 · Brilliant Hanzi</title>
 <meta name="theme-color" content="#374a42">
 <link rel="icon" href="icon-192.png">
@@ -199,8 +199,10 @@ body.lang-mode-en .struct-bar-body .lang-ar,body.lang-mode-ar .struct-bar-body .
 .hdr-t .cr{font:700 .6rem Georgia,serif;letter-spacing:.12em;margin-top:5px;opacity:.9}
 .hdr-t .cr .hsk{color:#f0a487;margin-left:10px;font-size:1.2em}
 .hdr-r{display:flex;align-items:center;gap:8px}
-.hdr .tbtn{background:rgba(20,40,30,.55);border-color:rgba(255,255,255,.22)}
-.hdr .tbtn:hover{background:rgba(20,40,30,.8)}
+/* 入口-6：反馈、汉字基本结构 和语言按钮同一风格（白底药丸、墨绿字） */
+.hdr .tbtn{background:rgba(255,255,255,.92);color:#374a42;border:1px solid rgba(0,0,0,.16);border-radius:22px;box-shadow:0 2px 10px rgba(0,0,0,.18);padding:6px 18px}
+.hdr .tbtn:hover{background:#fff}
+.hdr .tbtn .tr{opacity:.8}
 /* 中间：今日一字 + 两个入口 */
 .main{padding:22px 20px 10px}
 .wrap{max-width:1040px}
