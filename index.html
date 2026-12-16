@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="入口-9">
+<meta name="version" content="入口-10">
 <title>斑斓汉字 · Brilliant Hanzi</title>
 <meta name="theme-color" content="#374a42">
 <link rel="icon" href="icon-192.png">
@@ -390,6 +390,26 @@ body.lang-mode-en .struct-bar-body .lang-ar,body.lang-mode-ar .struct-bar-body .
 .bottombar .foot.warm{margin-top:0 !important;padding-top:10px;border-top:1px solid rgba(55,74,66,.18)}
 @media (max-width:1399px){.main{flex-direction:column;justify-content:center}}
 @media (max-width:768px){.main{padding-bottom:90px !important}.bottombar .foot.warm{padding-top:8px}}
+
+/* 入口-10：插画和古诗放大 */
+@media (min-width:1400px){
+  .leftcol{top:14px !important;left:20px !important}
+  .art-pic{width:250px !important}
+  .poem{font-size:1.55rem !important;line-height:1.5;letter-spacing:.16em;padding-top:16px;max-height:none}
+  .poem i{font-size:.95rem}
+  .term-art .tcap{font-size:.95rem;margin-top:-4px}.term-art .tcap b{font-size:1.5rem}
+  .ptrans{font-size:.88rem;max-width:250px;margin-top:6px}
+}
+@media (min-width:1400px) and (max-height:820px){
+  .art-pic{width:190px !important}.poem{font-size:1.2rem !important}.ptrans{font-size:.78rem}
+}
+@media (max-width:1399px){
+  .art-pic{width:220px !important}.poem{font-size:1.4rem !important;max-height:none}.ptrans{font-size:.82rem;max-width:300px}
+  .term-art .tcap{font-size:.88rem}.term-art .tcap b{font-size:1.35rem}
+}
+@media (max-width:768px){
+  .art-pic{width:190px !important}.poem{font-size:1.22rem !important}.ptrans{font-size:.78rem;max-width:280px}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
 </head>
@@ -1463,6 +1483,16 @@ if (/[?&](preview|date=)/.test(location.search)) (function(){
   document.getElementById('pvNext').onclick = function(){ go2(iso(kn(TODAY_N + 1))); };
 })();
 
+
+// ══ 入口-10：插画古诗放大后，万一和中间那排（日历/卡片）碰到，就把中间那排往下推一点（只在电脑大屏）
+function avoidArt(){
+  var lc = document.getElementById('leftCol'), w = document.querySelector('.main .wrap'), cal = document.getElementById('tearCal');
+  if (!lc || !w || !cal) return; w.style.marginTop = '';
+  if (getComputedStyle(lc).position !== 'absolute') return;
+  var a = lc.getBoundingClientRect(), top = (document.getElementById('festBars').offsetHeight ? document.getElementById('festBars') : cal).getBoundingClientRect();
+  if (a.right > top.left && a.bottom + 16 > top.top) w.style.marginTop = (a.bottom + 16 - top.top) * 2 + 'px';
+}
+window.addEventListener('load', avoidArt); window.addEventListener('resize', avoidArt); avoidArt();
 try{ localStorage.removeItem('banlan_role'); }catch(e){}
 (function(){
   var q = location.search;
