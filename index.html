@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="入口-4">
+<meta name="version" content="入口-5">
 <title>斑斓汉字 · Brilliant Hanzi</title>
 <meta name="theme-color" content="#374a42">
 <link rel="icon" href="icon-192.png">
@@ -16,8 +16,10 @@ html,body{min-height:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Segoe UI",sans-serif;
   background:radial-gradient(ellipse at top,#e9f0ec 0%,#c9d8cf 55%,#9fb5a8 100%) fixed;color:#243a30;
   min-height:100vh;display:flex;flex-direction:column}
-body.lang-mode-en .lang-ar{display:none !important}
-body.lang-mode-ar .lang-en{display:none !important}
+body.lang-mode-en .lang-ar:not(.struct-bar-body *){display:none !important}
+body.lang-mode-ar .lang-en:not(.struct-bar-body *){display:none !important}
+/* 入口-5：结构条里不删掉另一种语言，只隐身占位 → 切换语言时方框大小一个像素都不变 */
+body.lang-mode-en .struct-bar-body .lang-ar,body.lang-mode-ar .struct-bar-body .lang-en{visibility:hidden}
 /* ── 右上角三个按钮（样式同斑斓练字顶栏） ── */
 .topbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:14px 16px 10px;position:relative;z-index:20}
 .tbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;min-height:46px;padding:6px 16px;border-radius:9px;border:1px solid rgba(255,255,255,.2);
@@ -185,14 +187,99 @@ body.lang-mode-ar .lang-en{display:none !important}
 .ph a,.ph button{border:1px solid rgba(55,74,66,.3);background:#fff;color:#374a42;border-radius:8px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer;text-decoration:none}
 .ph .x{font-size:1.2rem;line-height:1;padding:4px 10px}
 .panel iframe{flex:1;width:100%;border:none;display:block}
+
+/* ══ 入口-5 ══ */
+/* 顶部横栏（同斑斓练字） */
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#374a42;color:#fff;padding:10px 18px;position:relative;z-index:20;box-shadow:0 2px 10px rgba(20,40,30,.25)}
+.hdr-l{display:flex;align-items:center;gap:12px;min-width:0}
+.hdr-l .stone{width:58px;height:auto;flex:none}
+.hdr-t{display:flex;flex-direction:column;line-height:1.15}
+.hdr-t b{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:1.7rem;letter-spacing:.14em;font-weight:700}
+.hdr-t .en{font:700 .63rem Georgia,serif;letter-spacing:.12em;margin-top:2px}
+.hdr-t .cr{font:700 .6rem Georgia,serif;letter-spacing:.12em;margin-top:5px;opacity:.9}
+.hdr-t .cr .hsk{color:#f0a487;margin-left:10px;font-size:1.2em}
+.hdr-r{display:flex;align-items:center;gap:8px}
+.hdr .tbtn{background:rgba(20,40,30,.55);border-color:rgba(255,255,255,.22)}
+.hdr .tbtn:hover{background:rgba(20,40,30,.8)}
+/* 中间：今日一字 + 两个入口 */
+.main{padding:22px 20px 10px}
+.wrap{max-width:1040px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch;max-width:760px;margin:0 auto}
+.today{max-width:760px;margin:16px auto 0;background:rgba(255,255,255,.72);border-radius:14px;padding:8px 14px;box-shadow:0 4px 14px rgba(36,58,48,.14);display:flex;align-items:center;gap:14px;color:#243a30;cursor:pointer;text-align:left}
+.today .tz{position:relative;width:64px;height:64px;flex:none;background:#fffdf7;border:1px solid rgba(139,44,44,.35);border-radius:5px}
+.today .tz svg.grid{position:absolute;inset:0;pointer-events:none}
+.today .tz #todayChar{position:absolute;inset:0}
+.today .info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.today .row1{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.today .lbl{font-size:.78rem;color:#55675a}
+.today .lbl b{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:1.05rem;color:#8b2c2c;margin-right:5px;letter-spacing:.08em}
+.today .py{font-size:1.1rem;font-weight:600}
+.today .mean{font:italic .95rem Georgia,serif;color:#55675a}
+.today .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.today .chip{font-size:.72rem;padding:1px 8px;border-radius:12px;background:rgba(55,74,66,.1);color:#374a42}
+.today .chip.st{background:#f5d36b;color:#5a4208;font-weight:600}
+.today .hint{font-size:.7rem;color:#7a8a80}
+/* 结构条里今日一字对应的那一格亮起来 */
+.struct-card.is-today{outline:3px solid #f5d36b;outline-offset:-3px;border-radius:9px;background:rgba(255,255,255,.16)}
+.struct-card.is-today::after{content:attr(data-today);position:absolute;top:2px;right:4px;font:700 .72rem "Kaiti SC","STKaiti",serif;background:#f5d36b;color:#5a4208;border-radius:8px;padding:0 6px;line-height:1.5}
+/* 老师卡：两个入口 */
+.card{cursor:default}
+.card.s{cursor:pointer}
+.card .apps{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;justify-content:center}
+.card .apps button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.18);color:#fff;border-radius:30px;padding:5px 14px;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:1.12rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.card .apps button:hover{background:rgba(255,255,255,.3)}
+.card .apps button small{font:400 .62rem -apple-system,"Segoe UI",sans-serif;opacity:.9;margin-top:2px}
+/* 斑斓家族 */
+.family{margin-top:22px;padding-top:14px;border-top:1px solid rgba(55,74,66,.18);display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;align-items:center;font-size:.86rem;color:#374a42}
+.family .fl{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:1.05rem;color:#243a30;font-weight:700}
+.family a{color:#374a42;text-decoration:none;border-bottom:1px dotted rgba(55,74,66,.5)}
+.family a:hover{color:#8b2c2c}
+.family .soon{color:#7a8a80}
+.foot{margin-top:12px}
+@media (max-width:768px){
+  .hdr{flex-direction:column;align-items:stretch;padding:10px 10px 8px}
+  .hdr-l{justify-content:center}.hdr-r{justify-content:center;flex-wrap:wrap}
+  .hero{grid-template-columns:1fr}
+  .hdr-t .cr{font-size:.52rem;letter-spacing:.06em}
+  .hdr-t .cr .hsk{display:block;margin:2px 0 0}
+}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
 </head>
 <body>
 <!-- ★ 入口-4（墨舟定）：右上角 反馈 / 汉字基本结构 / 语言；语言同时管斑斓备字和斑斓练字 -->
-<div class="topbar">
+<header class="hdr">
+  <div class="hdr-l"><svg class="stone" style="width:58px" viewBox="0 0 120 90" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="stClip"><path id="stShape" d="M8 56 C6 40 22 26 46 23 C66 20 82 16 98 25 C114 34 116 56 104 66 C90 78 64 81 42 78 C22 75 9 69 8 56 Z"/></clipPath>
+      <radialGradient id="stBase" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#eae5d8"/><stop offset=".65" stop-color="#cfc8b6"/><stop offset="1" stop-color="#9c9582"/></radialGradient>
+      <radialGradient id="stShine" cx="34%" cy="26%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="stShade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#243a30" stop-opacity=".28"/></linearGradient>
+      <filter id="stSoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".7"/></filter>
+    </defs>
+    <ellipse cx="60" cy="83" rx="46" ry="4.5" fill="#243a30" opacity=".16"/>
+    <path d="M8 56 C6 40 22 26 46 23 C66 20 82 16 98 25 C114 34 116 56 104 66 C90 78 64 81 42 78 C22 75 9 69 8 56 Z" fill="url(#stBase)"/>
+    <g clip-path="url(#stClip)" filter="url(#stSoft)">
+      <!-- 斑斓的纹带（像玛瑙一层层） -->
+      <path d="M-5 44 C20 30 44 40 62 34 C80 28 98 30 125 22 L125 30 C98 38 82 36 64 42 C44 48 20 40 -5 52 Z" fill="#b33939" opacity=".7"/>
+      <path d="M-5 54 C22 44 44 52 66 46 C86 41 104 44 125 38 L125 44 C104 50 86 48 66 53 C44 58 22 52 -5 60 Z" fill="#e8c53a" opacity=".7"/>
+      <path d="M-5 62 C24 54 46 62 68 57 C88 52 106 56 125 50 L125 58 C106 63 88 60 68 65 C46 70 24 64 -5 70 Z" fill="#3a9d8f" opacity=".65"/>
+      <path d="M-5 72 C26 66 48 74 70 69 C90 64 106 68 125 63 L125 72 C106 76 90 73 70 78 C48 82 26 76 -5 80 Z" fill="#374a42" opacity=".55"/>
+      <!-- 斑点 -->
+      <circle cx="30" cy="34" r="4.5" fill="#b5763a"/><circle cx="84" cy="28" r="3.2" fill="#7b5ea7"/>
+      <circle cx="94" cy="58" r="3.8" fill="#b33939"/><circle cx="48" cy="66" r="2.6" fill="#e8c53a"/>
+      <circle cx="20" cy="62" r="2.2" fill="#7b5ea7"/><circle cx="70" cy="30" r="2" fill="#3a9d8f"/>
+    </g>
+    <path d="M8 56 C6 40 22 26 46 23 C66 20 82 16 98 25 C114 34 116 56 104 66 C90 78 64 81 42 78 C22 75 9 69 8 56 Z" fill="url(#stShade)"/>
+    <path d="M8 56 C6 40 22 26 46 23 C66 20 82 16 98 25 C114 34 116 56 104 66 C90 78 64 81 42 78 C22 75 9 69 8 56 Z" fill="url(#stShine)"/>
+    <path d="M8 56 C6 40 22 26 46 23 C66 20 82 16 98 25 C114 34 116 56 104 66 C90 78 64 81 42 78 C22 75 9 69 8 56 Z" fill="none" stroke="#243a30" stroke-opacity=".2" stroke-width="1"/>
+  </svg>
+    <div class="hdr-t"><b>斑斓汉字</b><span class="en">BRILLIANT HANZI</span><span class="cr">CREATED &amp; DESIGNED: Mozhou<span class="hsk">BASED ON HSK 3.0</span></span></div></div>
+  <div class="hdr-r">
   <button type="button" class="tbtn" onclick="openFb()"><span class="r1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>反馈</span><span class="tr"><span class="lang-en">Feedback</span><span class="lang-ar">ملاحظات</span></span></button>
   <button type="button" class="tbtn" id="structBtn" onclick="toggleStruct()"><span class="r1">汉字基本结构</span><span class="tr"><span class="lang-en">Basic Hanzi Structures</span><span class="lang-ar">البنى الأساسية للحروف</span></span></button>
   <div class="langsw" role="group" aria-label="Language"><button type="button" data-l="en" onclick="setLang('en')">EN</button><button type="button" data-l="ar" onclick="setLang('ar')">عربي</button></div>
+</header>
 </div>
 
 <!-- ══ 13 种汉字结构：从斑斓练字原样搬来（点卡片 → 部件拼合成字动画） ══ -->
@@ -300,42 +387,13 @@ body.lang-mode-ar .lang-en{display:none !important}
   </div>
 
 <div class="main"><div class="wrap">
-  <div class="brand">
-  <!-- 一颗斑斓的石头（墨舟定，替换原 logo） -->
-  <svg class="stone" viewBox="0 0 120 90" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <clipPath id="stClip"><path id="stShape" d="M8 56 C6 40 22 26 46 23 C66 20 82 16 98 25 C114 34 116 56 104 66 C90 78 64 81 42 78 C22 75 9 69 8 56 Z"/></clipPath>
-      <radialGradient id="stBase" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#eae5d8"/><stop offset=".65" stop-color="#cfc8b6"/><stop offset="1" stop-color="#9c9582"/></radialGradient>
-      <radialGradient id="stShine" cx="34%" cy="26%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-      <linearGradient id="stShade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#243a30" stop-opacity=".28"/></linearGradient>
-      <filter id="stSoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".7"/></filter>
-    </defs>
-    <ellipse cx="60" cy="83" rx="46" ry="4.5" fill="#243a30" opacity=".16"/>
-    <path d="M8 56 C6 40 22 26 46 23 C66 20 82 16 98 25 C114 34 116 56 104 66 C90 78 64 81 42 78 C22 75 9 69 8 56 Z" fill="url(#stBase)"/>
-    <g clip-path="url(#stClip)" filter="url(#stSoft)">
-      <!-- 斑斓的纹带（像玛瑙一层层） -->
-      <path d="M-5 44 C20 30 44 40 62 34 C80 28 98 30 125 22 L125 30 C98 38 82 36 64 42 C44 48 20 40 -5 52 Z" fill="#b33939" opacity=".7"/>
-      <path d="M-5 54 C22 44 44 52 66 46 C86 41 104 44 125 38 L125 44 C104 50 86 48 66 53 C44 58 22 52 -5 60 Z" fill="#e8c53a" opacity=".7"/>
-      <path d="M-5 62 C24 54 46 62 68 57 C88 52 106 56 125 50 L125 58 C106 63 88 60 68 65 C46 70 24 64 -5 70 Z" fill="#3a9d8f" opacity=".65"/>
-      <path d="M-5 72 C26 66 48 74 70 69 C90 64 106 68 125 63 L125 72 C106 76 90 73 70 78 C48 82 26 76 -5 80 Z" fill="#374a42" opacity=".55"/>
-      <!-- 斑点 -->
-      <circle cx="30" cy="34" r="4.5" fill="#b5763a"/><circle cx="84" cy="28" r="3.2" fill="#7b5ea7"/>
-      <circle cx="94" cy="58" r="3.8" fill="#b33939"/><circle cx="48" cy="66" r="2.6" fill="#e8c53a"/>
-      <circle cx="20" cy="62" r="2.2" fill="#7b5ea7"/><circle cx="70" cy="30" r="2" fill="#3a9d8f"/>
-    </g>
-    <path d="M8 56 C6 40 22 26 46 23 C66 20 82 16 98 25 C114 34 116 56 104 66 C90 78 64 81 42 78 C22 75 9 69 8 56 Z" fill="url(#stShade)"/>
-    <path d="M8 56 C6 40 22 26 46 23 C66 20 82 16 98 25 C114 34 116 56 104 66 C90 78 64 81 42 78 C22 75 9 69 8 56 Z" fill="url(#stShine)"/>
-    <path d="M8 56 C6 40 22 26 46 23 C66 20 82 16 98 25 C114 34 116 56 104 66 C90 78 64 81 42 78 C22 75 9 69 8 56 Z" fill="none" stroke="#243a30" stroke-opacity=".2" stroke-width="1"/>
-  </svg>
-  <h1>斑斓汉字</h1></div>
-  <div class="sub"><span class="lang-en">Brilliant Hanzi</span><span class="lang-ar ar">برلنت هانزي</span></div>
-  <div class="cards">
-    <button type="button" class="card t" onclick="go('teacher')">
+  <div class="cards hero">
+    <div class="card t">
       <span class="ic">👨‍🏫</span>
       <span class="who">我是老师<small><span class="lang-en">I'm a teacher</span><span class="lang-ar ar">أنا معلّم</span></small></span>
-      <span class="app">斑斓备字</span>
-      <span class="what">备课 · 布置任务 · 看成绩<br><span class="lang-en">Lessons · Tasks · Results</span><span class="lang-ar ar">الدروس · الواجبات · النتائج</span></span>
-    </button>
+      <span class="apps"><button type="button" onclick="go('teacher')">斑斓备字<small><span class="lang-en">Lessons · Tasks · Results</span><span class="lang-ar ar">الدروس · الواجبات · النتائج</span></small></button><button type="button" onclick="go('ketang')">斑斓课堂<small><span class="lang-en">Class · Stars · Scores</span><span class="lang-ar ar">الصف · النجوم · الدرجات</span></small></button></span>
+      <span class="what">备课 · 布置任务 · 看成绩 · 课堂点名加星</span>
+    </div>
     <button type="button" class="card s" onclick="go('student')">
       <span class="ic">🧒</span>
       <span class="who">我是学生<small><span class="lang-en">I'm a student</span><span class="lang-ar ar">أنا طالب</span></small></span>
@@ -343,6 +401,14 @@ body.lang-mode-ar .lang-en{display:none !important}
       <span class="what">练字 · 做作业 · 错题本<br><span class="lang-en">Practice · Homework · Review</span><span class="lang-ar ar">تدريب · واجبات · مراجعة</span></span>
     </button>
   </div>
+  <div class="today" id="today" onclick="playToday()" title="再看一遍笔顺">
+    <div class="tz"><svg class="grid" viewBox="0 0 64 64"><path d="M0 0L64 64M64 0L0 64M32 0V64M0 32H64" stroke="rgba(139,44,44,.28)" stroke-width="1" stroke-dasharray="3 3"/></svg><div id="todayChar"></div></div>
+    <div class="info">
+      <div class="row1"><span class="lbl"><b>今日一字</b><span class="lang-en">Character of the day</span><span class="lang-ar ar">حرف اليوم</span></span><span class="py" id="todayPy"></span><span class="mean" id="todayMean"></span></div>
+      <div class="meta"><span class="chip st" id="todaySt"></span><span class="chip" id="todayLv"></span><span class="hint"><span class="lang-en">Tap to replay strokes</span><span class="lang-ar ar">اضغط لإعادة الكتابة</span></span></div>
+    </div>
+  </div>
+  <div class="family"><span class="fl">斑斓家族</span><a href="#" onclick="go('teacher');return false">斑斓备字</a><a href="#" onclick="go('student');return false">斑斓练字</a><a href="#" onclick="go('ketang');return false">斑斓课堂</a><span class="soon">斑斓电打 · <span class="lang-en">coming soon</span><span class="lang-ar ar">قريبًا</span></span></div>
   <div class="foot">老师、学生都可以点进去看看对方的页面<br><span class="lang-en">Teachers and students can open either side</span><span class="lang-ar ar">يمكن للمعلّمين والطلاب فتح الصفحتين</span></div>
 </div></div>
 
@@ -577,11 +643,43 @@ async function renderComponentStrokes(srcChar, strokeIdx, color, sharedScale){
   return svg;
 }
 // ── 进老师端 / 学生端（不记身份、不自动跳；链接带 ?teacher / ?student 直接进去）
-var URLS = { teacher: '/teacher', student: 'https://banlan-bujian.vercel.app/' };
+var URLS = { teacher: '/teacher', student: 'https://banlan-bujian.vercel.app/', ketang: 'https://banlan-ketang.vercel.app/' };
 function go(role){
   var u = URLS[role]; if(location.protocol === 'file:' && role === 'teacher') u = 'teacher.html';
   location.href = u + (u.indexOf('?') < 0 ? '?' : '&') + 'lang=' + LANG;   // 语言一起带过去
 }
+
+// ══ 入口-5：电脑上「汉字基本结构」默认展开（手机默认收起，展开是整屏）
+if (window.matchMedia('(min-width:769px)').matches) document.getElementById('struct-body').classList.add('open');
+// ══ 入口-5：今日一字（HSK 1–2 级，按迪拜日期每天换一个；同一天所有人看到同一个字）
+var TODAY_POOL = [["一","yī","one","whole","1"],["二","èr","two","whole","1"],["三","sān","three","whole","1"],["四","sì","four","whole","1"],["五","wǔ","five","whole","1"],["六","liù","six","whole","1"],["七","qī","seven","whole","1"],["八","bā","eight","whole","1"],["九","jiǔ","nine","whole","1"],["十","shí","ten","whole","1"],["口","kǒu","mouth","whole","1"],["大","dà","big","whole","1"],["小","xiǎo","small","whole","1"],["日","rì","sun / day","whole","1"],["月","yuè","moon / month","whole","1"],["人","rén","person","whole","1"],["女","nǚ","female","whole","1"],["子","zǐ","child","whole","1"],["工","gōng","work","whole","1"],["手","shǒu","hand","whole","1"],["火","huǒ","fire","whole","1"],["水","shuǐ","water","whole","1"],["牛","niú","cow / ox","whole","1"],["米","mǐ","rice / meter","whole","1"],["天","tiān","sky / day","whole","1"],["中","zhōng","middle / China","whole","1"],["上","shàng","up / on","whole","1"],["下","xià","down / below","whole","1"],["不","bù","not / no","whole","1"],["也","yě","also / too","whole","1"],["来","lái","to come","whole","1"],["去","qù","to go","whole","1"],["出","chū","to go out","whole","1"],["文","wén","language / writing","whole","1"],["儿","ér","child / son","whole","1"],["么","me","particle","whole","1"],["了","le","completion particle","whole","1"],["两","liǎng","two / both","whole","1"],["半","bàn","half","whole","1"],["千","qiān","thousand","whole","1"],["元","yuán","yuan (currency)","whole","1"],["生","shēng","student / give birth","whole","1"],["开","kāi","to open / start","whole","1"],["关","guān","to close / about","whole","1"],["电","diàn","electricity","whole","1"],["雨","yǔ","rain","whole","1"],["门","mén","door / gate","whole","2"],["书","shū","book","whole","1"],["为","wèi","for / because of","whole","2"],["你","nǐ","you","lr","1"],["好","hǎo","good","lr","1"],["妈","mā","mother","lr","1"],["姐","jiě","elder sister","lr","1"],["妹","mèi","younger sister","lr","1"],["他","tā","he / him","lr","1"],["她","tā","she / her","lr","1"],["们","men","plural marker","lr","1"],["时","shí","time","lr","1"],["明","míng","bright / clear","lr","1"],["吃","chī","to eat","lr","1"],["吗","ma","question particle","lr","1"],["吧","ba","suggestion particle","lr","1"],["喝","hē","to drink","lr","1"],["说","shuō","to speak","lr","1"],["读","dú","to read","lr","1"],["请","qǐng","please / invite","lr","1"],["谢","xiè","to thank","lr","1"],["认","rèn","to recognize","lr","1"],["语","yǔ","language","lr","1"],["话","huà","speech / word","lr","1"],["汉","hàn","Chinese / Han","lr","1"],["没","méi","not / without","lr","1"],["打","dǎ","to hit / play","lr","1"],["找","zhǎo","to look for","lr","1"],["玩","wán","to play","lr","1"],["在","zài","at / in / on","lu","1"],["忙","máng","busy","lr","1"],["我","wǒ","I / me","whole","1"],["很","hěn","very","lr","1"],["对","duì","correct / towards","lr","1"],["什","shén","what (in 什么)","lr","1"],["那","nà","that","whole","1"],["哪","nǎ","which","lr","1"],["钱","qián","money","lr","1"],["钟","zhōng","clock / bell","lr","1"],["饭","fàn","meal / rice","lr","1"],["冷","lěng","cold","lr","1"],["睡","shuì","to sleep","lr","1"],["知","zhī","to know","lr","1"],["住","zhù","to live","lr","1"],["作","zuò","to do / make","lr","1"],["做","zuò","to do (colloquial)","lr","1"],["朋","péng","friend","lr","1"],["以","yǐ","by means of","whole","1"],["校","xiào","school","lr","1"],["课","kè","class / lesson","lr","1"],["爸","bà","father","tb","1"],["家","jiā","home / family","tb","1"],["客","kè","guest","tb","1"],["字","zì","character","tb","1"],["学","xué","to study","tb","1"],["早","zǎo","early / morning","tb","1"],["星","xīng","star","tb","1"],["是","shì","to be","tb","1"],["名","míng","name / famous","tb","1"],["多","duō","many / much","tb","1"],["高","gāo","tall / high","whole","1"],["想","xiǎng","to think / want","tb","1"],["思","sī","to think","tb","2"],["男","nán","male","tb","1"],["看","kàn","to look / watch","tb","1"],["花","huā","flower","tb","2"],["茶","chá","tea","tb","1"],["菜","cài","vegetable / dish","tb","1"],["分","fēn","minute / divide","tb","1"],["热","rè","hot","tb","1"],["年","nián","year","whole","1"],["百","bǎi","hundred","tb","1"],["会","huì","can / meeting","tb","1"],["雪","xuě","snow","tb","1"],["喜","xǐ","happy / like","tb","1"],["班","bān","class / shift","lr","1"],["国","guó","country","full","1"],["回","huí","to return","full","1"],["因","yīn","cause / because","full","2"],["同","tóng","same / together","whole","1"],["间","jiān","between / room","lur","1"],["问","wèn","to ask","lur","1"],["可","kě","can / may","ur","1"],["司","sī","manage / company","whole","1"],["病","bìng","illness","lu","1"],["房","fáng","room / house","lu","1"],["这","zhè","this","ld","1"],["进","jìn","to enter","ld","2"],["还","hái","still / also","ld","1"],["几","jǐ","how many; several","whole","1"],["个","gè","(general measure word)","whole","1"],["块","kuài","piece","lr","1"],["岁","suì","years (of age)","tb","1"],["零","líng","zero","tb","1"],["东","dōng","east","whole","1"],["西","xī","west","whole","1"],["里","lǐ","inside","whole","1"],["外","wài","outside","lr","1"],["前","qián","front; before","tb","1"],["后","hòu","back; after","lu","1"],["边","biān","side; edge","ld","1"],["面","miàn","face; side; noodle","whole","1"],["今","jīn","today; now","whole","1"],["晚","wǎn","late; evening","lr","1"],["昨","zuó","yesterday","lr","1"],["期","qī","period; week","lr","1"],["候","hòu","time; wait","lr","1"],["现","xiàn","present; now","lr","1"],["它","tā","it","tb","1"],["您","nín","you (respectful)","tb","1"],["呢","ne","(question particle)","lr","1"],["些","xiē","some; few","tb","1"],["只","zhī","only; (measure)","tb","1"],["买","mǎi","to buy","tb","1"],["卖","mài","to sell","tb","1"],["叫","jiào","to call; be called","lr","1"],["听","tīng","to listen","lr","1"],["唱","chàng","to sing","lr","1"],["坐","zuò","to sit","tb","1"],["穿","chuān","to wear","tb","1"],["能","néng","can; able to","whole","1"],["要","yào","want; need","tb","1"],["见","jiàn","to see","whole","1"],["到","dào","to arrive","lr","1"],["飞","fēi","to fly","whole","1"],["起","qǐ","to rise; get up","ld","1"],["写","xiě","to write","tb","1"],["识","shí","to know; recognize","lr","1"],["视","shì","to see; vision","lr","1"],["觉","jué","to feel; sense","tb","1"],["谁","shéi","who","lr","1"],["得","de","(structural particle)","lr","1"],["兴","xìng","interest; mood","tb","1"],["休","xiū","rest","lr","1"],["息","xī","breath; rest","tb","1"],["爱","ài","to love","tb","1"],["欢","huān","happy; joyful","lr","1"],["正","zhèng","right; just","whole","1"],["真","zhēn","true; really","whole","1"],["再","zài","again","whole","1"],["怎","zěn","how","tb","1"],["床","chuáng","bed","lu","1"],["桌","zhuō","table","tb","1"],["椅","yǐ","chair","lr","1"],["杯","bēi","cup","lr","1"],["本","běn","book; root","whole","1"],["机","jī","machine","lr","1"],["车","chē","vehicle","whole","1"],["衣","yī","clothing","whole","1"],["服","fú","clothes; service","lr","1"],["果","guǒ","fruit; result","whole","1"],["苹","píng","apple (in 苹果)","tb","1"],["蛋","dàn","egg","tb","1"],["鸡","jī","chicken","lr","1"],["狗","gǒu","dog","lr","1"],["猫","māo","cat","lr","1"],["题","tí","topic; question","lr","1"],["事","shì","matter; affair","whole","1"],["影","yǐng","shadow; movie","lr","1"],["院","yuàn","courtyard; institute","lr","1"],["医","yī","medicine; doctor","tlb","1"],["商","shāng","commerce","tb","1"],["士","shì","scholar; gentleman","whole","1"],["市","shì","market; city","whole","1"],["友","yǒu","friend","lu","1"],["哥","gē","elder brother","tb","1"],["弟","dì","younger brother","whole","1"],["奶","nǎi","milk; grandma","lr","1"],["老","lǎo","old","whole","1"],["师","shī","teacher; master","lr","1"],["孩","hái","child","lr","1"],["脑","nǎo","brain","lr","1"],["白","bái","white","whole","1"],["号","hào","number","tb","1"],["气","qì","air; gas","whole","1"],["亮","liàng","bright","tb","1"],["漂","piào","pretty (in 漂亮)","lr","1"],["贵","guì","expensive","tb","1"],["便","pián","cheap (in 便宜)","lr","1"],["宜","yí","suitable; (in 便宜)","tb","1"],["新","xīn","new","lr","1"],["超","chāo","exceed; super","ld","1"],["太","tài","too; very","whole","1"],["少","shǎo","few; little","whole","1"],["非","fēi","not; non-","whole","1"],["常","cháng","often; usual","tb","1"],["和","hé","and; with","lr","1"],["都","dōu","all","lr","1"],["给","gěi","give; for","lr","1"],["系","xì","system; tie","whole","1"],["第","dì","(ordinal prefix)","tb","1"],["先","xiān","first; earlier","whole","1"],["公","gōng","public; male","tb","1"],["件","jiàn","(measure for items)","lr","1"],["条","tiáo","(measure for long things)","tb","1"],["样","yàng","kind; manner","lr","1"],["租","zū","to rent","lr","1"],["道","dào","way; road","ld","1"],["喂","wèi","hello (phone)","lr","1"],["包","bāo","bag; wrap","lu","1"],["歌","gē","song","lr","1"],["习","xí","study; practice","whole","1"],["午","wǔ","noon","whole","1"],["有","yǒu","have; there is","lu","1"],["的","de","(possessive particle)","lr","1"],["万","wàn","ten thousand","whole","2"],["丈","zhàng","unit of length","whole","2"],["次","cì","time / order","lr","2"],["已","yǐ","already","whole","2"],["经","jīng","pass through","lr","2"],["最","zuì","most","tb","2"],["左","zuǒ","left","lu","2"],["右","yòu","right","lu","2"],["旁","páng","side","tb","2"],["远","yuǎn","far","ld","2"],["近","jìn","near","ld","2"],["过","guò","pass; cross","ld","2"],["己","jǐ","self","whole","2"],["自","zì","self / from","whole","2"],["从","cóng","from","lr","2"],["介","jiè","introduce","whole","2"],["绍","shào","connect; introduce","lr","2"],["动","dòng","move","lr","2"],["运","yùn","transport; luck","ld","2"],["走","zǒu","walk","whole","2"],["跑","pǎo","run","lr","2"],["步","bù","step","tb","2"],["跳","tiào","jump","lr","2"],["舞","wǔ","dance","whole","2"],["踢","tī","kick","lr","2"],["足","zú","foot","whole","2"],["跟","gēn","follow; with","lr","2"],["路","lù","road","lr","2"],["游","yóu","swim; tour","lr","2"],["泳","yǒng","swim","lr","2"],["洗","xǐ","wash","lr","2"],["送","sòng","send; give","ld","2"],["画","huà","paint","whole","2"],["笑","xiào","laugh","tb","2"],["让","ràng","let; allow","lr","2"],["告","gào","tell","tb","2"],["诉","sù","tell","lr","2"],["记","jì","record; remember","lr","2"],["忘","wàng","forget","tb","2"],["懂","dǒng","understand","lr","2"],["希","xī","hope","tb","2"],["望","wàng","look; hope","tb","2"],["帮","bāng","help","tb","2"],["拿","ná","take","tb","2"],["教","jiāo","teach","lr","2"],["考","kǎo","test; exam","whole","2"],["试","shì","try; test","lr","2"],["比","bǐ","compare","whole","2"],["坏","huài","bad; broken","lr","2"],["错","cuò","wrong","lr","2"],["夫","fū","man; husband","whole","2"],["妻","qī","wife","tb","2"],["爷","yé","grandfather","tb","2"],["姓","xìng","surname","lr","2"],["店","diàn","shop","lu","2"],["馆","guǎn","building; hall","lr","2"],["楼","lóu","building","lr","2"],["室","shì","room","tb","2"],["场","chǎng","field; place","lr","2"],["站","zhàn","station; stand","lr","2"],["地","dì","ground; place","lr","2"],["体","tǐ","body","lr","2"],["身","shēn","body","whole","2"],["眼","yǎn","eye","lr","2"],["睛","jīng","eyeball","lr","2"],["头","tóu","head","whole","2"],["疼","téng","pain","lu","2"],["药","yào","medicine","tb","2"],["票","piào","ticket","tb","2"],["酒","jiǔ","wine","lr","2"],["咖","kā","coffee (in 咖啡)","lr","2"],["啡","fēi","coffee (in 咖啡)","lr","2"],["肉","ròu","meat","whole","2"],["鱼","yú","fish","whole","2"],["鸟","niǎo","bird","whole","2"],["篮","lán","basket","tb","2"],["球","qiú","ball","lr","2"],["笔","bǐ","pen","tb","2"],["裤","kù","pants","lr","2"],["词","cí","word","lr","2"],["网","wǎng","net","whole","2"],["铁","tiě","iron","lr","2"],["位","wèi","position; (measure)","lr","2"],["别","bié","other; do not","lr","2"],["但","dàn","but","lr","2"],["准","zhǔn","accurate; allow","lr","2"],["备","bèi","prepare","tb","2"],["完","wán","finish","tb","2"],["始","shǐ","begin","lr","2"],["就","jiù","just; precisely","lr","2"],["快","kuài","fast","lr","2"],["慢","màn","slow","lr","2"],["累","lèi","tired","tb","2"],["舒","shū","comfortable","lr","2"],["情","qíng","feeling","lr","2"],["意","yì","meaning; intent","tb","2"],["晴","qíng","clear; sunny","lr","2"],["阴","yīn","cloudy; shade","lr","2"],["虽","suī","although","tb","2"],["然","rán","thus; -ly","tb","2"],["色","sè","color","tb","2"],["颜","yán","face; color","lr","2"],["红","hóng","red","lr","2"],["绿","lǜ","green","lr","2"],["黑","hēi","black","whole","2"],["周","zhōu","week; circle","lur","2"],["所","suǒ","place; that which","lr","2"],["往","wǎng","toward; go to","lr","2"],["离","lí","leave; away from","whole","2"],["旅","lǚ","travel","lr","2"],["交","jiāo","cross; exchange","whole","2"],["等","děng","wait; rank","tb","2"],["留","liú","stay; remain","tb","2"],["啊","a","(exclamation)","lr","2"],["乐","lè","happy","whole","2"],["每","měi","every","tb","2"],["表","biǎo","watch; form","whole","2"],["着","zhe","(particle)","tb","2"],["长","cháng","long","whole","2"]];
+var ST_NAME = { whole:['独体字','Single-comp.','مفرد'], lr:['左右结构','Left-right','يسار-يمين'], tb:['上下结构','Up-down','أعلى-أسفل'],
+  ur:['右上包围','Up-right enclosed','محاط أعلى اليمين'], lu:['左上包围','Left-up enclosed','محاط أعلى اليسار'], ld:['左下包围','Left-down enclosed','محاط أسفل اليسار'],
+  lur:['上三包围','Top three-sided','محاط من ثلاث جهات'], lrd:['下三包围','Bottom three-sided','محاط من ثلاث جهات'], tlb:['左三包围','Left three-sided','محاط من ثلاث جهات'], full:['全包围','Fully enclosed','محاط كليًا'] };
+var ST_EX = { whole:'口', lr:'你', tb:'爸', ur:'可', lu:'历', ld:'这', lur:'问', lrd:'画', tlb:'区', full:'回' };
+var todayWriter = null;
+function dubaiDayNo(){ var d = new Date(Date.now() + 4 * 3600e3); return Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 864e5); }
+function pickToday(){ var q = location.search.match(/[?&]day=(\d+)/); var n = q ? +q[1] : dubaiDayNo(); return TODAY_POOL[(n * 7919) % TODAY_POOL.length]; }
+function showToday(){
+  var t = pickToday(), c = t[0], st = t[3], nm = ST_NAME[st];
+  document.getElementById('todayPy').textContent = t[1];
+  document.getElementById('todayMean').textContent = t[2];
+  document.getElementById('todaySt').innerHTML = nm[0] + ' · <span class="lang-en">' + nm[1] + '</span><span class="lang-ar ar">' + nm[2] + '</span>';
+  document.getElementById('todayLv').textContent = 'HSK ' + t[4];
+  // 结构条里对应的那一格亮起来
+  document.querySelectorAll('.struct-card-ex').forEach(function(ex){
+    var card = ex.closest('.struct-card'); if (!card) return;
+    var on = (ex.textContent || '').indexOf(ST_EX[st]) >= 0;
+    card.classList.toggle('is-today', on); if (on) card.setAttribute('data-today', '今日 ' + c);
+  });
+  if (window.HanziWriter) {
+    todayWriter = HanziWriter.create('todayChar', c, { width:64, height:64, padding:4, strokeColor:'#243a30', radicalColor:'#8b2c2c',
+      outlineColor:'rgba(36,58,48,.12)', strokeAnimationSpeed:1, delayBetweenStrokes:180, showCharacter:false });
+    playToday();
+  } else document.getElementById('todayChar').innerHTML = '<div style="font:50px/64px KaiTi,STKaiti,serif;text-align:center;color:#243a30">' + c + '</div>';
+}
+function playToday(){ if (todayWriter) { todayWriter.hideCharacter(); todayWriter.animateCharacter(); } }
+showToday();
 try{ localStorage.removeItem('banlan_role'); }catch(e){}
 (function(){
   var q = location.search;
