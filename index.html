@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="入口-6">
+<meta name="version" content="入口-7">
 <title>斑斓汉字 · Brilliant Hanzi</title>
 <meta name="theme-color" content="#374a42">
 <link rel="icon" href="icon-192.png">
@@ -245,10 +245,29 @@ body.lang-mode-en .struct-bar-body .lang-ar,body.lang-mode-ar .struct-bar-body .
   .hdr-t .cr{font-size:.52rem;letter-spacing:.06em}
   .hdr-t .cr .hsk{display:block;margin:2px 0 0}
 }
+
+/* ══ 入口-7：远山水墨 + 右下角「斑斓」印章 + 农历节气 ══ */
+.main{align-items:flex-start !important;padding-top:34px !important;position:relative;z-index:1}
+.family,.foot{position:relative;z-index:1}
+.mtn{position:fixed;left:0;right:0;bottom:0;width:100%;height:30vh;min-height:170px;z-index:0;pointer-events:none}
+.bl-seal{position:fixed;right:1.6%;bottom:3.5%;width:112px;height:112px;background:center/contain no-repeat;mix-blend-mode:multiply;opacity:.88;z-index:1;pointer-events:none}
+.today .lunar{font-size:.74rem;color:#8b2c2c;letter-spacing:.04em}
+@media (max-width:768px){.bl-seal{position:relative;right:auto;bottom:auto;align-self:flex-end;width:64px;height:64px;margin:0 16px 14px 0}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
 </head>
 <body>
+<svg class="mtn" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="mA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#374a42" stop-opacity=".16"/><stop offset="1" stop-color="#374a42" stop-opacity="0"/></linearGradient>
+    <linearGradient id="mB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3e36" stop-opacity=".24"/><stop offset=".85" stop-color="#2c3e36" stop-opacity=".02"/></linearGradient>
+    <linearGradient id="mC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#243a30" stop-opacity=".32"/><stop offset="1" stop-color="#243a30" stop-opacity=".06"/></linearGradient>
+  </defs>
+  <path d="M0 150 C90 120 150 60 230 70 C300 80 330 140 400 130 C470 120 520 40 610 50 C690 60 720 130 800 120 C880 110 930 30 1030 45 C1120 58 1160 120 1240 110 C1320 100 1380 70 1440 80 L1440 300 L0 300 Z" fill="url(#mA)"/>
+  <path d="M0 210 C70 190 120 140 190 150 C260 160 280 205 350 200 C430 194 470 120 560 135 C640 148 660 210 740 205 C820 200 870 150 950 160 C1030 170 1060 220 1140 212 C1220 204 1280 160 1360 170 C1400 175 1420 190 1440 195 L1440 300 L0 300 Z" fill="url(#mB)"/>
+  <path d="M0 260 C80 245 140 225 220 232 C300 240 330 262 420 258 C520 254 560 228 660 236 C760 244 790 268 880 264 C980 260 1020 236 1120 242 C1220 248 1260 270 1340 266 C1390 264 1420 258 1440 256 L1440 300 L0 300 Z" fill="url(#mC)"/>
+  <g fill="#243a30" opacity=".22"><path d="M1180 205 q4 -16 8 0 z"/><path d="M1192 207 q5 -20 10 0 z"/><path d="M262 230 q4 -15 8 0 z"/></g>
+</svg>
 <!-- ★ 入口-4（墨舟定）：右上角 反馈 / 汉字基本结构 / 语言；语言同时管斑斓备字和斑斓练字 -->
 <header class="hdr">
   <div class="hdr-l"><svg class="stone" style="width:58px" viewBox="0 0 120 90" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -315,9 +334,9 @@ body.lang-mode-en .struct-bar-body .lang-ar,body.lang-mode-ar .struct-bar-body .
         <div class="struct-card-name">上下结构</div>
         <div class="lang-swap-block"><div class="struct-card-en lang-en">Up-down</div><div class="struct-card-en lang-ar" dir="rtl">أعلى-أسفل</div></div>
         <div class="struct-card-ex">爸、家</div></div></div></div>
-      <div class="sg" style="flex:6;background:#827560"><div class="sg-label">4 半包围<span class="lang-swap-block"><span class="lang-en">Semi-enclosed</span><span class="lang-ar" dir="rtl">شبه محاط</span></span></div><div class="sg-row"><div class="struct-card struct-card-guide">
+      <div class="sg" style="flex:6;background:#827560"><div class="sg-label">4 半包围<span class="lang-swap-block"><span class="lang-en">Semi-enclosed</span><span class="lang-ar" dir="rtl">شبه محاط</span></span></div><div class="sg-row"><div class="struct-card">
         <!-- 部件-203:墨舟指定只给这张卡加「呼吸光晕+点我贴纸+箭头」引导(点卡片弹拼字演示,学生不知道能点) -->
-        <span class="struct-guide" aria-hidden="true"><span class="struct-guide-sticker">点我<span class="lang-swap"><span class="lang-en">Click me</span><span class="lang-ar" dir="rtl">اضغطني</span></span></span><svg class="struct-guide-arrow" viewBox="0 0 24 24"><path d="M19 3 C16 9 12 13 7 16" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M11 16.6 L6.2 16.9 L8.4 12.6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        
         <div class="struct-card-num">①</div>
         <svg class="struct-card-svg" viewBox="0 0 48 48">
           <path d="M6,6 L42,6 L42,42" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="none" stroke-dasharray="3,2"/>
@@ -407,12 +426,14 @@ body.lang-mode-en .struct-bar-body .lang-ar,body.lang-mode-ar .struct-bar-body .
     <div class="tz"><svg class="grid" viewBox="0 0 64 64"><path d="M0 0L64 64M64 0L0 64M32 0V64M0 32H64" stroke="rgba(139,44,44,.28)" stroke-width="1" stroke-dasharray="3 3"/></svg><div id="todayChar"></div></div>
     <div class="info">
       <div class="row1"><span class="lbl"><b>今日一字</b><span class="lang-en">Character of the day</span><span class="lang-ar ar">حرف اليوم</span></span><span class="py" id="todayPy"></span><span class="mean" id="todayMean"></span></div>
-      <div class="meta"><span class="chip st" id="todaySt"></span><span class="chip" id="todayLv"></span><span class="hint"><span class="lang-en">Tap to replay strokes</span><span class="lang-ar ar">اضغط لإعادة الكتابة</span></span></div>
+      <div class="meta"><span class="chip st" id="todaySt"></span><span class="chip" id="todayLv"></span><span class="lunar" id="todayLunar"></span><span class="hint"><span class="lang-en">Tap to replay strokes</span><span class="lang-ar ar">اضغط لإعادة الكتابة</span></span></div>
     </div>
   </div>
   <div class="family"><span class="fl">斑斓家族</span><a href="#" onclick="go('teacher');return false">斑斓备字</a><a href="#" onclick="go('student');return false">斑斓练字</a><a href="#" onclick="go('ketang');return false">斑斓课堂</a><span class="soon">斑斓电打 · <span class="lang-en">coming soon</span><span class="lang-ar ar">قريبًا</span></span></div>
   <div class="foot">老师、学生都可以点进去看看对方的页面<br><span class="lang-en">Teachers and students can open either side</span><span class="lang-ar ar">يمكن للمعلّمين والطلاب فتح الصفحتين</span></div>
 </div></div>
+
+<div class="bl-seal" id="blSeal" aria-hidden="true"></div>
 
 <!-- 反馈：老师、学生共用一张问卷（墨舟定：用学生端那张） -->
 <div class="mask" id="fbMask" onclick="if(event.target===this)closeFb()">
@@ -682,6 +703,239 @@ function showToday(){
 }
 function playToday(){ if (todayWriter) { todayWriter.hideCharacter(); todayWriter.animateCharacter(); } }
 showToday();
+
+// ══ 入口-7：右下角「斑斓」印章（与斑斓备字原来那枚同一套画法：方形朱文、做旧、毛边）
+const SEAL_RED = '#8e2127';
+const PAPER_BG = '#fcf9f2';
+    // 独立出纯净的Canvas渲染核心，供页面背景与弹窗共用
+    function renderSealToCanvas(targetCtx, text, style, size, transparent, aged, edge) {
+        const off = document.createElement('canvas');
+        off.width = size; off.height = size;
+        const octx = off.getContext('2d');
+
+        if (!transparent) { 
+            octx.fillStyle = PAPER_BG; 
+            octx.fillRect(0, 0, size, size); 
+        }
+
+        if (style === 'squareWhite') drawWhiteSquareSeal(octx, text, size);
+        else if (style === 'circle') drawCircleSeal(octx, text, size);
+        else drawSquareSeal(octx, text, size);
+
+        if (aged) applyAgedTexture(octx, size);
+        if (edge) applyRoughEdge(octx, size);
+
+        targetCtx.clearRect(0, 0, size, size);
+        targetCtx.drawImage(off, 0, 0);
+        return off.toDataURL('image/png');
+    }
+
+    // --- 具体印章绘制算法（方、圆、白文） ---
+    function drawHuiPattern(ctx, cx, cy, size, color) {
+        ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = Math.max(1.5, size * 0.08); ctx.lineCap = 'square'; ctx.lineJoin = 'miter';
+        const s = size / 2;
+        ctx.beginPath(); ctx.moveTo(cx - s, cy + s); ctx.lineTo(cx - s, cy - s); ctx.lineTo(cx + s, cy - s); ctx.lineTo(cx + s, cy + s * 0.4); ctx.lineTo(cx - s * 0.4, cy + s * 0.4); ctx.lineTo(cx - s * 0.4, cy - s * 0.4); ctx.lineTo(cx + s * 0.4, cy - s * 0.4); ctx.stroke();
+        ctx.restore();
+    }
+
+    function drawCornerFlourish(ctx, x, y, size, color, corner) {
+        ctx.save(); ctx.translate(x, y); const rotMap = { tl: 0, tr: 90, br: 180, bl: 270 }; ctx.rotate((rotMap[corner] || 0) * Math.PI / 180);
+        ctx.strokeStyle = color; ctx.lineWidth = Math.max(1.4, size * 0.08); ctx.lineCap = 'square'; const s = size;
+        ctx.beginPath(); ctx.moveTo(0, s * 0.55); ctx.lineTo(0, 0); ctx.lineTo(s * 0.55, 0); ctx.moveTo(s * 0.18, s * 0.18); ctx.lineTo(s * 0.18, s * 0.4); ctx.lineTo(s * 0.4, s * 0.4); ctx.lineTo(s * 0.4, s * 0.18); ctx.lineTo(s * 0.28, s * 0.18); ctx.stroke();
+        ctx.restore();
+    }
+
+    function drawSquareSeal(ctx, text, S) {
+        const margin = 30; const innerSize = S - margin * 2;
+        ctx.strokeStyle = SEAL_RED; ctx.lineWidth = 14; ctx.strokeRect(margin, margin, innerSize, innerSize);
+        ctx.lineWidth = 2; ctx.strokeRect(margin + 16, margin + 16, innerSize - 32, innerSize - 32);
+        const cornerSize = 22; const innerLeft = margin + 22, innerTop = margin + 22; const innerRight = S - margin - 22 - cornerSize, innerBottom = S - margin - 22 - cornerSize;
+        drawCornerFlourish(ctx, innerLeft, innerTop, cornerSize, SEAL_RED, 'tl'); drawCornerFlourish(ctx, innerRight, innerTop, cornerSize, SEAL_RED, 'tr'); drawCornerFlourish(ctx, innerLeft, innerBottom, cornerSize, SEAL_RED, 'bl'); drawCornerFlourish(ctx, innerRight, innerBottom, cornerSize, SEAL_RED, 'br');
+        const textPad = 50; const tx = margin + textPad, ty = margin + textPad; const tw = innerSize - textPad * 2, th = innerSize - textPad * 2;
+        const chars = Array.from(text); const n = chars.length;
+        // Only draw grid dividers for even-count layouts (2,4,6); n=1/3/5 单数布局不画中间虚线(★汉字UI-22)
+        if (n === 2 || n === 4 || n === 6) {
+            const cols = (n <= 2) ? 1 : 2; const rows = (n === 2 ? 2 : (n <= 4 ? 2 : 3));
+            ctx.save(); ctx.strokeStyle = SEAL_RED; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+            for (let c = 1; c < cols; c++) { const lx = tx + (tw / cols) * c; ctx.beginPath(); ctx.moveTo(lx, ty); ctx.lineTo(lx, ty + th); ctx.stroke(); }
+            for (let r = 1; r < rows; r++) { const ly = ty + (th / rows) * r; ctx.beginPath(); ctx.moveTo(tx, ly); ctx.lineTo(tx + tw, ly); ctx.stroke(); }
+            ctx.restore();
+        }
+        layoutSealText(ctx, text, tx, ty, tw, th, SEAL_RED, false);
+    }
+
+    function drawWhiteSquareSeal(ctx, text, S) {
+        const margin = 30; const innerSize = S - margin * 2;
+        ctx.fillStyle = SEAL_RED; ctx.fillRect(margin, margin, innerSize, innerSize);
+        const bandH = 18; const huiSize = 9; const huiCount = Math.floor(innerSize / (huiSize * 2.2)); const huiStep = innerSize / huiCount;
+        for (let i = 0; i < huiCount; i++) { const cx = margin + huiStep / 2 + i * huiStep; drawHuiPattern(ctx, cx, margin + bandH / 2 + 2, huiSize, PAPER_BG); drawHuiPattern(ctx, cx, S - margin - bandH / 2 - 2, huiSize, PAPER_BG); }
+        const dot = 4; ctx.fillStyle = PAPER_BG;
+        [[margin + 10, margin + 10], [S - margin - 10, margin + 10], [margin + 10, S - margin - 10], [S - margin - 10, S - margin - 10]].forEach(p => { ctx.beginPath(); ctx.arc(p[0], p[1], dot, 0, Math.PI * 2); ctx.fill(); });
+        layoutSealText(ctx, text, margin + 18, margin + bandH + 8, innerSize - 36, innerSize - bandH * 2 - 16, PAPER_BG, true);
+    }
+
+    function drawCircleSeal(ctx, text, S) {
+        const cx = S / 2, cy = S / 2; const r = S / 2 - 28;
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.lineWidth = 12; ctx.strokeStyle = SEAL_RED; ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, cy, r - 14, 0, Math.PI * 2); ctx.lineWidth = 2; ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, cy, r - 20, 0, Math.PI * 2); ctx.lineWidth = 1; ctx.stroke();
+        const cloudRingR = (r + (r - 14)) / 2; const totalClouds = 16;
+        ctx.save(); ctx.fillStyle = SEAL_RED;
+        for (let i = 0; i < totalClouds; i++) {
+            const ang = (i / totalClouds) * Math.PI * 2; const px = cx + Math.cos(ang) * cloudRingR; const py = cy + Math.sin(ang) * cloudRingR;
+            ctx.save(); ctx.translate(px, py); ctx.rotate(ang + Math.PI / 4); ctx.fillRect(-1.6, -1.6, 3.2, 3.2); ctx.restore();
+        }
+        ctx.restore();
+        const innerSide = (r - 24) * Math.SQRT2 * 0.74; const tx = cx - innerSide / 2, ty = cy - innerSide / 2;
+        const chars2 = Array.from(text); const n2 = chars2.length;
+        if (n2 === 2 || n2 === 4 || n2 === 6) {
+            const cols2 = (n2 <= 2) ? 1 : 2; const rows2 = (n2 === 2 ? 2 : (n2 <= 4 ? 2 : 3));
+            ctx.save(); ctx.strokeStyle = SEAL_RED; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+            for (let c = 1; c < cols2; c++) { const lx2 = tx + (innerSide / cols2) * c; ctx.beginPath(); ctx.moveTo(lx2, ty); ctx.lineTo(lx2, ty + innerSide); ctx.stroke(); }
+            for (let row2 = 1; row2 < rows2; row2++) { const ly2 = ty + (innerSide / rows2) * row2; ctx.beginPath(); ctx.moveTo(tx, ly2); ctx.lineTo(tx + innerSide, ly2); ctx.stroke(); }
+            ctx.restore();
+        }
+        layoutSealText(ctx, text, tx, ty, innerSide, innerSide, SEAL_RED, false);
+    }
+
+    function layoutSealText(ctx, text, x, y, w, h, color, isWhite) {
+        const chars = Array.from(text);
+        const n = chars.length;
+        const sealFont = "'STKaiti', 'KaiTi', 'STSong', 'SimSun', serif";
+
+        ctx.fillStyle = color;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // ── Uniform drawChar: always uses the pre-computed fontSize ──
+        function drawChar(ch, cx, cy, fontSize) {
+            ctx.font = `bold ${fontSize}px ${sealFont}`;
+            ctx.fillText(ch, cx, cy);
+            if (!isWhite) {
+                ctx.lineWidth = 1.5;
+                ctx.strokeStyle = color;
+                ctx.strokeText(ch, cx, cy);
+            }
+        }
+
+        if (n === 1) {
+            const fs = Math.min(w, h) * 0.78;
+            drawChar(chars[0], x + w / 2, y + h / 2, fs);
+
+        } else if (n === 2) {
+            const cellH = h / 2;
+            const fs = Math.min(w, cellH) * 0.78;
+            drawChar(chars[0], x + w / 2, y + cellH * 0.5, fs);
+            drawChar(chars[1], x + w / 2, y + cellH * 1.5, fs);
+
+        } else if (n === 3) {
+            // ★ 汉字UI-21 单数: 右起2列, 右列2字(上下), 左列(第二列)1字竖直居中
+            const cellW = w / 2, cellH = h / 2;
+            const fs = Math.min(cellW, cellH) * 0.78;
+            drawChar(chars[0], x + cellW * 1.5, y + cellH * 0.5, fs); // 右列 上
+            drawChar(chars[1], x + cellW * 1.5, y + cellH * 1.5, fs); // 右列 下
+            drawChar(chars[2], x + cellW * 0.5, y + h / 2, fs);       // 左列 竖直居中
+
+        } else if (n === 4) {
+            // Classic 2×2
+            const cellW = w / 2, cellH = h / 2;
+            const fs = Math.min(cellW, cellH) * 0.78;
+            drawChar(chars[0], x + cellW * 1.5, y + cellH * 0.5, fs);
+            drawChar(chars[1], x + cellW * 1.5, y + cellH * 1.5, fs);
+            drawChar(chars[2], x + cellW * 0.5, y + cellH * 0.5, fs);
+            drawChar(chars[3], x + cellW * 0.5, y + cellH * 1.5, fs);
+
+        } else if (n === 5) {
+            // ★ 汉字UI-21 单数: 右起2列, 右列3字(上中下), 左列(第二列)2字竖直居中
+            const cellW = w / 2, rowH = h / 3;
+            const fs = Math.min(cellW, rowH) * 0.78;
+            drawChar(chars[0], x + cellW * 1.5, y + rowH * 0.5, fs); // 右列 上
+            drawChar(chars[1], x + cellW * 1.5, y + rowH * 1.5, fs); // 右列 中
+            drawChar(chars[2], x + cellW * 1.5, y + rowH * 2.5, fs); // 右列 下
+            const leftStartY = y + (h - 2 * rowH) / 2;               // 左列2字竖直居中
+            drawChar(chars[3], x + cellW * 0.5, leftStartY + rowH * 0.5, fs);
+            drawChar(chars[4], x + cellW * 0.5, leftStartY + rowH * 1.5, fs);
+
+        } else {
+            // 6+ chars: 右起2列, 每列字数不足 rows 行时竖直居中(★汉字UI-21 单数第二列居中)
+            const cols = 2, rows = Math.ceil(n / 2);
+            const cellW = w / cols, cellH = h / rows;
+            const fs = Math.min(cellW, cellH) * 0.78;
+            let idx = 0;
+            for (let col = cols - 1; col >= 0; col--) {
+                const inThisCol = Math.min(rows, n - idx); // 本列实际字数
+                const colStartY = y + (h - inThisCol * cellH) / 2; // 不足则竖直居中
+                for (let row = 0; row < inThisCol; row++) {
+                    const cx = x + col * cellW + cellW / 2;
+                    const cy = colStartY + row * cellH + cellH / 2;
+                    drawChar(chars[idx], cx, cy, fs);
+                    idx++;
+                }
+            }
+        }
+    }
+
+    function applyAgedTexture(ctx, S) {
+        const imageData = ctx.getImageData(0, 0, S, S); const data = imageData.data;
+        for (let i = 0; i < data.length; i += 4) {
+            const a = data[i + 3];
+            if (a > 100) {
+                const r = Math.random();
+                if (r < 0.06) { data[i + 3] = Math.max(0, a - Math.random() * 200); } else if (r < 0.12) { data[i] = Math.max(0, data[i] - 30); }
+            }
+        }
+        ctx.putImageData(imageData, 0, 0);
+        ctx.save(); ctx.globalAlpha = 0.18; ctx.strokeStyle = PAPER_BG; ctx.lineWidth = 1.2;
+        for (let i = 0; i < 3; i++) {
+            ctx.beginPath(); const sx = Math.random() * S; const sy = Math.random() * S; ctx.moveTo(sx, sy); let x = sx, y = sy;
+            for (let j = 0; j < 8; j++) { x += (Math.random() - 0.5) * 60; y += (Math.random() - 0.5) * 60; ctx.lineTo(x, y); }
+            ctx.stroke();
+        }
+        ctx.restore();
+    }
+
+    function applyRoughEdge(ctx, S) {
+        const imageData = ctx.getImageData(0, 0, S, S); const data = imageData.data; const w = S, h = S; const indicesToFade = [];
+        for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+                const idx = (y * w + x) * 4;
+                if (data[idx + 3] < 50) continue;
+                const neighbors = [ ((y - 1) * w + x) * 4, ((y + 1) * w + x) * 4, (y * w + (x - 1)) * 4, (y * w + (x + 1)) * 4 ];
+                let isEdge = false;
+                for (const ni of neighbors) { if (data[ni + 3] < 50) { isEdge = true; break; } }
+                if (isEdge && Math.random() < 0.55) { indicesToFade.push(idx); }
+            }
+        }
+        indicesToFade.forEach(idx => { data[idx + 3] = Math.max(0, data[idx + 3] - Math.random() * 180); });
+        ctx.putImageData(imageData, 0, 0);
+    }
+
+(function(){ try { var c = document.createElement('canvas'); c.width = c.height = 400;
+  var url = renderSealToCanvas(c.getContext('2d'), '斑斓', 'square', 400, true, true, true);
+  document.getElementById('blSeal').style.backgroundImage = 'url(' + url + ')'; } catch (e) {} })();
+// ══ 农历 + 节气（迪拜日期）
+var TERMS = [['小寒',5.4055],['大寒',20.12],['立春',3.87],['雨水',18.73],['惊蛰',5.63],['春分',20.646],['清明',4.81],['谷雨',20.1],['立夏',5.52],['小满',21.04],['芒种',5.678],['夏至',21.37],
+  ['小暑',7.108],['大暑',22.83],['立秋',7.5],['处暑',23.13],['白露',7.646],['秋分',23.042],['寒露',8.318],['霜降',23.438],['立冬',7.438],['小雪',22.36],['大雪',7.18],['冬至',21.94]];
+var TERM_FIX = { '2026-3': -1, '2021-23': -1, '2019-0': -1, '2082-1': 1, '2084-5': 1, '2089-19': 1, '2089-20': 1 };
+function termDay(y, i){ var Y = y % 100, L = i < 4 ? Math.floor((Y - 1) / 4) : Math.floor(Y / 4); return Math.floor(Y * 0.2422 + TERMS[i][1]) - L + (TERM_FIX[y + '-' + i] || 0); }
+function termList(y){ return TERMS.map(function(t, i){ return { name: t[0], m: Math.floor(i / 2) + 1, d: termDay(y, i) }; }); }
+function lunarText(d){
+  try {
+    var parts = new Intl.DateTimeFormat('zh-CN-u-ca-chinese', { month: 'long', day: 'numeric' }).formatToParts(d), mo = '', dy = 0;
+    parts.forEach(function(p){ if (p.type === 'month') mo = p.value; if (p.type === 'day') dy = +p.value; });
+    var CN = ['初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
+    return mo && dy ? '农历' + mo + CN[dy - 1] : '';
+  } catch (e) { return ''; }
+}
+(function(){
+  var now = new Date(Date.now() + 4 * 3600e3), y = now.getUTCFullYear(), m = now.getUTCMonth() + 1, d = now.getUTCDate(), key = m * 100 + d;
+  var all = termList(y - 1).map(function(t){ t.y = y - 1; return t; }).concat(termList(y).map(function(t){ t.y = y; return t; }), termList(y + 1).map(function(t){ t.y = y + 1; return t; }));
+  var val = function(t){ return t.y * 10000 + t.m * 100 + t.d; }, today = y * 10000 + key, cur = null, next = null;
+  all.forEach(function(t){ if (val(t) <= today) cur = t; else if (!next) next = t; });
+  var lunar = lunarText(new Date(Date.UTC(y, m - 1, d, 12)));
+  var txt = (lunar ? lunar + ' · ' : '') + (cur && val(cur) === today ? '今日' + cur.name : (cur ? cur.name + '时节' : '')) + (next ? ' · ' + next.m + '月' + next.d + '日' + next.name : '');
+  document.getElementById('todayLunar').textContent = txt;
+})();
 try{ localStorage.removeItem('banlan_role'); }catch(e){}
 (function(){
   var q = location.search;

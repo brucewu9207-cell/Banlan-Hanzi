@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- 斑斓汉字(老师端) · 汉字UI-227 (2026-12-15) — 去掉用户反馈（搬到入口页，两端共用学生端问卷）；读 ?lang=；入口-4 -->
+<!-- 斑斓汉字(老师端) · 汉字UI-228 (2026-12-16) — 去掉右下角背景印章（斑斓印章移到入口页） -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
     <title>斑斓备字</title>
-    <meta name="version" content="汉字UI-227">
+    <meta name="version" content="汉字UI-228">
     <meta name="theme-color" content="#374a42">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
@@ -16,7 +16,7 @@
 
     <!-- ====== 📱 手机端调试浮层：任何JS报错都会在屏幕底部红条显示 ====== -->
     <script>
-console.log('%c[斑斓汉字] 汉字UI-227 已加载', 'color:#374a42;font-weight:bold;font-size:13px;');
+console.log('%c[斑斓汉字] 汉字UI-228 已加载', 'color:#374a42;font-weight:bold;font-size:13px;');
     (function() {
         // 创建错误显示条
         function showError(msg) {
@@ -4561,7 +4561,7 @@ console.log('%c[斑斓汉字] 汉字UI-227 已加载', 'color:#374a42;font-weigh
 <div class="scenery-layer no-print">
     
     <!-- 动态生成的背景印章：仅保留右下角 -->
-    <div class="bg-seal-deco bg-seal-bottom-right" id="bgSealBottomRight"></div>
+    <!-- 汉字-228（墨舟定）：右下角背景印章去掉，「斑斓」印章移到入口页右下角 -->
 
     <!-- SVG Definitions (不直接渲染，仅作引用模板) -->
     <svg style="width:0; height:0; position:absolute;" aria-hidden="true">
@@ -8190,7 +8190,7 @@ console.log('%c[斑斓汉字] 汉字UI-227 已加载', 'color:#374a42;font-weigh
 
     // 等待字体及页面基础元素挂载后初始化背景印章
     window.addEventListener('DOMContentLoaded', () => {
-        setTimeout(initBackgroundSeals, 150);
+        // 汉字-228：背景印章已移到入口页，这里不再画（印章题刻弹窗照常可用）
     });
 
     // --- 印章弹窗交互控制 ---
