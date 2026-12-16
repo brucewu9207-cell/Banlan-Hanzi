@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="入口-10">
+<meta name="version" content="入口-11">
 <title>斑斓汉字 · Brilliant Hanzi</title>
 <meta name="theme-color" content="#374a42">
 <link rel="icon" href="icon-192.png">
@@ -410,6 +410,17 @@ body.lang-mode-en .struct-bar-body .lang-ar,body.lang-mode-ar .struct-bar-body .
 @media (max-width:768px){
   .art-pic{width:190px !important}.poem{font-size:1.22rem !important}.ptrans{font-size:.78rem;max-width:280px}
 }
+
+/* 入口-11：插画右边 = 节气名 + 节气小知识；古诗放到底部（整个节气不变） */
+.art-row{align-items:center !important;gap:14px !important}
+.art-side{max-width:230px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.art-side .tname{font-size:.95rem;color:#55675a}.art-side .tname b{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:1.7rem;color:#8b2c2c;letter-spacing:.12em;margin-right:8px}
+.art-side .tfact{font-size:.92rem;line-height:1.5;color:#374a42}
+.art-side .tfact .lang-en,.art-side .tfact .lang-ar{display:block;font-size:.85em;color:#55675a;margin-top:2px}
+.foot.warm .wz{font-size:1.3rem !important;letter-spacing:.12em}
+.foot.warm .wz small{font-size:.8rem;margin-left:10px;letter-spacing:.06em;color:#8b2c2c}
+@media (max-width:1399px){.art-side{max-width:260px}}
+@media (max-width:768px){.art-row{flex-direction:column}.art-side{max-width:300px;text-align:center}.foot.warm .wz{font-size:1.05rem !important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
 </head>
@@ -1379,27 +1390,27 @@ var TERM_POEM = {
   '立春':['律回岁晚冰霜少，春到人间草木知','张栻','Spring comes, and every plant can feel it.','جاء الربيع، وكل نبتة تشعر به.'],
   '雨水':['好雨知时节，当春乃发生','杜甫','Good rain knows its season — it falls in spring.','المطر الطيب يعرف موسمه، فيهطل في الربيع.'],
   '惊蛰':['微雨众卉新，一雷惊蛰始','韦应物','Light rain refreshes the plants; the first thunder wakes the insects.','مطر خفيف يجدد النباتات، وأول رعد يوقظ الحشرات.'],
-  '春分':['竹外桃花三两枝，春江水暖鸭先知','苏轼','Peach blossoms by the bamboo; the ducks know first the river is warm.','أزهار الخوخ قرب الخيزران، والبطّ أول من يعلم أن النهر دافئ.'],
+  '春分':['仲春初四日，春色正中分','徐铉','Mid-spring: the spring colours are split right down the middle.','في منتصف الربيع ينقسم جمال الربيع إلى نصفين متساويين.'],
   '清明':['清明时节雨纷纷，路上行人欲断魂','杜牧','At Qingming the rain falls softly on travellers.','في تشينغمينغ يهطل المطر برفق على المسافرين.'],
   '谷雨':['唯有牡丹真国色，花开时节动京城','刘禹锡','When the peonies bloom, the whole city comes to see.','حين تتفتح زهور الفاوانيا تأتي المدينة كلها لتراها.'],
-  '立夏':['小荷才露尖尖角，早有蜻蜓立上头','杨万里','A young lotus bud peeks out — a dragonfly already stands on it.','برعم لوتس صغير يطلّ، وعليه يعسوب واقف.'],
-  '小满':['夜来南风起，小麦覆陇黄','白居易','The south wind blows at night, and the wheat turns gold.','تهبّ ريح الجنوب ليلًا فيصفرّ القمح.'],
+  '立夏':['赤帜插城扉，东君整驾归','陆游','Red flags on the city gate — the god of spring rides away; summer begins.','رايات حمراء على باب المدينة، يرحل الربيع ويبدأ الصيف.'],
+  '小满':['最爱垄头麦，迎风笑落红','欧阳修','I love the wheat in the fields, smiling in the wind as the flowers fall.','أحبّ القمح في الحقول يبتسم للريح والأزهار تتساقط.'],
   '芒种':['时雨及芒种，四野皆插秧','陆游','Timely rain at Grain in Ear — everyone plants rice.','مطر في وقته، والجميع يزرع الأرز.'],
-  '夏至':['接天莲叶无穷碧，映日荷花别样红','杨万里','Lotus leaves reach the sky; lotus flowers glow red in the sun.','أوراق اللوتس تلامس السماء، وأزهاره حمراء تحت الشمس.'],
+  '夏至':['昼晷已云极，宵漏自此长','韦应物','The day has reached its longest; from now on the nights grow longer.','بلغ النهار أطوله، ومن الآن تطول الليالي.'],
   '小暑':['倏忽温风至，因循小暑来','元稹','Suddenly the warm wind arrives, and Minor Heat comes.','فجأة تهبّ الريح الدافئة ويأتي الحرّ الأصغر.'],
-  '大暑':['绿树阴浓夏日长，楼台倒影入池塘','高骈','Deep green shade, long summer days, towers mirrored in the pond.','ظلال خضراء وأيام صيف طويلة، والأبراج تنعكس في البركة.'],
+  '大暑':['赤日几时过，清风无处寻','曾几','When will the burning sun pass? No cool breeze anywhere.','متى تمضي الشمس الحارقة؟ لا نسيم بارد في أي مكان.'],
   '立秋':['乳鸦啼散玉屏空，一枕新凉一扇风','刘翰','A fresh coolness and a gentle breeze — autumn begins.','برودة منعشة ونسيم لطيف، يبدأ الخريف.'],
-  '处暑':['空山新雨后，天气晚来秋','王维','After fresh rain in the empty hills, evening feels like autumn.','بعد المطر في الجبال الهادئة، يصبح المساء خريفيًا.'],
+  '处暑':['处暑无三日，新凉直万金','苏泂','Three days after End of Heat, the first coolness is worth a fortune.','بعد أيام من انتهاء الحرّ تصبح البرودة الأولى أغلى من الذهب.'],
   '白露':['露从今夜白，月是故乡明','杜甫','From tonight the dew is white; the moon is brightest at home.','من الليلة يبيضّ الندى، والقمر أجمل في الوطن.'],
   '秋分':['金气秋分，风清露冷秋期半','谢逸','At the autumn equinox the wind is clear and the dew is cool.','في الاعتدال الخريفي تصفو الريح ويبرد الندى.'],
   '寒露':['袅袅凉风动，凄凄寒露零','白居易','A cool wind stirs, and cold dew falls.','تهبّ ريح باردة ويتساقط الندى البارد.'],
-  '霜降':['停车坐爱枫林晚，霜叶红于二月花','杜牧','Frosted maple leaves are redder than spring flowers.','أوراق القيقب بعد الصقيع أحمر من أزهار الربيع.'],
+  '霜降':['霜降水返壑，风落木归山','白居易','At Frost’s Descent the water returns to the valleys and leaves fall from the trees.','عند نزول الصقيع تعود المياه إلى الوديان وتتساقط أوراق الأشجار.'],
   '立冬':['细雨生寒未有霜，庭前木叶半青黄','仇远','Fine rain brings the cold; the leaves are half green, half yellow.','مطر خفيف يجلب البرد، والأوراق نصفها أخضر ونصفها أصفر.'],
-  '小雪':['千里黄云白日曛，北风吹雁雪纷纷','高适','The north wind blows the wild geese, and snow falls everywhere.','ريح الشمال تدفع الإوزّ، والثلج يتساقط في كل مكان.'],
-  '大雪':['忽如一夜春风来，千树万树梨花开','岑参','Overnight the snow covers every tree, like pear blossoms.','في ليلة واحدة يغطّي الثلج كل الأشجار كأزهار الكمثرى.'],
+  '小雪':['花雪随风不厌看，更多还肯失林峦','戴叔伦','Snowflakes dance in the wind — I never tire of watching them.','ندف الثلج ترقص مع الريح، ولا أملّ من مشاهدتها.'],
+  '大雪':['夜深知雪重，时闻折竹声','白居易','Late at night I know the snow is heavy — I hear bamboo snapping.','في عمق الليل أعرف أن الثلج كثيف، فأسمع صوت تكسّر الخيزران.'],
   '冬至':['天时人事日相催，冬至阳生春又来','杜甫','After the winter solstice the sun returns, and spring is on its way.','بعد الانقلاب الشتوي تعود الشمس ويقترب الربيع.'],
   '小寒':['墙角数枝梅，凌寒独自开','王安石','A few plum branches by the wall bloom alone in the cold.','أغصان برقوق قليلة عند الجدار تتفتّح وحدها في البرد.'],
-  '大寒':['窗含西岭千秋雪，门泊东吴万里船','杜甫','Snow on the western hills in my window; boats from far away at my door.','ثلج الجبال الغربية في نافذتي، وسفن من بعيد عند بابي.']
+  '大寒':['旧雪未及消，新雪又拥户','邵雍','The old snow has not melted, and new snow piles up at the door.','لم يذب الثلج القديم بعد، وثلج جديد يتراكم عند الباب.']
 };
 var CHEER = [
   ['每天进步一点点','Get a little better every day.','كل يوم تتحسّن قليلًا.'],
@@ -1427,10 +1438,8 @@ function renderSeason(){
   document.body.insertAdjacentHTML('afterbegin', ART_DEFS);
   // ① 节气插画（整个节气期间）
   if (tn.cur && TERM_ART[tn.cur.name]){ var ti = TERM_INFO[tn.cur.name];
-    var pm = TERM_POEM[tn.cur.name], ch = CHEER[TODAY_N % CHEER.length];   // 入口-9：整个节气期间都显示这个节气的古诗，换节气才换
-    var words = pm ? '<div class="poem" lang="zh">' + poemCols(pm[0]) + '<i>' + pm[1] + '</i></div>' : '<div class="poem cheer" lang="zh">' + poemCols(ch[0]) + '</div>';
-    var trans = pm ? tri('', pm[2], pm[3]) : tri('', ch[1], ch[2]);
-    document.getElementById('termArt').innerHTML = '<div class="art-row"><div class="art-pic"><svg viewBox="0 0 200 160" aria-hidden="true">' + TERM_ART[tn.cur.name]() + '</svg><div class="tcap"><b>' + tn.cur.name + '</b>' + tri('', ti[0], ti[1]) + '</div></div>' + words + '</div><div class="ptrans">' + trans + '</div>'; }
+    document.getElementById('termArt').innerHTML = '<div class="art-row"><div class="art-pic"><svg viewBox="0 0 200 160" aria-hidden="true">' + TERM_ART[tn.cur.name]() + '</svg></div>' +
+      '<div class="art-side"><div class="tname"><b>' + tn.cur.name + '</b>' + tri('', ti[0], ti[1]) + '</div><div class="tfact">' + ti[6] + tri('', ti[7], ti[8]) + '</div></div></div>'; }
   // ② 节日：两边装饰 + 祝福条
   var bar = '';
   if (fp){
@@ -1461,8 +1470,8 @@ var WARM = [
   ['慢慢来，你已经很棒了','Take your time — you’re already doing great.','على مهلك، أنت رائع بالفعل.'],
   ['愿你在这里，遇见喜欢的汉字','May you find a character you love here.','نتمنى أن تجد هنا حرفًا تحبّه.']
 ];
-(function(){ var w = WARM[TODAY_N % WARM.length], el = document.getElementById('warmLine');
-  if (el) el.innerHTML = '<span class="wz">' + w[0] + '</span><span class="lang-en">' + w[1] + '</span><span class="lang-ar ar">' + w[2] + '</span>'; })();
+(function(){ var tn = termNow(TODAY_K), p = tn.cur && TERM_POEM[tn.cur.name], el = document.getElementById('warmLine');
+  if (el && p) el.innerHTML = '<span class="wz">' + p[0] + '<small>—— ' + p[1] + '</small></span><span class="lang-en">' + p[2] + '</span><span class="lang-ar ar">' + p[3] + '</span>'; })();
 
 // ══ 预览面板（?preview 或 ?date= 时出现；正式上线不显示）
 if (/[?&](preview|date=)/.test(location.search)) (function(){
