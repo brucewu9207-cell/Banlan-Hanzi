@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="入口-12">
+<meta name="version" content="入口-13">
 <title>斑斓汉字 · Brilliant Hanzi</title>
 <meta name="theme-color" content="#374a42">
 <link rel="icon" href="icon-192.png">
@@ -428,6 +428,10 @@ body.lang-mode-en .struct-bar-body .lang-ar,body.lang-mode-ar .struct-bar-body .
 .foot.warm .lang-en,.foot.warm .lang-ar{font-size:1.12rem}
 .main{padding-bottom:115px !important}
 @media (max-width:768px){.foot.warm .wz{font-size:1.47rem !important}.foot.warm .wz small{font-size:.95rem;display:block;margin:2px 0 0}.foot.warm .lang-en,.foot.warm .lang-ar{font-size:.92rem}.main{padding-bottom:150px !important}}
+
+/* 入口-13：去掉「斑斓备字」「斑斓练字」按钮，整张卡就是入口（统一叫斑斓汉字） */
+.card.t,.card.s{cursor:pointer;font:inherit;color:#fff;border:0}
+.card .what{margin-top:8px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
 </head>
@@ -587,16 +591,14 @@ body.lang-mode-en .struct-bar-body .lang-ar,body.lang-mode-ar .struct-bar-body .
   <div class="fest-bars" id="festBars"></div>
   <div class="cards hero">
     <div class="tearcal" id="tearCal" hidden></div>
-    <div class="card t">
+    <button type="button" class="card t" onclick="go('teacher')">
       <span class="ic">👨‍🏫</span>
       <span class="who">我是老师<small><span class="lang-en">I'm a teacher</span><span class="lang-ar ar">أنا معلّم</span></small></span>
-      <span class="apps"><button type="button" onclick="go('teacher')">斑斓备字<small><span class="lang-en">Lessons · Tasks · Results</span><span class="lang-ar ar">الدروس · الواجبات · النتائج</span></small></button></span>
-      <span class="what">备课 · 布置任务 · 看成绩</span>
-    </div>
+      <span class="what">备课 · 布置任务 · 看成绩<br><span class="lang-en">Lessons · Tasks · Results</span><span class="lang-ar ar">الدروس · الواجبات · النتائج</span></span>
+    </button>
     <button type="button" class="card s" onclick="go('student')">
       <span class="ic">🧒</span>
       <span class="who">我是学生<small><span class="lang-en">I'm a student</span><span class="lang-ar ar">أنا طالب</span></small></span>
-      <span class="app">斑斓练字</span>
       <span class="what">练字 · 做作业 · 错题本<br><span class="lang-en">Practice · Homework · Review</span><span class="lang-ar ar">تدريب · واجبات · مراجعة</span></span>
     </button>
   </div>
